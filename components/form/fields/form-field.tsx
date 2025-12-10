@@ -39,10 +39,12 @@ export function FormField({
       <div className="flex items-center gap-2">
         <Label
           htmlFor={fieldId}
-          className="flex items-center gap-1.5 text-sm font-medium text-zinc-200"
+          className="flex items-center gap-1.5 text-sm font-medium text-foreground"
         >
           {label}
-          {required && <span className="text-red-400">*</span>}
+          {required && (
+            <span className="text-red-500 dark:text-red-400">*</span>
+          )}
         </Label>
 
         {/* Status indicator */}
@@ -51,20 +53,17 @@ export function FormField({
             <TooltipTrigger asChild>
               <span className="inline-flex">
                 {error ? (
-                  <AlertCircle className="h-4 w-4 text-red-400" />
+                  <AlertCircle className="h-4 w-4 text-red-500 dark:text-red-400" />
                 ) : isFilled ? (
-                  <Check className="h-4 w-4 text-emerald-500" />
+                  <Check className="h-4 w-4 text-green-600 dark:text-green-400" />
                 ) : required ? (
                   <Circle className="h-3.5 w-3.5 text-amber-500/50" />
                 ) : (
-                  <Circle className="h-3.5 w-3.5 text-zinc-600" />
+                  <Circle className="h-3.5 w-3.5 text-muted-foreground/50" />
                 )}
               </span>
             </TooltipTrigger>
-            <TooltipContent
-              side="right"
-              className="border-zinc-800 bg-zinc-900 text-xs"
-            >
+            <TooltipContent side="right" className="text-xs">
               {error
                 ? error
                 : isFilled
@@ -79,9 +78,13 @@ export function FormField({
 
       {children}
 
-      {hint && !error && <p className="text-xs text-zinc-500">{hint}</p>}
+      {hint && !error && (
+        <p className="text-xs text-muted-foreground">{hint}</p>
+      )}
 
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && (
+        <p className="text-xs text-red-500 dark:text-red-400">{error}</p>
+      )}
     </div>
   )
 }

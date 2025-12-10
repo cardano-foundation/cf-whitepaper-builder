@@ -5,11 +5,12 @@ import { useRef, useState } from 'react'
 
 import {
   AlertTriangle,
-  ChevronRight,
+  ArrowRight,
   FileText,
-  Plus,
+  FolderOpen,
+  Scale,
   Shield,
-  Upload,
+  Sparkles,
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -23,6 +24,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 export function LandingPage() {
   const router = useRouter()
@@ -54,12 +56,10 @@ export function LandingPage() {
       const text = await file.text()
       const data = JSON.parse(text)
 
-      // Basic validation
       if (!data.version || !data.generalInfo || !data.partA) {
         throw new Error('Invalid draft file format')
       }
 
-      // Store in sessionStorage for the draft page to pick up
       sessionStorage.setItem('whitepaper-draft', text)
       router.push('/draft')
     } catch (err) {
@@ -68,123 +68,145 @@ export function LandingPage() {
       )
     }
 
-    // Reset file input
     if (fileInputRef.current) {
       fileInputRef.current.value = ''
     }
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#0a0e17]">
-      {/* Gradient background */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-0 left-1/4 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[120px]" />
-        <div className="absolute right-1/4 bottom-0 h-[500px] w-[500px] translate-x-1/2 rounded-full bg-violet-500/10 blur-[100px]" />
+    <div className="relative flex min-h-screen flex-col bg-background">
+      {/* Subtle background pattern */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-1/2 left-0 h-full w-full bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
+        <div className="absolute -bottom-1/2 right-0 h-full w-full bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
       </div>
 
       {/* Header */}
-      <header className="relative z-10 border-b border-white/5 px-6 py-4">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
+      <header className="relative z-10 border-b border-border bg-background/80 px-6 py-4 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-violet-500">
-              <FileText className="h-5 w-5 text-white" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
+              <Scale className="h-5 w-5 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="font-semibold tracking-tight text-white">
+              <h1 className="text-lg font-semibold tracking-tight text-foreground">
                 MiCA Whitepaper Generator
               </h1>
-              <p className="text-xs text-zinc-500">OTHR Tokens</p>
+              <p className="text-xs text-muted-foreground">
+                Regulatory Compliance Tool
+              </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
+          <div className="flex items-center gap-3">
+            <span className="hidden rounded-md bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary sm:inline-flex">
               EU MiCA Compliant
             </span>
+            <ThemeToggle />
           </div>
         </div>
       </header>
 
       {/* Main content */}
-      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-16">
-        <div className="w-full max-w-3xl text-center">
-          {/* Title */}
-          <div className="mb-12">
-            <h2 className="mb-4 text-4xl font-bold tracking-tight text-white md:text-5xl">
-              Create your{' '}
-              <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
-                Crypto-Asset
-              </span>
+      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-12">
+        <div className="w-full max-w-3xl">
+          {/* Hero section */}
+          <div className="mb-16 text-center">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm text-muted-foreground">
+              <Sparkles className="h-4 w-4 text-primary" />
+              <span>OTHR Token White Papers</span>
+            </div>
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+              Generate Compliant
               <br />
-              White Paper
+              <span className="text-primary">Crypto-Asset Documentation</span>
             </h2>
-            <p className="mx-auto max-w-xl text-lg text-zinc-400">
-              Generate MiCA-compliant white papers for crypto-assets other than
-              asset-referenced tokens or e-money tokens (OTHR).
+            <p className="mx-auto max-w-xl text-base text-muted-foreground sm:text-lg">
+              Create MiCA-compliant white papers for tokens other than
+              asset-referenced tokens or e-money tokens, ready for regulatory
+              submission.
             </p>
           </div>
 
           {/* Action cards */}
-          <div className="mb-12 grid gap-4 md:grid-cols-2">
+          <div className="mb-12 grid gap-6 sm:grid-cols-2">
             {/* Start new draft */}
             <button
               onClick={handleStartNew}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 text-left transition-all hover:border-cyan-500/50 hover:bg-white/10"
+              className="group relative rounded-xl border border-border bg-card p-6 text-left shadow-sm transition-all hover:border-primary/50 hover:shadow-md sm:p-8"
             >
-              <div className="relative z-10">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 ring-1 ring-cyan-500/20">
-                  <Plus className="h-7 w-7 text-cyan-400" />
-                </div>
-                <h3 className="mb-2 text-xl font-semibold text-white">
-                  Start New Draft
-                </h3>
-                <p className="mb-4 text-sm text-zinc-400">
-                  Create a new white paper from scratch with guided form fields
-                </p>
-                <div className="flex items-center text-sm font-medium text-cyan-400 transition-colors group-hover:text-cyan-300">
-                  Get started
-                  <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </div>
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                <FileText className="h-6 w-6 text-primary" />
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+              <h3 className="mb-2 text-lg font-semibold text-card-foreground">
+                Create New Document
+              </h3>
+              <p className="mb-6 text-sm text-muted-foreground">
+                Start with a blank template and fill in all required sections
+                with guided form fields.
+              </p>
+              <div className="flex items-center text-sm font-medium text-primary">
+                Get started
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </div>
             </button>
 
             {/* Import draft */}
             <button
               onClick={handleImport}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 text-left transition-all hover:border-violet-500/50 hover:bg-white/10"
+              className="group relative rounded-xl border border-border bg-card p-6 text-left shadow-sm transition-all hover:border-primary/50 hover:shadow-md sm:p-8"
             >
-              <div className="relative z-10">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/20 to-violet-500/5 ring-1 ring-violet-500/20">
-                  <Upload className="h-7 w-7 text-violet-400" />
-                </div>
-                <h3 className="mb-2 text-xl font-semibold text-white">
-                  Import Draft
-                </h3>
-                <p className="mb-4 text-sm text-zinc-400">
-                  Continue working on a previously saved draft JSON file
-                </p>
-                <div className="flex items-center text-sm font-medium text-violet-400 transition-colors group-hover:text-violet-300">
-                  Choose file
-                  <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </div>
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-muted">
+                <FolderOpen className="h-6 w-6 text-muted-foreground" />
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet-500/5 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+              <h3 className="mb-2 text-lg font-semibold text-card-foreground">
+                Import Existing Draft
+              </h3>
+              <p className="mb-6 text-sm text-muted-foreground">
+                Continue working on a previously saved draft by importing your
+                JSON file.
+              </p>
+              <div className="flex items-center text-sm font-medium text-muted-foreground group-hover:text-foreground">
+                Select file
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </div>
             </button>
           </div>
 
-          {/* Info badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-zinc-500">
-            <div className="flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5">
-              <Shield className="h-3.5 w-3.5" />
-              <span>XHTML + XBRL Export</span>
-            </div>
-            <div className="flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5">
-              <FileText className="h-3.5 w-3.5" />
-              <span>ESMA Taxonomy 2025-03-31</span>
+          {/* Info section */}
+          <div className="rounded-xl border border-border bg-card/50 p-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3">
+                <Shield className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
+                <div>
+                  <p className="text-sm font-medium text-card-foreground">
+                    Data Privacy
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    All data stays in your browser. Nothing is transmitted or
+                    stored externally.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                  XHTML + XBRL
+                </span>
+                <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                  ESMA 2025-03-31
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="relative z-10 border-t border-border px-6 py-4">
+        <div className="mx-auto max-w-6xl text-center text-xs text-muted-foreground">
+          This tool generates documents in the format specified by the Markets
+          in Crypto-Assets Regulation (MiCA).
+        </div>
+      </footer>
 
       {/* Hidden file input */}
       <input
@@ -197,72 +219,72 @@ export function LandingPage() {
 
       {/* Terms dialog */}
       <Dialog open={showTerms} onOpenChange={setShowTerms}>
-        <DialogContent className="border-zinc-800 bg-zinc-900 text-white sm:max-w-lg">
+        <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-xl">
-              <AlertTriangle className="h-5 w-5 text-amber-400" />
+            <DialogTitle className="flex items-center gap-2 text-lg">
+              <AlertTriangle className="h-5 w-5 text-amber-500" />
               Important Disclaimers
             </DialogTitle>
-            <DialogDescription className="text-zinc-400">
+            <DialogDescription>
               Please read and accept the following before proceeding.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="max-h-[400px] space-y-4 overflow-y-auto py-4 text-sm text-zinc-300">
+          <div className="max-h-[350px] space-y-3 overflow-y-auto py-4 text-sm">
             <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-4">
-              <h4 className="mb-2 font-semibold text-amber-400">
+              <h4 className="mb-1.5 font-semibold text-amber-600 dark:text-amber-400">
                 Regulatory Compliance
               </h4>
-              <p className="text-zinc-400">
-                This tool generates white papers in the format required by the
-                Markets in Crypto-Assets Regulation (MiCA). However, using this
-                tool does not guarantee regulatory compliance. You are
-                responsible for ensuring all information provided is accurate
-                and complete.
+              <p className="text-muted-foreground">
+                This tool generates white papers in the format required by MiCA.
+                Using this tool does not guarantee regulatory compliance. You
+                are responsible for ensuring all information is accurate and
+                complete.
               </p>
             </div>
 
-            <div className="rounded-lg border border-zinc-700 bg-zinc-800/50 p-4">
-              <h4 className="mb-2 font-semibold text-white">No Legal Advice</h4>
-              <p className="text-zinc-400">
-                This tool is provided for informational purposes only and does
-                not constitute legal, financial, or regulatory advice. Consult
-                with qualified professionals before issuing any crypto-asset
-                white paper.
+            <div className="rounded-lg border border-border bg-muted/50 p-4">
+              <h4 className="mb-1.5 font-semibold text-foreground">
+                No Legal Advice
+              </h4>
+              <p className="text-muted-foreground">
+                This tool is provided for informational purposes only. Consult
+                with qualified legal and financial professionals before issuing
+                any crypto-asset white paper.
               </p>
             </div>
 
-            <div className="rounded-lg border border-zinc-700 bg-zinc-800/50 p-4">
-              <h4 className="mb-2 font-semibold text-white">
+            <div className="rounded-lg border border-border bg-muted/50 p-4">
+              <h4 className="mb-1.5 font-semibold text-foreground">
                 Data Responsibility
               </h4>
-              <p className="text-zinc-400">
-                All data entered remains in your browser. We do not store or
-                transmit your information. You are responsible for securing and
-                backing up your draft files.
+              <p className="text-muted-foreground">
+                All data remains in your browser. You are responsible for
+                securing and backing up your draft files.
               </p>
             </div>
 
-            <div className="rounded-lg border border-zinc-700 bg-zinc-800/50 p-4">
-              <h4 className="mb-2 font-semibold text-white">Risk Warning</h4>
-              <p className="text-zinc-400">
-                Crypto-assets may lose their value in part or in full, may not
-                always be transferable, and may not be liquid. Ensure you
-                understand the risks involved.
+            <div className="rounded-lg border border-border bg-muted/50 p-4">
+              <h4 className="mb-1.5 font-semibold text-foreground">
+                Risk Warning
+              </h4>
+              <p className="text-muted-foreground">
+                Crypto-assets may lose value, may not always be transferable,
+                and may not be liquid. Ensure you understand the risks involved.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start space-x-3 rounded-lg border border-zinc-700 bg-zinc-800/50 p-4">
+          <div className="flex items-start gap-3 rounded-lg border border-border bg-muted/50 p-4">
             <Checkbox
               id="terms"
               checked={termsAccepted}
               onCheckedChange={(checked) => setTermsAccepted(checked === true)}
-              className="mt-0.5 border-zinc-600 data-[state=checked]:border-cyan-500 data-[state=checked]:bg-cyan-500"
+              className="mt-0.5"
             />
             <Label
               htmlFor="terms"
-              className="cursor-pointer text-sm leading-relaxed text-zinc-300"
+              className="cursor-pointer text-sm leading-relaxed text-muted-foreground"
             >
               I have read and understand the disclaimers above. I acknowledge
               that I am responsible for the accuracy of the information I
@@ -271,18 +293,10 @@ export function LandingPage() {
           </div>
 
           <DialogFooter className="gap-2 sm:gap-0">
-            <Button
-              variant="outline"
-              onClick={() => setShowTerms(false)}
-              className="border-zinc-700 bg-transparent text-zinc-300 hover:bg-zinc-800 hover:text-white"
-            >
+            <Button variant="outline" onClick={() => setShowTerms(false)}>
               Cancel
             </Button>
-            <Button
-              onClick={handleAcceptTerms}
-              disabled={!termsAccepted}
-              className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-600 hover:to-cyan-700 disabled:opacity-50"
-            >
+            <Button onClick={handleAcceptTerms} disabled={!termsAccepted}>
               Accept & Continue
             </Button>
           </DialogFooter>
@@ -291,19 +305,16 @@ export function LandingPage() {
 
       {/* Import error dialog */}
       <Dialog open={!!importError} onOpenChange={() => setImportError(null)}>
-        <DialogContent className="border-zinc-800 bg-zinc-900 text-white sm:max-w-md">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-red-400">
+            <DialogTitle className="flex items-center gap-2 text-destructive">
               <AlertTriangle className="h-5 w-5" />
               Import Error
             </DialogTitle>
           </DialogHeader>
-          <p className="text-zinc-300">{importError}</p>
+          <p className="text-muted-foreground">{importError}</p>
           <DialogFooter>
-            <Button
-              onClick={() => setImportError(null)}
-              className="bg-zinc-700 text-white hover:bg-zinc-600"
-            >
+            <Button variant="outline" onClick={() => setImportError(null)}>
               Close
             </Button>
           </DialogFooter>

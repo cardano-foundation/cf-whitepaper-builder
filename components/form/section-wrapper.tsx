@@ -6,7 +6,10 @@ import { ChevronDown, ChevronUp } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Progress } from '@/components/ui/progress'
 import { Button } from '@/components/ui/button'
-import { useWhitepaper, type SectionStats } from '@/lib/context/whitepaper-context'
+import {
+  useWhitepaper,
+  type SectionStats,
+} from '@/lib/context/whitepaper-context'
 import type { SectionId } from '@/lib/types/whitepaper'
 import { SECTIONS } from '@/lib/types/whitepaper'
 
@@ -32,38 +35,37 @@ export function SectionWrapper({
   return (
     <section
       id={`section-${sectionId}`}
-      className="scroll-mt-20 rounded-xl border border-zinc-800 bg-zinc-900/50"
+      className="scroll-mt-20 rounded-xl border border-border bg-card shadow-sm"
     >
       {/* Header */}
       <div
         className={cn(
-          'flex items-center justify-between border-b border-zinc-800 p-4',
-          onToggle && 'cursor-pointer hover:bg-zinc-800/30'
+          'flex items-center justify-between border-b border-border p-4',
+          onToggle && 'cursor-pointer hover:bg-muted/50'
         )}
         onClick={onToggle}
       >
         <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-semibold text-white">{section.label}</h2>
-          <p className="text-sm text-zinc-400">{section.description}</p>
+          <h2 className="text-lg font-semibold text-card-foreground">
+            {section.label}
+          </h2>
+          <p className="text-sm text-muted-foreground">{section.description}</p>
         </div>
 
         <div className="flex items-center gap-4">
           {/* Progress indicator */}
           <div className="flex items-center gap-3">
             <div className="w-24">
-              <Progress
-                value={stats.percentage}
-                className="h-2 bg-zinc-800"
-              />
+              <Progress value={stats.percentage} className="h-2" />
             </div>
             <span
               className={cn(
                 'text-sm font-medium tabular-nums',
                 stats.percentage === 0
-                  ? 'text-zinc-500'
+                  ? 'text-muted-foreground'
                   : stats.percentage === 100
-                    ? 'text-emerald-500'
-                    : 'text-amber-500'
+                    ? 'text-green-600 dark:text-green-400'
+                    : 'text-amber-600 dark:text-amber-400'
               )}
             >
               {stats.filled}/{stats.total}
@@ -72,7 +74,11 @@ export function SectionWrapper({
 
           {/* Toggle button */}
           {onToggle && (
-            <Button variant="ghost" size="icon" className="h-8 w-8 text-zinc-400">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 text-muted-foreground"
+            >
               {isExpanded ? (
                 <ChevronUp className="h-4 w-4" />
               ) : (
@@ -99,8 +105,8 @@ interface SubsectionProps {
 export function Subsection({ title, children, className }: SubsectionProps) {
   return (
     <div className={cn('space-y-4', className)}>
-      <h3 className="text-sm font-medium text-zinc-300">{title}</h3>
-      <div className="space-y-4 rounded-lg border border-zinc-800/50 bg-zinc-800/20 p-4">
+      <h3 className="text-sm font-medium text-foreground">{title}</h3>
+      <div className="space-y-4 rounded-lg border border-border bg-muted/30 p-4">
         {children}
       </div>
     </div>
@@ -114,7 +120,11 @@ interface FieldGridProps {
   className?: string
 }
 
-export function FieldGrid({ children, columns = 2, className }: FieldGridProps) {
+export function FieldGrid({
+  children,
+  columns = 2,
+  className,
+}: FieldGridProps) {
   return (
     <div
       className={cn(
@@ -129,4 +139,3 @@ export function FieldGrid({ children, columns = 2, className }: FieldGridProps) 
     </div>
   )
 }
-

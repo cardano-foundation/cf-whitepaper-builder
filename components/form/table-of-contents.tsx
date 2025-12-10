@@ -19,7 +19,10 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
-import { useWhitepaper, type SectionStats } from '@/lib/context/whitepaper-context'
+import {
+  useWhitepaper,
+  type SectionStats,
+} from '@/lib/context/whitepaper-context'
 import { SECTIONS, type SectionId } from '@/lib/types/whitepaper'
 
 interface TableOfContentsProps {
@@ -29,18 +32,18 @@ interface TableOfContentsProps {
 
 function getStatusIcon(stats: SectionStats) {
   if (stats.percentage === 0) {
-    return <Circle className="h-4 w-4 text-zinc-600" />
+    return <Circle className="h-4 w-4 text-muted-foreground/50" />
   }
   if (stats.percentage === 100) {
-    return <CircleCheck className="h-4 w-4 text-emerald-500" />
+    return <CircleCheck className="h-4 w-4 text-green-600 dark:text-green-400" />
   }
-  return <CircleDot className="h-4 w-4 text-amber-500" />
+  return <CircleDot className="h-4 w-4 text-amber-600 dark:text-amber-400" />
 }
 
 function getStatusColor(stats: SectionStats) {
-  if (stats.percentage === 0) return 'text-zinc-500'
-  if (stats.percentage === 100) return 'text-emerald-500'
-  return 'text-amber-500'
+  if (stats.percentage === 0) return 'text-muted-foreground'
+  if (stats.percentage === 100) return 'text-green-600 dark:text-green-400'
+  return 'text-amber-600 dark:text-amber-400'
 }
 
 export function TableOfContents({
@@ -55,16 +58,16 @@ export function TableOfContents({
     <TooltipProvider delayDuration={0}>
       <div
         className={cn(
-          'relative flex h-full flex-shrink-0 flex-col border-r border-zinc-800 bg-zinc-950 transition-all duration-300',
+          'relative flex h-full flex-shrink-0 flex-col border-r border-border bg-card transition-all duration-300',
           isCollapsed ? 'w-16' : 'w-80'
         )}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-zinc-800 p-4">
+        <div className="flex items-center justify-between border-b border-border p-4">
           {!isCollapsed && (
             <div className="flex items-center gap-2">
-              <FileText className="h-5 w-5 text-cyan-500" />
-              <span className="font-semibold text-white">Contents</span>
+              <FileText className="h-5 w-5 text-primary" />
+              <span className="font-semibold text-foreground">Contents</span>
             </div>
           )}
           <Button
@@ -72,7 +75,7 @@ export function TableOfContents({
             size="icon"
             onClick={() => setIsCollapsed(!isCollapsed)}
             className={cn(
-              'h-8 w-8 text-zinc-400 hover:text-white',
+              'h-8 w-8 text-muted-foreground hover:text-foreground',
               isCollapsed && 'mx-auto'
             )}
           >
@@ -86,20 +89,20 @@ export function TableOfContents({
 
         {/* Total progress */}
         {!isCollapsed && (
-          <div className="border-b border-zinc-800 p-4">
+          <div className="border-b border-border p-4">
             <div className="mb-2 flex items-center justify-between text-sm">
-              <span className="text-zinc-400">Overall Progress</span>
-              <span className="font-medium text-white">
+              <span className="text-muted-foreground">Overall Progress</span>
+              <span className="font-medium text-foreground">
                 {totalStats.percentage}%
               </span>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-zinc-800">
+            <div className="h-2 overflow-hidden rounded-full bg-muted">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 transition-all duration-500"
+                className="h-full rounded-full bg-primary transition-all duration-500"
                 style={{ width: `${totalStats.percentage}%` }}
               />
             </div>
-            <p className="mt-2 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-muted-foreground">
               {totalStats.filled} of {totalStats.total} fields completed
             </p>
           </div>
@@ -121,21 +124,16 @@ export function TableOfContents({
                         className={cn(
                           'flex w-full items-center justify-center rounded-lg p-3 transition-colors',
                           isActive
-                            ? 'bg-cyan-500/10 text-cyan-400'
-                            : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
+                            ? 'bg-primary/10 text-primary'
+                            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                         )}
                       >
                         {getStatusIcon(stats)}
                       </button>
                     </TooltipTrigger>
-                    <TooltipContent
-                      side="right"
-                      className="border-zinc-800 bg-zinc-900"
-                    >
+                    <TooltipContent side="right">
                       <div className="text-sm">
-                        <p className="font-medium text-white">
-                          {section.shortLabel}
-                        </p>
+                        <p className="font-medium">{section.shortLabel}</p>
                         <p className={cn('text-xs', getStatusColor(stats))}>
                           {stats.filled}/{stats.total} fields
                         </p>
@@ -152,8 +150,8 @@ export function TableOfContents({
                   className={cn(
                     'grid w-full grid-cols-[16px_1fr_auto] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
                     isActive
-                      ? 'bg-cyan-500/10 text-cyan-400'
-                      : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
+                      ? 'bg-primary/10 text-primary'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                   )}
                 >
                   <div className="flex items-center justify-center">
@@ -163,12 +161,12 @@ export function TableOfContents({
                     <p
                       className={cn(
                         'truncate text-sm font-medium',
-                        isActive ? 'text-white' : ''
+                        isActive ? 'text-foreground' : ''
                       )}
                     >
                       {section.shortLabel}
                     </p>
-                    <p className="truncate text-xs text-zinc-500">
+                    <p className="truncate text-xs text-muted-foreground">
                       {section.description}
                     </p>
                   </div>
@@ -191,9 +189,9 @@ export function TableOfContents({
         {/* Footer */}
         {!isCollapsed && (
           <>
-            <Separator className="bg-zinc-800" />
+            <Separator />
             <div className="p-4">
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-muted-foreground">
                 Fill in all sections to generate a complete MiCA-compliant white
                 paper.
               </p>
@@ -204,4 +202,3 @@ export function TableOfContents({
     </TooltipProvider>
   )
 }
-

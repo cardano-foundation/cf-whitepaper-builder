@@ -27,6 +27,7 @@ import {
   SummarySection,
 } from '@/components/form/sections'
 import { TableOfContents } from '@/components/form/table-of-contents'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -105,7 +106,6 @@ function DraftForm() {
 
   // Export to XHTML
   const handleExport = useCallback(async () => {
-    // Dynamically import the generator to avoid loading it initially
     const { generateXHTML } = await import('@/lib/export/xhtml-generator')
     const xhtml = generateXHTML(data)
 
@@ -125,7 +125,7 @@ function DraftForm() {
   const totalStats = getTotalStats()
 
   return (
-    <div className="flex h-screen bg-[#0a0e17]">
+    <div className="bg-background flex h-screen">
       {/* Sidebar TOC */}
       <TableOfContents
         activeSection={activeSection}
@@ -135,7 +135,7 @@ function DraftForm() {
       {/* Main content */}
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* Header */}
-        <header className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/50 px-6 py-3">
+        <header className="border-border bg-card flex items-center justify-between border-b px-6 py-3">
           <div className="flex items-center gap-4">
             <TooltipProvider>
               <Tooltip>
@@ -144,7 +144,7 @@ function DraftForm() {
                     variant="ghost"
                     size="icon"
                     onClick={() => router.push('/')}
-                    className="text-zinc-400 hover:text-white"
+                    className="text-muted-foreground hover:text-foreground"
                   >
                     <Home className="h-5 w-5" />
                   </Button>
@@ -152,12 +152,12 @@ function DraftForm() {
                 <TooltipContent>Back to home</TooltipContent>
               </Tooltip>
             </TooltipProvider>
-            <Separator orientation="vertical" className="h-6 bg-zinc-700" />
+            <Separator orientation="vertical" className="h-6" />
             <div>
-              <h1 className="text-lg font-semibold text-white">
+              <h1 className="text-foreground text-lg font-semibold">
                 MiCA White Paper Draft
               </h1>
-              <p className="text-xs text-zinc-500">
+              <p className="text-muted-foreground text-xs">
                 {data.partD.projectName || 'Untitled'} &middot;{' '}
                 {totalStats.percentage}% complete
               </p>
@@ -166,28 +166,25 @@ function DraftForm() {
 
           <div className="flex items-center gap-2">
             {saveStatus === 'saved' && (
-              <span className="flex items-center gap-1 text-sm text-emerald-400">
+              <span className="flex items-center gap-1 text-sm text-green-600 dark:text-green-400">
                 <Check className="h-4 w-4" />
                 Saved
               </span>
             )}
+
+            <ThemeToggle />
 
             <Button
               variant="outline"
               size="sm"
               onClick={handleSaveDraft}
               disabled={saveStatus === 'saving'}
-              className="border-zinc-700 bg-transparent text-zinc-300 hover:bg-zinc-800 hover:text-white"
             >
               <Save className="mr-2 h-4 w-4" />
               {saveStatus === 'saving' ? 'Saving...' : 'Save Draft'}
             </Button>
 
-            <Button
-              size="sm"
-              onClick={() => setShowExportDialog(true)}
-              className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-600 hover:to-cyan-700"
-            >
+            <Button size="sm" onClick={() => setShowExportDialog(true)}>
               <Download className="mr-2 h-4 w-4" />
               Export XHTML
             </Button>
@@ -195,7 +192,7 @@ function DraftForm() {
         </header>
 
         {/* Form content */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="bg-muted/30 flex-1 overflow-y-auto">
           <div className="mx-auto max-w-4xl space-y-6 p-6">
             <GeneralInfoSection />
             <SummarySection />
@@ -218,41 +215,43 @@ function DraftForm() {
 
       {/* Export dialog */}
       <Dialog open={showExportDialog} onOpenChange={setShowExportDialog}>
-        <DialogContent className="border-zinc-800 bg-zinc-900 text-white sm:max-w-md">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <FileText className="h-5 w-5 text-cyan-400" />
+              <FileText className="text-primary h-5 w-5" />
               Export White Paper
             </DialogTitle>
-            <DialogDescription className="text-zinc-400">
+            <DialogDescription>
               Generate the final XHTML document with embedded XBRL tags.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
             {/* Completion status */}
-            <div className="rounded-lg border border-zinc-700 bg-zinc-800/50 p-4">
+            <div className="border-border bg-muted/50 rounded-lg border p-4">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm text-zinc-300">Completion Status</span>
+                <span className="text-muted-foreground text-sm">
+                  Completion Status
+                </span>
                 <span
                   className={cn(
                     'font-medium',
                     totalStats.percentage === 100
-                      ? 'text-emerald-400'
+                      ? 'text-green-600 dark:text-green-400'
                       : totalStats.percentage > 50
-                        ? 'text-amber-400'
-                        : 'text-red-400'
+                        ? 'text-amber-600 dark:text-amber-400'
+                        : 'text-red-600 dark:text-red-400'
                   )}
                 >
                   {totalStats.percentage}%
                 </span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-zinc-700">
+              <div className="bg-muted h-2 overflow-hidden rounded-full">
                 <div
                   className={cn(
                     'h-full rounded-full transition-all',
                     totalStats.percentage === 100
-                      ? 'bg-emerald-500'
+                      ? 'bg-green-500'
                       : totalStats.percentage > 50
                         ? 'bg-amber-500'
                         : 'bg-red-500'
@@ -260,15 +259,15 @@ function DraftForm() {
                   style={{ width: `${totalStats.percentage}%` }}
                 />
               </div>
-              <p className="mt-2 text-xs text-zinc-500">
+              <p className="text-muted-foreground mt-2 text-xs">
                 {totalStats.filled} of {totalStats.total} fields completed
               </p>
             </div>
 
             {totalStats.percentage < 100 && (
               <div className="flex items-start gap-2 rounded-lg border border-amber-500/20 bg-amber-500/5 p-3">
-                <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
-                <p className="text-sm text-zinc-300">
+                <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-500" />
+                <p className="text-muted-foreground text-sm">
                   Some fields are incomplete. You can still export, but the
                   white paper may not meet all regulatory requirements.
                 </p>
@@ -280,14 +279,10 @@ function DraftForm() {
             <Button
               variant="outline"
               onClick={() => setShowExportDialog(false)}
-              className="border-zinc-700 bg-transparent text-zinc-300 hover:bg-zinc-800 hover:text-white"
             >
               Cancel
             </Button>
-            <Button
-              onClick={handleExport}
-              className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-600 hover:to-cyan-700"
-            >
+            <Button onClick={handleExport}>
               <Download className="mr-2 h-4 w-4" />
               Export XHTML
             </Button>
