@@ -44,7 +44,7 @@ export function LEIField({
         onChange={(e) => onChange(e.target.value.toUpperCase())}
         placeholder="e.g., 5493001KJTIIGC8Y1R12"
         maxLength={20}
-        className="border-zinc-700 bg-zinc-800/50 font-mono text-white uppercase placeholder:text-zinc-500 focus:border-cyan-500 focus:ring-cyan-500/20"
+        className="font-mono uppercase"
       />
     </FormField>
   )

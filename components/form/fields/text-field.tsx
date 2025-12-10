@@ -12,7 +12,7 @@ interface TextFieldProps {
   hint?: string
   error?: string
   placeholder?: string
-  type?: 'text' | 'email' | 'tel' | 'url'
+  type?: 'text' | 'url'
   maxLength?: number
   className?: string
 }
@@ -47,9 +47,7 @@ export function TextField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         maxLength={maxLength}
-        className="border-zinc-700 bg-zinc-800/50 text-white placeholder:text-zinc-500 focus:border-cyan-500 focus:ring-cyan-500/20"
       />
     </FormField>
   )
 }
-

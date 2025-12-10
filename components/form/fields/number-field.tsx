@@ -68,10 +68,10 @@ export function NumberField({
           min={min}
           max={max}
           step={step}
-          className="border-zinc-700 bg-zinc-800/50 pr-12 text-white placeholder:text-zinc-500 focus:border-cyan-500 focus:ring-cyan-500/20 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="pr-12 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         {unit && (
-          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-zinc-500">
+          <span className="text-muted-foreground absolute right-3 top-1/2 -translate-y-1/2 text-sm">
             {unit}
           </span>
         )}
@@ -79,4 +79,3 @@ export function NumberField({
     </FormField>
   )
 }
-

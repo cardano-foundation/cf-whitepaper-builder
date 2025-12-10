@@ -50,19 +50,12 @@ export function SelectField({
       className={className}
     >
       <Select value={value} onValueChange={onChange}>
-        <SelectTrigger
-          id={fieldId}
-          className="border-zinc-700 bg-zinc-800/50 text-white focus:border-cyan-500 focus:ring-cyan-500/20"
-        >
+        <SelectTrigger id={fieldId} className="w-full">
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
-        <SelectContent className="border-zinc-700 bg-zinc-800">
+        <SelectContent>
           {options.map((option) => (
-            <SelectItem
-              key={option.code}
-              value={option.code}
-              className="text-zinc-200 focus:bg-zinc-700 focus:text-white"
-            >
+            <SelectItem key={option.code} value={option.code}>
               {option.name}
             </SelectItem>
           ))}
@@ -71,4 +64,3 @@ export function SelectField({
     </FormField>
   )
 }
-

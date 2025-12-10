@@ -42,17 +42,17 @@ export function BooleanField({
         isFilled={value === true}
         className={className}
       >
-        <div className="rounded-lg border border-zinc-700 bg-zinc-800/30 p-4">
+        <div className="border-border bg-muted/30 rounded-lg border p-4">
           <div className="flex items-start gap-3">
             <Checkbox
               id={fieldId}
               checked={value === true}
               onCheckedChange={(checked) => onChange(checked === true)}
-              className="mt-1 border-zinc-600 data-[state=checked]:border-cyan-500 data-[state=checked]:bg-cyan-500"
+              className="mt-1"
             />
             <Label
               htmlFor={fieldId}
-              className="cursor-pointer text-sm leading-relaxed text-zinc-300"
+              className="text-muted-foreground cursor-pointer text-sm leading-relaxed"
             >
               {fixedText}
             </Label>
@@ -79,11 +79,10 @@ export function BooleanField({
             id={fieldId}
             checked={value === true}
             onCheckedChange={(checked) => onChange(checked === true)}
-            className="border-zinc-600 data-[state=checked]:border-cyan-500 data-[state=checked]:bg-cyan-500"
           />
           <Label
             htmlFor={fieldId}
-            className="cursor-pointer text-sm text-zinc-300"
+            className="text-muted-foreground cursor-pointer text-sm"
           >
             Yes
           </Label>
@@ -107,13 +106,11 @@ export function BooleanField({
           id={fieldId}
           checked={value === true}
           onCheckedChange={onChange}
-          className="data-[state=checked]:bg-cyan-500"
         />
-        <span className="text-sm text-zinc-400">
+        <span className="text-muted-foreground text-sm">
           {value === null ? 'Not set' : value ? 'Yes' : 'No'}
         </span>
       </div>
     </FormField>
   )
 }
-

@@ -9,8 +9,10 @@ import { EU_COUNTRIES } from '@/lib/types/whitepaper'
 import {
   BooleanField,
   DateField,
+  EmailField,
   LEIField,
   NumberField,
+  PhoneField,
   SelectField,
   TextBlockField,
   TextField,
@@ -165,23 +167,19 @@ export function PartASection() {
 
         {/* Contact information */}
         <FieldGrid columns={2}>
-          <TextField
+          <PhoneField
             label="A.8 Contact telephone number"
             fieldId="partA-phone"
             value={partA.contactPhone}
             onChange={(value) => handleUpdate('contactPhone', value)}
-            type="tel"
             required
-            placeholder="+1 234 567 8900"
           />
-          <TextField
+          <EmailField
             label="A.9 E-mail address"
             fieldId="partA-email"
             value={partA.emailAddress}
             onChange={(value) => handleUpdate('emailAddress', value)}
-            type="email"
             required
-            placeholder="contact@company.com"
           />
         </FieldGrid>
 
@@ -211,10 +209,10 @@ export function PartASection() {
             {partA.managementBodyMembers.map((member, index) => (
               <div
                 key={member.id}
-                className="rounded-lg border border-zinc-700/50 bg-zinc-800/30 p-4"
+                className="border-border bg-muted/30 rounded-lg border p-4"
               >
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-sm font-medium text-zinc-300">
+                  <span className="text-foreground text-sm font-medium">
                     Member #{index + 1}
                   </span>
                   {partA.managementBodyMembers.length > 1 && (
@@ -222,7 +220,7 @@ export function PartASection() {
                       variant="ghost"
                       size="sm"
                       onClick={() => removeManagementMember('partA', index)}
-                      className="h-8 text-red-400 hover:bg-red-500/10 hover:text-red-300"
+                      className="text-destructive hover:bg-destructive/10 h-8"
                     >
                       <Trash2 className="mr-1 h-4 w-4" />
                       Remove
@@ -272,7 +270,7 @@ export function PartASection() {
             <Button
               variant="outline"
               onClick={() => addManagementMember('partA')}
-              className="w-full border-dashed border-zinc-700 bg-transparent text-zinc-400 hover:border-cyan-500/50 hover:bg-cyan-500/5 hover:text-cyan-400"
+              className="text-muted-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary w-full border-dashed"
             >
               <Plus className="mr-2 h-4 w-4" />
               Add management body member

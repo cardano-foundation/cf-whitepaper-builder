@@ -40,7 +40,7 @@ export function DateField({
         type="date"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="border-zinc-700 bg-zinc-800/50 text-white focus:border-cyan-500 focus:ring-cyan-500/20 [&::-webkit-calendar-picker-indicator]:invert"
+        className="dark:[&::-webkit-calendar-picker-indicator]:invert"
       />
     </FormField>
   )

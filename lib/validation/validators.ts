@@ -94,44 +94,231 @@ export function validateDate(value: string): ValidationResult {
   return { valid: true }
 }
 
-// Email validation
-export function validateEmail(value: string): ValidationResult {
-  if (!value) {
-    return { valid: false, error: 'Email is required' }
+// Email validation with comprehensive checks
+export function validateEmail(
+  value: string,
+  required = true
+): ValidationResult {
+  if (!value || value.trim() === '') {
+    if (required) {
+      return { valid: false, error: 'Email address is required' }
+    }
+    return { valid: true }
   }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!emailRegex.test(value)) {
+  const trimmed = value.trim().toLowerCase()
+
+  // Check for basic format first
+  if (!trimmed.includes('@')) {
     return {
       valid: false,
-      error: 'Invalid email format',
+      error: 'Email must contain an @ symbol',
+    }
+  }
+
+  const parts = trimmed.split('@')
+  if (parts.length !== 2) {
+    return {
+      valid: false,
+      error: 'Email must have exactly one @ symbol',
+    }
+  }
+
+  const [localPart, domain] = parts
+
+  // Validate local part (before @)
+  if (!localPart || localPart.length === 0) {
+    return {
+      valid: false,
+      error: 'Email local part (before @) cannot be empty',
+    }
+  }
+
+  if (localPart.length > 64) {
+    return {
+      valid: false,
+      error: 'Email local part cannot exceed 64 characters',
+    }
+  }
+
+  // Check for invalid characters in local part
+  // RFC 5321 allows letters, numbers, and certain special chars
+  const localPartRegex = /^[a-z0-9!#$%&'*+/=?^_`{|}~.-]+$/
+  if (!localPartRegex.test(localPart)) {
+    return {
+      valid: false,
+      error: 'Email contains invalid characters before @',
+    }
+  }
+
+  // Check for consecutive dots
+  if (localPart.includes('..')) {
+    return {
+      valid: false,
+      error: 'Email cannot contain consecutive dots',
+    }
+  }
+
+  // Check local part doesn't start or end with a dot
+  if (localPart.startsWith('.') || localPart.endsWith('.')) {
+    return {
+      valid: false,
+      error: 'Email cannot start or end with a dot',
+    }
+  }
+
+  // Validate domain part (after @)
+  if (!domain || domain.length === 0) {
+    return {
+      valid: false,
+      error: 'Email domain (after @) cannot be empty',
+    }
+  }
+
+  if (domain.length > 253) {
+    return {
+      valid: false,
+      error: 'Email domain cannot exceed 253 characters',
+    }
+  }
+
+  // Domain must have at least one dot (e.g., example.com)
+  if (!domain.includes('.')) {
+    return {
+      valid: false,
+      error: 'Email domain must include a top-level domain (e.g., .com)',
+    }
+  }
+
+  // Split domain into labels
+  const domainLabels = domain.split('.')
+
+  // Check each domain label
+  for (const label of domainLabels) {
+    if (!label || label.length === 0) {
+      return {
+        valid: false,
+        error: 'Email domain cannot contain empty labels',
+      }
+    }
+
+    if (label.length > 63) {
+      return {
+        valid: false,
+        error: 'Email domain label cannot exceed 63 characters',
+      }
+    }
+
+    // Domain labels must start and end with alphanumeric
+    if (!/^[a-z0-9]/.test(label) || !/[a-z0-9]$/.test(label)) {
+      return {
+        valid: false,
+        error: 'Email domain labels must start and end with a letter or number',
+      }
+    }
+
+    // Domain labels can only contain alphanumeric and hyphens
+    if (!/^[a-z0-9-]+$/.test(label)) {
+      return {
+        valid: false,
+        error: 'Email domain contains invalid characters',
+      }
+    }
+  }
+
+  // Check TLD (last label) is at least 2 chars and all letters
+  const tld = domainLabels[domainLabels.length - 1]
+  if (tld.length < 2) {
+    return {
+      valid: false,
+      error: 'Email top-level domain must be at least 2 characters',
+    }
+  }
+
+  if (!/^[a-z]+$/.test(tld)) {
+    return {
+      valid: false,
+      error: 'Email top-level domain must contain only letters',
     }
   }
 
   return { valid: true }
 }
 
-// Phone validation (basic)
-export function validatePhone(value: string): ValidationResult {
-  if (!value) {
-    return { valid: false, error: 'Phone number is required' }
+// Phone validation with international format support
+export function validatePhone(
+  value: string,
+  required = true
+): ValidationResult {
+  if (!value || value.trim() === '') {
+    if (required) {
+      return { valid: false, error: 'Phone number is required' }
+    }
+    return { valid: true }
   }
+
+  const trimmed = value.trim()
 
   // Allow digits, spaces, dashes, plus sign, parentheses
   const phoneRegex = /^[+\d\s\-()]+$/
-  if (!phoneRegex.test(value)) {
+  if (!phoneRegex.test(trimmed)) {
     return {
       valid: false,
-      error: 'Invalid phone number format',
+      error: 'Phone number contains invalid characters',
     }
   }
 
-  // Must have at least 6 digits
-  const digitsOnly = value.replace(/\D/g, '')
-  if (digitsOnly.length < 6) {
+  // Extract only digits
+  const digitsOnly = trimmed.replace(/\D/g, '')
+
+  // Must have at least 7 digits (minimum for a valid phone number)
+  if (digitsOnly.length < 7) {
     return {
       valid: false,
-      error: 'Phone number must have at least 6 digits',
+      error: 'Phone number must have at least 7 digits',
+    }
+  }
+
+  // Maximum 15 digits (E.164 standard)
+  if (digitsOnly.length > 15) {
+    return {
+      valid: false,
+      error: 'Phone number cannot exceed 15 digits',
+    }
+  }
+
+  // If starts with +, it should be followed by a country code (1-3 digits)
+  if (trimmed.startsWith('+')) {
+    // Ensure there are digits after the plus
+    const afterPlus = trimmed.substring(1).trim()
+    if (!afterPlus || !/^\d/.test(afterPlus.replace(/[\s\-()]/g, ''))) {
+      return {
+        valid: false,
+        error: 'Phone number must have digits after the country code (+)',
+      }
+    }
+  }
+
+  // Check for balanced parentheses if present
+  const openParens = (trimmed.match(/\(/g) || []).length
+  const closeParens = (trimmed.match(/\)/g) || []).length
+  if (openParens !== closeParens) {
+    return {
+      valid: false,
+      error: 'Phone number has unbalanced parentheses',
+    }
+  }
+
+  // Check that parentheses are properly nested
+  let depth = 0
+  for (const char of trimmed) {
+    if (char === '(') depth++
+    if (char === ')') depth--
+    if (depth < 0) {
+      return {
+        valid: false,
+        error: 'Phone number has incorrectly nested parentheses',
+      }
     }
   }
 
@@ -145,7 +332,14 @@ export function validateURL(value: string): ValidationResult {
   }
 
   try {
-    new URL(value)
+    const url = new URL(value)
+    // Only allow http and https protocols
+    if (!['http:', 'https:'].includes(url.protocol)) {
+      return {
+        valid: false,
+        error: 'URL must use http or https protocol',
+      }
+    }
     return { valid: true }
   } catch {
     return {
