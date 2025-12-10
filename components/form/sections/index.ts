@@ -1,0 +1,13 @@
+export { GeneralInfoSection } from './general-info-section'
+export { SummarySection } from './summary-section'
+export { PartASection } from './part-a-section'
+export { PartBSection } from './part-b-section'
+export { PartCSection } from './part-c-section'
+export { PartDSection } from './part-d-section'
+export { PartESection } from './part-e-section'
+export { PartFSection } from './part-f-section'
+export { PartGSection } from './part-g-section'
+export { PartHSection } from './part-h-section'
+export { PartISection } from './part-i-section'
+export { PartJSection } from './part-j-section'
+
