@@ -1,17 +1,32 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
+import { useCallback, useEffect, useState } from 'react'
+
 import {
-  Save,
-  Download,
-  Home,
-  FileText,
   AlertTriangle,
   Check,
+  Download,
+  FileText,
+  Home,
+  Save,
 } from 'lucide-react'
 
-import { cn } from '@/lib/utils'
+import {
+  GeneralInfoSection,
+  PartASection,
+  PartBSection,
+  PartCSection,
+  PartDSection,
+  PartESection,
+  PartFSection,
+  PartGSection,
+  PartHSection,
+  PartISection,
+  PartJSection,
+  SummarySection,
+} from '@/components/form/sections'
+import { TableOfContents } from '@/components/form/table-of-contents'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -21,7 +36,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import {
   Tooltip,
@@ -33,29 +47,17 @@ import {
   WhitepaperProvider,
   useWhitepaper,
 } from '@/lib/context/whitepaper-context'
-import { TableOfContents } from '@/components/form/table-of-contents'
-import {
-  GeneralInfoSection,
-  SummarySection,
-  PartASection,
-  PartBSection,
-  PartCSection,
-  PartDSection,
-  PartESection,
-  PartFSection,
-  PartGSection,
-  PartHSection,
-  PartISection,
-  PartJSection,
-} from '@/components/form/sections'
 import type { SectionId, WhitepaperData } from '@/lib/types/whitepaper'
+import { cn } from '@/lib/utils'
 
 function DraftForm() {
   const router = useRouter()
   const { data, setData, getTotalStats } = useWhitepaper()
   const [activeSection, setActiveSection] = useState<SectionId>('generalInfo')
   const [showExportDialog, setShowExportDialog] = useState(false)
-  const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle')
+  const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>(
+    'idle'
+  )
 
   // Load draft from sessionStorage on mount
   useEffect(() => {
@@ -94,7 +96,7 @@ function DraftForm() {
     a.click()
     document.body.removeChild(a)
     URL.revokeObjectURL(url)
-    
+
     setTimeout(() => {
       setSaveStatus('saved')
       setTimeout(() => setSaveStatus('idle'), 2000)
@@ -106,7 +108,7 @@ function DraftForm() {
     // Dynamically import the generator to avoid loading it initially
     const { generateXHTML } = await import('@/lib/export/xhtml-generator')
     const xhtml = generateXHTML(data)
-    
+
     const blob = new Blob([xhtml], { type: 'application/xhtml+xml' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -116,7 +118,7 @@ function DraftForm() {
     a.click()
     document.body.removeChild(a)
     URL.revokeObjectURL(url)
-    
+
     setShowExportDialog(false)
   }, [data])
 
@@ -169,7 +171,7 @@ function DraftForm() {
                 Saved
               </span>
             )}
-            
+
             <Button
               variant="outline"
               size="sm"
@@ -193,7 +195,7 @@ function DraftForm() {
         </header>
 
         {/* Form content */}
-        <ScrollArea className="flex-1">
+        <div className="flex-1 overflow-y-auto">
           <div className="mx-auto max-w-4xl space-y-6 p-6">
             <GeneralInfoSection />
             <SummarySection />
@@ -211,7 +213,7 @@ function DraftForm() {
             {/* Bottom padding */}
             <div className="h-24" />
           </div>
-        </ScrollArea>
+        </div>
       </div>
 
       {/* Export dialog */}
@@ -303,4 +305,3 @@ export default function DraftPage() {
     </WhitepaperProvider>
   )
 }
-

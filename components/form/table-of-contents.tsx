@@ -12,7 +12,6 @@ import {
 
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import {
   Tooltip,
@@ -56,8 +55,8 @@ export function TableOfContents({
     <TooltipProvider delayDuration={0}>
       <div
         className={cn(
-          'relative flex h-full flex-col border-r border-zinc-800 bg-zinc-950 transition-all duration-300',
-          isCollapsed ? 'w-16' : 'w-72'
+          'relative flex h-full flex-shrink-0 flex-col border-r border-zinc-800 bg-zinc-950 transition-all duration-300',
+          isCollapsed ? 'w-16' : 'w-80'
         )}
       >
         {/* Header */}
@@ -107,7 +106,7 @@ export function TableOfContents({
         )}
 
         {/* Sections list */}
-        <ScrollArea className="flex-1">
+        <div className="flex-1 overflow-y-auto">
           <div className={cn('space-y-1 p-2', isCollapsed && 'px-2')}>
             {SECTIONS.map((section) => {
               const stats = getSectionStats(section.id)
@@ -151,14 +150,16 @@ export function TableOfContents({
                   key={section.id}
                   onClick={() => onSectionClick(section.id)}
                   className={cn(
-                    'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
+                    'grid w-full grid-cols-[16px_1fr_auto] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
                     isActive
                       ? 'bg-cyan-500/10 text-cyan-400'
                       : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
                   )}
                 >
-                  {getStatusIcon(stats)}
-                  <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-center">
+                    {getStatusIcon(stats)}
+                  </div>
+                  <div className="min-w-0">
                     <p
                       className={cn(
                         'truncate text-sm font-medium',
@@ -168,10 +169,10 @@ export function TableOfContents({
                       {section.shortLabel}
                     </p>
                     <p className="truncate text-xs text-zinc-500">
-                      {section.description.slice(0, 40)}...
+                      {section.description}
                     </p>
                   </div>
-                  <div className="text-right">
+                  <div className="w-12 text-right">
                     <span
                       className={cn(
                         'text-xs font-medium tabular-nums',
@@ -185,7 +186,7 @@ export function TableOfContents({
               )
             })}
           </div>
-        </ScrollArea>
+        </div>
 
         {/* Footer */}
         {!isCollapsed && (
