@@ -106,7 +106,7 @@ export function Subsection({ title, children, className }: SubsectionProps) {
   return (
     <div className={cn('space-y-4', className)}>
       <h3 className="text-sm font-medium text-foreground">{title}</h3>
-      <div className="space-y-4 rounded-lg border border-border bg-muted/30 p-4">
+      <div className="space-y-4 rounded-lg border border-border bg-muted/5 dark:bg-muted/20 p-4">
         {children}
       </div>
     </div>

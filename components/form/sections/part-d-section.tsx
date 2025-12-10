@@ -66,16 +66,16 @@ export function PartDSection() {
             {partD.personsInvolved.map((person, index) => (
               <div
                 key={person.id}
-                className="rounded-lg border border-zinc-700/50 bg-zinc-800/30 p-4"
+                className="border-border bg-background rounded-lg border p-4"
               >
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-sm font-medium text-zinc-300">Person #{index + 1}</span>
+                  <span className="text-foreground text-sm font-medium">Person #{index + 1}</span>
                   {partD.personsInvolved.length > 1 && (
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => removeProjectPerson(index)}
-                      className="h-8 text-red-400 hover:bg-red-500/10 hover:text-red-300"
+                      className="text-destructive hover:bg-destructive/10 h-8"
                     >
                       <Trash2 className="mr-1 h-4 w-4" />
                       Remove
@@ -122,7 +122,7 @@ export function PartDSection() {
             <Button
               variant="outline"
               onClick={addProjectPerson}
-              className="w-full border-dashed border-zinc-700 bg-transparent text-zinc-400 hover:border-cyan-500/50 hover:bg-cyan-500/5 hover:text-cyan-400"
+              className="text-muted-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary w-full border-dashed"
             >
               <Plus className="mr-2 h-4 w-4" />
               Add person involved in project

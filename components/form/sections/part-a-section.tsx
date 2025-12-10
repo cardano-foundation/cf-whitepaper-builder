@@ -209,7 +209,7 @@ export function PartASection() {
             {partA.managementBodyMembers.map((member, index) => (
               <div
                 key={member.id}
-                className="border-border bg-muted/30 rounded-lg border p-4"
+                className="border-border bg-background rounded-lg border p-4"
               >
                 <div className="mb-3 flex items-center justify-between">
                   <span className="text-foreground text-sm font-medium">

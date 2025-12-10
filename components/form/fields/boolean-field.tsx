@@ -42,7 +42,7 @@ export function BooleanField({
         isFilled={value === true}
         className={className}
       >
-        <div className="border-border bg-muted/30 rounded-lg border p-4">
+        <div className="border-border bg-muted/5 dark:bg-muted/20 rounded-lg border p-4">
           <div className="flex items-start gap-3">
             <Checkbox
               id={fieldId}
