@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
+
 import { ThemeProvider } from '@/components/theme-provider'
 import { WhitepaperProvider } from '@/lib/context/whitepaper-context'
 
@@ -18,9 +19,23 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'MiCA Whitepaper Generator | OTHR Tokens',
+  title: 'MiCA Whitepaper Generator',
   description:
     'Generate MiCA-compliant crypto-asset white papers for tokens other than asset-referenced tokens or e-money tokens (OTHR)',
+  icons: {
+    icon: [
+      {
+        media: '(prefers-color-scheme: dark)',
+        url: '/favicons/icon-light.png',
+        href: '/favicons/icon-light.png',
+      },
+      {
+        media: '(prefers-color-scheme: light)',
+        url: '/favicons/icon-dark.png',
+        href: '/favicons/icon-dark.png',
+      },
+    ],
+  },
 }
 
 export default function RootLayout({
