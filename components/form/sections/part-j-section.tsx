@@ -26,8 +26,8 @@ export function PartJSection() {
 
         {/* Mandatory information */}
         <Subsection title="Mandatory information on principal adverse impacts">
-          <div className="mb-4 rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-4">
-            <p className="text-sm text-zinc-300">
+          <div className="mb-4 rounded-lg border border-primary/30 bg-primary/5 p-4 dark:border-primary/20 dark:bg-primary/10">
+            <p className="text-foreground/80 text-sm">
               General information about adverse impacts of the consensus mechanism used.
             </p>
           </div>

@@ -47,9 +47,9 @@ export function PartCSection() {
   return (
     <SectionWrapper sectionId="partC">
       <div className="space-y-8">
-        <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-4">
-          <p className="text-sm text-zinc-300">
-            <strong className="text-amber-400">Note:</strong> Part C is only applicable if the
+        <div className="rounded-lg border border-amber-600/30 bg-amber-50 p-4 dark:border-amber-500/20 dark:bg-amber-500/10">
+          <p className="text-amber-900 text-sm dark:text-amber-100">
+            <strong className="text-amber-700 dark:text-amber-400">Note:</strong> Part C is only applicable if the
             crypto-asset white paper is drawn up by the operator of a trading platform or other
             persons pursuant to Article 6(1), second subparagraph, of Regulation (EU) 2023/1114.
           </p>
