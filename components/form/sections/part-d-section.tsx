@@ -2,15 +2,21 @@
 
 import { Plus, Trash2 } from 'lucide-react'
 
+import { Button } from '@/components/ui/button'
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 import { EU_COUNTRIES, PERSON_TYPES } from '@/lib/types/whitepaper'
-import { SectionWrapper, Subsection, FieldGrid } from '../section-wrapper'
-import { TextField, TextBlockField, SelectField, BooleanField } from '../fields'
-import { Button } from '@/components/ui/button'
+
+import { BooleanField, SelectField, TextBlockField, TextField } from '../fields'
+import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
 
 export function PartDSection() {
-  const { data, updateSection, addProjectPerson, removeProjectPerson, updateProjectPerson } =
-    useWhitepaper()
+  const {
+    data,
+    updateSection,
+    addProjectPerson,
+    removeProjectPerson,
+    updateProjectPerson,
+  } = useWhitepaper()
   const { partD } = data
 
   const handleUpdate = (field: keyof typeof partD, value: unknown) => {
@@ -69,7 +75,9 @@ export function PartDSection() {
                 className="border-border bg-background rounded-lg border p-4"
               >
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-foreground text-sm font-medium">Person #{index + 1}</span>
+                  <span className="text-foreground text-sm font-medium">
+                    Person #{index + 1}
+                  </span>
                   {partD.personsInvolved.length > 1 && (
                     <Button
                       variant="ghost"
@@ -87,7 +95,9 @@ export function PartDSection() {
                     label="Type of person"
                     fieldId={`partD-person-${person.id}-type`}
                     value={person.type}
-                    onChange={(value) => updateProjectPerson(index, { type: value })}
+                    onChange={(value) =>
+                      updateProjectPerson(index, { type: value })
+                    }
                     options={PERSON_TYPES}
                     required
                     placeholder="Select type"
@@ -96,7 +106,9 @@ export function PartDSection() {
                     label="Name of person"
                     fieldId={`partD-person-${person.id}-name`}
                     value={person.name}
-                    onChange={(value) => updateProjectPerson(index, { name: value })}
+                    onChange={(value) =>
+                      updateProjectPerson(index, { name: value })
+                    }
                     required
                     placeholder="Full name"
                   />
@@ -104,7 +116,9 @@ export function PartDSection() {
                     label="Business address of person"
                     fieldId={`partD-person-${person.id}-address`}
                     value={person.businessAddress}
-                    onChange={(value) => updateProjectPerson(index, { businessAddress: value })}
+                    onChange={(value) =>
+                      updateProjectPerson(index, { businessAddress: value })
+                    }
                     required
                     placeholder="Business address"
                   />
@@ -112,7 +126,9 @@ export function PartDSection() {
                     label="Domicile of company"
                     fieldId={`partD-person-${person.id}-domicile`}
                     value={person.domicile}
-                    onChange={(value) => updateProjectPerson(index, { domicile: value })}
+                    onChange={(value) =>
+                      updateProjectPerson(index, { domicile: value })
+                    }
                     options={EU_COUNTRIES}
                     placeholder="Select country"
                   />
@@ -135,7 +151,9 @@ export function PartDSection() {
           label="D.6 Utility token classification"
           fieldId="partD-utilityTokenClassification"
           value={partD.utilityTokenClassification}
-          onChange={(value) => handleUpdate('utilityTokenClassification', value)}
+          onChange={(value) =>
+            handleUpdate('utilityTokenClassification', value)
+          }
           hint="Is this crypto-asset classified as a utility token?"
         />
 
@@ -156,6 +174,7 @@ export function PartDSection() {
             fieldId="partD-pastMilestones"
             value={partD.pastMilestones}
             onChange={(value) => handleUpdate('pastMilestones', value)}
+            required
             placeholder="Describe milestones already achieved..."
             rows={4}
           />
@@ -164,6 +183,7 @@ export function PartDSection() {
             fieldId="partD-futureMilestones"
             value={partD.futureMilestones}
             onChange={(value) => handleUpdate('futureMilestones', value)}
+            required
             placeholder="Describe planned future milestones and roadmap..."
             rows={4}
           />
@@ -174,6 +194,7 @@ export function PartDSection() {
           fieldId="partD-resourceAllocation"
           value={partD.resourceAllocation}
           onChange={(value) => handleUpdate('resourceAllocation', value)}
+          required
           placeholder="Describe how resources are allocated to the project..."
         />
 
@@ -182,10 +203,10 @@ export function PartDSection() {
           fieldId="partD-plannedUse"
           value={partD.plannedUseOfFunds}
           onChange={(value) => handleUpdate('plannedUseOfFunds', value)}
+          required
           placeholder="Describe the planned use of funds raised..."
         />
       </div>
     </SectionWrapper>
   )
 }
-

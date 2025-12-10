@@ -1,9 +1,20 @@
 'use client'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
-import { EU_COUNTRIES, SUBMISSION_TYPES, WHITEPAPER_TYPES } from '@/lib/types/whitepaper'
-import { SectionWrapper, Subsection, FieldGrid } from '../section-wrapper'
-import { TextField, TextBlockField, DateField, SelectField, BooleanField } from '../fields'
+import {
+  EU_COUNTRIES,
+  SUBMISSION_TYPES,
+  WHITEPAPER_TYPES,
+} from '@/lib/types/whitepaper'
+
+import {
+  BooleanField,
+  DateField,
+  SelectField,
+  TextBlockField,
+  TextField,
+} from '../fields'
+import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
 
 export function PartFSection() {
   const { data, updateSection } = useWhitepaper()
@@ -30,6 +41,7 @@ export function PartFSection() {
           fieldId="partF-functionality"
           value={partF.tokenFunctionality}
           onChange={(value) => handleUpdate('tokenFunctionality', value)}
+          required
           placeholder="Describe the token's functionality..."
           rows={4}
         />
@@ -60,7 +72,6 @@ export function PartFSection() {
               value={partF.submissionType}
               onChange={(value) => handleUpdate('submissionType', value)}
               options={SUBMISSION_TYPES}
-              required
               placeholder="Select submission type"
             />
           </FieldGrid>
@@ -70,6 +81,7 @@ export function PartFSection() {
             fieldId="partF-characteristics"
             value={partF.tokenCharacteristics}
             onChange={(value) => handleUpdate('tokenCharacteristics', value)}
+            required
             placeholder="Describe additional token characteristics..."
             rows={3}
           />
@@ -80,6 +92,7 @@ export function PartFSection() {
               fieldId="partF-commercialName"
               value={partF.commercialName}
               onChange={(value) => handleUpdate('commercialName', value)}
+              required
               placeholder="Commercial/trading name"
             />
             <TextField
@@ -87,6 +100,7 @@ export function PartFSection() {
               fieldId="partF-website"
               value={partF.issuerWebsite}
               onChange={(value) => handleUpdate('issuerWebsite', value)}
+              required
               type="url"
               placeholder="https://..."
             />
@@ -98,12 +112,14 @@ export function PartFSection() {
               fieldId="partF-startDate"
               value={partF.startingDate}
               onChange={(value) => handleUpdate('startingDate', value)}
+              required
             />
             <DateField
               label="F.10 Publication date"
               fieldId="partF-pubDate"
               value={partF.publicationDate}
               onChange={(value) => handleUpdate('publicationDate', value)}
+              required
             />
           </FieldGrid>
 
@@ -121,6 +137,7 @@ export function PartFSection() {
             fieldId="partF-languages"
             value={partF.whitepaperLanguages}
             onChange={(value) => handleUpdate('whitepaperLanguages', value)}
+            required
             placeholder="e.g., English, German"
           />
 
@@ -129,15 +146,18 @@ export function PartFSection() {
               label="F.13 Digital token identifier code"
               fieldId="partF-dti"
               value={partF.digitalTokenIdentifier}
-              onChange={(value) => handleUpdate('digitalTokenIdentifier', value)}
-              required
+              onChange={(value) =>
+                handleUpdate('digitalTokenIdentifier', value)
+              }
               placeholder="Token identifier"
             />
             <TextField
               label="F.14 Functionally fungible group digital token identifier"
               fieldId="partF-ffgDti"
               value={partF.fungibleGroupIdentifier}
-              onChange={(value) => handleUpdate('fungibleGroupIdentifier', value)}
+              onChange={(value) =>
+                handleUpdate('fungibleGroupIdentifier', value)
+              }
               placeholder="Group identifier (if applicable)"
             />
           </FieldGrid>
@@ -190,4 +210,3 @@ export function PartFSection() {
     </SectionWrapper>
   )
 }
-

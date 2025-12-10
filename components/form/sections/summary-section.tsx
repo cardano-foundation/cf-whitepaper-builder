@@ -1,8 +1,9 @@
 'use client'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
-import { SectionWrapper } from '../section-wrapper'
+
 import { BooleanField, TextBlockField } from '../fields'
+import { SectionWrapper } from '../section-wrapper'
 
 const WARNING_STATEMENT = `Warning
 
@@ -38,7 +39,10 @@ export function SummarySection() {
           label="08 Characteristics of the crypto-asset"
           fieldId="cryptoAssetCharacteristics"
           value={summary.cryptoAssetCharacteristics}
-          onChange={(value) => handleUpdate('cryptoAssetCharacteristics', value)}
+          onChange={(value) =>
+            handleUpdate('cryptoAssetCharacteristics', value)
+          }
+          required
           placeholder="Describe the key characteristics of the crypto-asset..."
           rows={5}
         />
@@ -57,6 +61,7 @@ export function SummarySection() {
           fieldId="keyOfferInfo"
           value={summary.keyOfferInfo}
           onChange={(value) => handleUpdate('keyOfferInfo', value)}
+          required
           placeholder="Summarize key information about the public offer or admission to trading..."
           rows={4}
         />
@@ -64,4 +69,3 @@ export function SummarySection() {
     </SectionWrapper>
   )
 }
-

@@ -1,8 +1,9 @@
 'use client'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
-import { SectionWrapper, FieldGrid } from '../section-wrapper'
-import { DateField, BooleanField } from '../fields'
+
+import { BooleanField, DateField } from '../fields'
+import { FieldGrid, SectionWrapper } from '../section-wrapper'
 
 // Fixed legal statements
 const COMPLIANCE_STATEMENT = `This crypto-asset white paper complies with Title II of Regulation (EU) 2023/1114 of the European Parliament and of the Council and, to the best of the knowledge of the management body, the information presented in the crypto-asset white paper is fair, clear and not misleading and the crypto-asset white paper makes no omission likely to affect its import.`
@@ -27,6 +28,7 @@ export function GeneralInfoSection() {
           fieldId="notificationDate"
           value={generalInfo.notificationDate}
           onChange={(value) => handleUpdate('notificationDate', value)}
+          required
           hint="The date when this white paper is notified to the competent authority"
         />
 
@@ -60,4 +62,3 @@ export function GeneralInfoSection() {
     </SectionWrapper>
   )
 }
-

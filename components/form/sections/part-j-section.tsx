@@ -1,8 +1,9 @@
 'use client'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
-import { SectionWrapper, Subsection, FieldGrid } from '../section-wrapper'
-import { TextField, TextBlockField, DateField, NumberField } from '../fields'
+
+import { DateField, NumberField, TextBlockField, TextField } from '../fields'
+import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
 
 export function PartJSection() {
   const { data, updateSection } = useWhitepaper()
@@ -20,15 +21,17 @@ export function PartJSection() {
           fieldId="partJ-adverseImpacts"
           value={partJ.adverseImpacts}
           onChange={(value) => handleUpdate('adverseImpacts', value)}
+          required
           placeholder="Describe the adverse environmental impacts..."
           rows={4}
         />
 
         {/* Mandatory information */}
         <Subsection title="Mandatory information on principal adverse impacts">
-          <div className="mb-4 rounded-lg border border-primary/30 bg-primary/5 p-4 dark:border-primary/20 dark:bg-primary/10">
+          <div className="border-primary/30 bg-primary/5 dark:border-primary/20 dark:bg-primary/10 mb-4 rounded-lg border p-4">
             <p className="text-foreground/80 text-sm">
-              General information about adverse impacts of the consensus mechanism used.
+              General information about adverse impacts of the consensus
+              mechanism used.
             </p>
           </div>
 
@@ -54,7 +57,9 @@ export function PartJSection() {
               label="S.3 Name of the crypto-asset"
               fieldId="partJ-cryptoAssetName"
               value={partJ.cryptoAssetNameSustainability}
-              onChange={(value) => handleUpdate('cryptoAssetNameSustainability', value)}
+              onChange={(value) =>
+                handleUpdate('cryptoAssetNameSustainability', value)
+              }
               placeholder="Crypto-asset name"
             />
             <TextField
@@ -62,6 +67,7 @@ export function PartJSection() {
               fieldId="partJ-consensusMechanism"
               value={partJ.consensusMechanism}
               onChange={(value) => handleUpdate('consensusMechanism', value)}
+              required
               placeholder="e.g., Proof of Stake"
             />
           </FieldGrid>
@@ -104,7 +110,9 @@ export function PartJSection() {
             label="S.9 Energy consumption sources and methodologies"
             fieldId="partJ-energyMethodology"
             value={partJ.energyConsumptionMethodology}
-            onChange={(value) => handleUpdate('energyConsumptionMethodology', value)}
+            onChange={(value) =>
+              handleUpdate('energyConsumptionMethodology', value)
+            }
             placeholder="Describe sources and methodologies used..."
             rows={3}
           />
@@ -117,7 +125,9 @@ export function PartJSection() {
               label="S.10 Renewable energy consumption"
               fieldId="partJ-renewableEnergy"
               value={partJ.renewableEnergyConsumption}
-              onChange={(value) => handleUpdate('renewableEnergyConsumption', value)}
+              onChange={(value) =>
+                handleUpdate('renewableEnergyConsumption', value)
+              }
               unit="%"
               placeholder="Percentage"
             />
@@ -205,7 +215,9 @@ export function PartJSection() {
                 label="Energy use reduction target (absolute value)"
                 fieldId="partJ-energyReductionAbsolute"
                 value={partJ.energyUseReductionAbsolute}
-                onChange={(value) => handleUpdate('energyUseReductionAbsolute', value)}
+                onChange={(value) =>
+                  handleUpdate('energyUseReductionAbsolute', value)
+                }
                 unit="kWh"
                 placeholder="Absolute reduction"
               />
@@ -213,7 +225,9 @@ export function PartJSection() {
                 label="Energy use reduction target (percentage)"
                 fieldId="partJ-energyReductionPercent"
                 value={partJ.energyUseReductionPercent}
-                onChange={(value) => handleUpdate('energyUseReductionPercent', value)}
+                onChange={(value) =>
+                  handleUpdate('energyUseReductionPercent', value)
+                }
                 unit="%"
                 placeholder="Percentage reduction"
               />
@@ -309,7 +323,9 @@ export function PartJSection() {
               label="S.29 Impact of use of equipment on natural resources"
               fieldId="partJ-naturalResourcesImpact"
               value={partJ.naturalResourcesImpact}
-              onChange={(value) => handleUpdate('naturalResourcesImpact', value)}
+              onChange={(value) =>
+                handleUpdate('naturalResourcesImpact', value)
+              }
               placeholder="Describe impact on natural resources..."
               rows={3}
             />
@@ -317,7 +333,9 @@ export function PartJSection() {
               label="S.30 Natural resources use reduction targets or commitments"
               fieldId="partJ-naturalResourcesTargets"
               value={partJ.naturalResourcesReductionTargets}
-              onChange={(value) => handleUpdate('naturalResourcesReductionTargets', value)}
+              onChange={(value) =>
+                handleUpdate('naturalResourcesReductionTargets', value)
+              }
               placeholder="Describe reduction targets..."
               rows={3}
             />
@@ -373,7 +391,9 @@ export function PartJSection() {
             label="S.36 Natural resources sources and methodologies"
             fieldId="partJ-naturalResourcesMethodology"
             value={partJ.naturalResourcesMethodology}
-            onChange={(value) => handleUpdate('naturalResourcesMethodology', value)}
+            onChange={(value) =>
+              handleUpdate('naturalResourcesMethodology', value)
+            }
             placeholder="Describe natural resources sources and methodologies..."
             rows={3}
           />
@@ -382,4 +402,3 @@ export function PartJSection() {
     </SectionWrapper>
   )
 }
-

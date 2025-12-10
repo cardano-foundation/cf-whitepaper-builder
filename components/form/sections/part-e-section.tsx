@@ -2,21 +2,22 @@
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 import {
-  PUBLIC_OFFERING_TYPES,
   CURRENCIES,
-  TARGETED_HOLDERS,
   PLACEMENT_FORMS,
+  PUBLIC_OFFERING_TYPES,
+  TARGETED_HOLDERS,
 } from '@/lib/types/whitepaper'
-import { SectionWrapper, Subsection, FieldGrid } from '../section-wrapper'
+
 import {
-  TextField,
-  TextBlockField,
-  DateField,
-  SelectField,
   BooleanField,
-  NumberField,
+  DateField,
   LEIField,
+  NumberField,
+  SelectField,
+  TextBlockField,
+  TextField,
 } from '../fields'
+import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
 
 export function PartESection() {
   const { data, updateSection } = useWhitepaper()
@@ -56,14 +57,18 @@ export function PartESection() {
               label="Target expressed in currency"
               fieldId="partE-targetCurrency"
               value={partE.fundraisingTargetCurrency}
-              onChange={(value) => handleUpdate('fundraisingTargetCurrency', value)}
+              onChange={(value) =>
+                handleUpdate('fundraisingTargetCurrency', value)
+              }
               placeholder="Amount"
             />
             <SelectField
               label="Currency"
               fieldId="partE-targetCurrencyCode"
               value={partE.fundraisingTargetCurrencyCode}
-              onChange={(value) => handleUpdate('fundraisingTargetCurrencyCode', value)}
+              onChange={(value) =>
+                handleUpdate('fundraisingTargetCurrencyCode', value)
+              }
               options={CURRENCIES}
             />
           </FieldGrid>
@@ -72,14 +77,18 @@ export function PartESection() {
               label="Target expressed in units"
               fieldId="partE-targetUnits"
               value={partE.fundraisingTargetUnits}
-              onChange={(value) => handleUpdate('fundraisingTargetUnits', value)}
+              onChange={(value) =>
+                handleUpdate('fundraisingTargetUnits', value)
+              }
               placeholder="Number of units"
             />
             <TextField
               label="Target expressed in digital token identifier"
               fieldId="partE-targetTokenId"
               value={partE.fundraisingTargetTokenId}
-              onChange={(value) => handleUpdate('fundraisingTargetTokenId', value)}
+              onChange={(value) =>
+                handleUpdate('fundraisingTargetTokenId', value)
+              }
               placeholder="Token identifier"
             />
           </FieldGrid>
@@ -92,14 +101,18 @@ export function PartESection() {
               label="Goals expressed in currency"
               fieldId="partE-minCurrency"
               value={partE.minSubscriptionCurrency}
-              onChange={(value) => handleUpdate('minSubscriptionCurrency', value)}
+              onChange={(value) =>
+                handleUpdate('minSubscriptionCurrency', value)
+              }
               placeholder="Amount"
             />
             <SelectField
               label="Currency"
               fieldId="partE-minCurrencyCode"
               value={partE.minSubscriptionCurrencyCode}
-              onChange={(value) => handleUpdate('minSubscriptionCurrencyCode', value)}
+              onChange={(value) =>
+                handleUpdate('minSubscriptionCurrencyCode', value)
+              }
               options={CURRENCIES}
             />
           </FieldGrid>
@@ -115,7 +128,9 @@ export function PartESection() {
               label="Goals expressed in digital token identifier"
               fieldId="partE-minTokenId"
               value={partE.minSubscriptionTokenId}
-              onChange={(value) => handleUpdate('minSubscriptionTokenId', value)}
+              onChange={(value) =>
+                handleUpdate('minSubscriptionTokenId', value)
+              }
               placeholder="Token identifier"
             />
           </FieldGrid>
@@ -128,14 +143,18 @@ export function PartESection() {
               label="Goals expressed in currency"
               fieldId="partE-maxCurrency"
               value={partE.maxSubscriptionCurrency}
-              onChange={(value) => handleUpdate('maxSubscriptionCurrency', value)}
+              onChange={(value) =>
+                handleUpdate('maxSubscriptionCurrency', value)
+              }
               placeholder="Amount"
             />
             <SelectField
               label="Currency"
               fieldId="partE-maxCurrencyCode"
               value={partE.maxSubscriptionCurrencyCode}
-              onChange={(value) => handleUpdate('maxSubscriptionCurrencyCode', value)}
+              onChange={(value) =>
+                handleUpdate('maxSubscriptionCurrencyCode', value)
+              }
               options={CURRENCIES}
             />
           </FieldGrid>
@@ -151,7 +170,9 @@ export function PartESection() {
               label="Goals expressed in digital token identifier"
               fieldId="partE-maxTokenId"
               value={partE.maxSubscriptionTokenId}
-              onChange={(value) => handleUpdate('maxSubscriptionTokenId', value)}
+              onChange={(value) =>
+                handleUpdate('maxSubscriptionTokenId', value)
+              }
               placeholder="Token identifier"
             />
           </FieldGrid>
@@ -163,14 +184,18 @@ export function PartESection() {
             label="E.6 Oversubscription acceptance"
             fieldId="partE-oversubscription"
             value={partE.oversubscriptionAcceptance}
-            onChange={(value) => handleUpdate('oversubscriptionAcceptance', value)}
+            onChange={(value) =>
+              handleUpdate('oversubscriptionAcceptance', value)
+            }
             hint="Will oversubscription be accepted?"
           />
           <TextField
             label="E.7 Oversubscription allocation"
             fieldId="partE-oversubscriptionAllocation"
             value={partE.oversubscriptionAllocation}
-            onChange={(value) => handleUpdate('oversubscriptionAllocation', value)}
+            onChange={(value) =>
+              handleUpdate('oversubscriptionAllocation', value)
+            }
             placeholder="Describe allocation method"
           />
         </FieldGrid>
@@ -183,6 +208,7 @@ export function PartESection() {
               fieldId="partE-issuePrice"
               value={partE.issuePrice}
               onChange={(value) => handleUpdate('issuePrice', value)}
+              required
               placeholder="Price"
             />
             <SelectField
@@ -191,6 +217,7 @@ export function PartESection() {
               value={partE.issuePriceCurrency}
               onChange={(value) => handleUpdate('issuePriceCurrency', value)}
               options={CURRENCIES}
+              required
             />
             <TextField
               label="E.9 Other tokens"
@@ -209,14 +236,18 @@ export function PartESection() {
               label="Fee expressed in currency"
               fieldId="partE-feeCurrency"
               value={partE.subscriptionFeeCurrency}
-              onChange={(value) => handleUpdate('subscriptionFeeCurrency', value)}
+              onChange={(value) =>
+                handleUpdate('subscriptionFeeCurrency', value)
+              }
               placeholder="Amount"
             />
             <SelectField
               label="Currency"
               fieldId="partE-feeCurrencyCode"
               value={partE.subscriptionFeeCurrencyCode}
-              onChange={(value) => handleUpdate('subscriptionFeeCurrencyCode', value)}
+              onChange={(value) =>
+                handleUpdate('subscriptionFeeCurrencyCode', value)
+              }
               options={CURRENCIES}
             />
           </FieldGrid>
@@ -232,7 +263,9 @@ export function PartESection() {
               label="Fee expressed in digital token identifier"
               fieldId="partE-feeTokenId"
               value={partE.subscriptionFeeTokenId}
-              onChange={(value) => handleUpdate('subscriptionFeeTokenId', value)}
+              onChange={(value) =>
+                handleUpdate('subscriptionFeeTokenId', value)
+              }
               placeholder="Token identifier"
             />
           </FieldGrid>
@@ -243,6 +276,7 @@ export function PartESection() {
           fieldId="partE-priceMethod"
           value={partE.priceMethod}
           onChange={(value) => handleUpdate('priceMethod', value)}
+          required
           placeholder="Describe how the offer price is determined"
         />
 
@@ -251,6 +285,7 @@ export function PartESection() {
           fieldId="partE-totalTokens"
           value={partE.totalOfferedTokens}
           onChange={(value) => handleUpdate('totalOfferedTokens', value)}
+          required
           isInteger
           placeholder="Total number of tokens"
         />
@@ -262,6 +297,7 @@ export function PartESection() {
             value={partE.targetedHolders}
             onChange={(value) => handleUpdate('targetedHolders', value)}
             options={TARGETED_HOLDERS}
+            required
             placeholder="Select target audience"
           />
           <TextField
@@ -278,6 +314,7 @@ export function PartESection() {
           fieldId="partE-reimbursementNotice"
           value={partE.reimbursementNotice}
           onChange={(value) => handleUpdate('reimbursementNotice', value)}
+          required
         />
 
         <FieldGrid columns={2}>
@@ -321,6 +358,7 @@ export function PartESection() {
           fieldId="partE-timeLimited"
           value={partE.timeLimitedOffer}
           onChange={(value) => handleUpdate('timeLimitedOffer', value)}
+          required
           hint="Is the offer time-limited?"
         />
 
@@ -330,13 +368,17 @@ export function PartESection() {
               label="E.21 Subscription period beginning"
               fieldId="partE-subStart"
               value={partE.subscriptionPeriodStart}
-              onChange={(value) => handleUpdate('subscriptionPeriodStart', value)}
+              onChange={(value) =>
+                handleUpdate('subscriptionPeriodStart', value)
+              }
+              required
             />
             <DateField
               label="E.22 Subscription period end"
               fieldId="partE-subEnd"
               value={partE.subscriptionPeriodEnd}
               onChange={(value) => handleUpdate('subscriptionPeriodEnd', value)}
+              required
             />
           </FieldGrid>
         )}
@@ -346,6 +388,7 @@ export function PartESection() {
           fieldId="partE-safeguarding"
           value={partE.safeguardingArrangements}
           onChange={(value) => handleUpdate('safeguardingArrangements', value)}
+          required
           placeholder="Describe safeguarding arrangements..."
           rows={3}
         />
@@ -355,6 +398,7 @@ export function PartESection() {
           fieldId="partE-paymentMethods"
           value={partE.paymentMethods}
           onChange={(value) => handleUpdate('paymentMethods', value)}
+          required
           placeholder="Describe accepted payment methods..."
           rows={3}
         />
@@ -373,6 +417,7 @@ export function PartESection() {
           fieldId="partE-withdrawal"
           value={partE.rightOfWithdrawal}
           onChange={(value) => handleUpdate('rightOfWithdrawal', value)}
+          required
           placeholder="Describe the right of withdrawal..."
           rows={3}
         />
@@ -383,6 +428,7 @@ export function PartESection() {
             fieldId="partE-transfer"
             value={partE.transferOfTokens}
             onChange={(value) => handleUpdate('transferOfTokens', value)}
+            required
             placeholder="Describe the token transfer process..."
             rows={3}
           />
@@ -464,6 +510,7 @@ export function PartESection() {
           fieldId="partE-costs"
           value={partE.involvedCosts}
           onChange={(value) => handleUpdate('involvedCosts', value)}
+          required
           placeholder="Describe all costs involved..."
           rows={3}
         />
@@ -482,6 +529,7 @@ export function PartESection() {
           fieldId="partE-conflicts"
           value={partE.conflictsOfInterest}
           onChange={(value) => handleUpdate('conflictsOfInterest', value)}
+          required
           placeholder="Disclose any conflicts of interest..."
           rows={3}
         />
@@ -492,6 +540,7 @@ export function PartESection() {
             fieldId="partE-law"
             value={partE.applicableLaw}
             onChange={(value) => handleUpdate('applicableLaw', value)}
+            required
             placeholder="Applicable law governing the offer"
             rows={2}
           />
@@ -500,6 +549,7 @@ export function PartESection() {
             fieldId="partE-court"
             value={partE.competentCourt}
             onChange={(value) => handleUpdate('competentCourt', value)}
+            required
             placeholder="Competent court for disputes"
             rows={2}
           />
@@ -508,4 +558,3 @@ export function PartESection() {
     </SectionWrapper>
   )
 }
-

@@ -32,6 +32,7 @@ export function PartHSection() {
           fieldId="partH-protocols"
           value={partH.protocolsAndStandards}
           onChange={(value) => handleUpdate('protocolsAndStandards', value)}
+          required
           placeholder="e.g., ERC-20, ERC-721"
         />
 
@@ -40,6 +41,7 @@ export function PartHSection() {
           fieldId="partH-technology"
           value={partH.technologyUsed}
           onChange={(value) => handleUpdate('technologyUsed', value)}
+          required
           placeholder="Describe the technology used in detail..."
           rows={4}
         />
@@ -58,6 +60,7 @@ export function PartHSection() {
           fieldId="partH-incentives"
           value={partH.incentiveMechanisms}
           onChange={(value) => handleUpdate('incentiveMechanisms', value)}
+          required
           placeholder="Describe incentive mechanisms and fees"
         />
 
@@ -66,6 +69,7 @@ export function PartHSection() {
           fieldId="partH-useDLT"
           value={partH.useDLT}
           onChange={(value) => handleUpdate('useDLT', value)}
+          required
           hint="Does the token use distributed ledger technology?"
         />
 
@@ -77,6 +81,7 @@ export function PartHSection() {
             onChange={(value) =>
               handleUpdate('dltFunctionalityDescription', value)
             }
+            required
             placeholder="Describe how DLT is used for the token..."
             rows={4}
           />
@@ -89,6 +94,7 @@ export function PartHSection() {
             fieldId="partH-audit"
             value={partH.audit}
             onChange={(value) => handleUpdate('audit', value)}
+            required
             hint="Has the technology/smart contract been audited?"
           />
 
@@ -98,6 +104,7 @@ export function PartHSection() {
               fieldId="partH-auditOutcome"
               value={partH.auditOutcome}
               onChange={(value) => handleUpdate('auditOutcome', value)}
+              required
               placeholder="Describe the audit outcome and findings..."
               rows={4}
             />

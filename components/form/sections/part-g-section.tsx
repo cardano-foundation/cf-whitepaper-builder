@@ -33,6 +33,7 @@ export function PartGSection() {
           fieldId="partG-exercise"
           value={partG.exerciseOfRights}
           onChange={(value) => handleUpdate('exerciseOfRights', value)}
+          required
           placeholder="Describe how rights and obligations are exercised..."
           rows={4}
         />
@@ -42,6 +43,7 @@ export function PartGSection() {
           fieldId="partG-modifications"
           value={partG.modificationConditions}
           onChange={(value) => handleUpdate('modificationConditions', value)}
+          required
           placeholder="Describe conditions under which rights and obligations may be modified..."
           rows={4}
         />
@@ -124,6 +126,7 @@ export function PartGSection() {
           fieldId="partG-supplyProtocols"
           value={partG.supplyAdjustmentProtocols}
           onChange={(value) => handleUpdate('supplyAdjustmentProtocols', value)}
+          required
           hint="Are there supply adjustment protocols?"
         />
 
@@ -135,6 +138,7 @@ export function PartGSection() {
             onChange={(value) =>
               handleUpdate('supplyAdjustmentMechanisms', value)
             }
+            required
             placeholder="Describe supply adjustment mechanisms"
           />
         )}
@@ -146,6 +150,7 @@ export function PartGSection() {
             fieldId="partG-valueProtection"
             value={partG.tokenValueProtection}
             onChange={(value) => handleUpdate('tokenValueProtection', value)}
+            required
             hint="Are there token value protection schemes?"
           />
 
@@ -157,6 +162,7 @@ export function PartGSection() {
               onChange={(value) =>
                 handleUpdate('tokenValueProtectionDescription', value)
               }
+              required
               placeholder="Describe the value protection schemes..."
               rows={3}
             />
@@ -167,6 +173,7 @@ export function PartGSection() {
             fieldId="partG-compensation"
             value={partG.compensationSchemes}
             onChange={(value) => handleUpdate('compensationSchemes', value)}
+            required
             hint="Are there compensation schemes?"
           />
 
@@ -178,6 +185,7 @@ export function PartGSection() {
               onChange={(value) =>
                 handleUpdate('compensationSchemesDescription', value)
               }
+              required
               placeholder="Describe the compensation schemes..."
               rows={3}
             />
@@ -190,6 +198,7 @@ export function PartGSection() {
             fieldId="partG-law"
             value={partG.applicableLaw}
             onChange={(value) => handleUpdate('applicableLaw', value)}
+            required
             placeholder="Applicable law governing rights and obligations"
             rows={2}
           />
@@ -198,6 +207,7 @@ export function PartGSection() {
             fieldId="partG-court"
             value={partG.competentCourt}
             onChange={(value) => handleUpdate('competentCourt', value)}
+            required
             placeholder="Competent court for disputes"
             rows={2}
           />
