@@ -58,7 +58,7 @@ const EMPTY_ADDRESS: Address = { address: '', country: '' as CountryCode | '', s
 export function CommonFieldsSection() {
   const { data, updateSection } = useWhitepaper()
 
-  const [isExpanded, setIsExpanded] = useState(true)
+  const [isExpanded, setIsExpanded] = useState(false)
 
   // --- Entity fields ---
   const [name, setName] = useState('')

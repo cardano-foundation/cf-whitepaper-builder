@@ -167,7 +167,7 @@ export function LandingPage() {
             {/* Start new draft */}
             <button
               onClick={handleStartNew}
-              className="group border-border bg-card hover:border-primary/50 relative rounded-xl border p-6 text-left shadow-sm transition-all hover:shadow-md sm:p-8"
+              className="group border-border bg-card hover:border-primary/50 relative cursor-pointer rounded-xl border p-6 text-left shadow-sm transition-all hover:shadow-md sm:p-8"
             >
               <div className="bg-primary/10 mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg">
                 <FileText className="text-primary h-6 w-6" />
@@ -188,7 +188,7 @@ export function LandingPage() {
             {/* Import draft */}
             <button
               onClick={handleImport}
-              className="group border-border bg-card hover:border-primary/50 relative rounded-xl border p-6 text-left shadow-sm transition-all hover:shadow-md sm:p-8"
+              className="group border-border bg-card hover:border-primary/50 relative cursor-pointer rounded-xl border p-6 text-left shadow-sm transition-all hover:shadow-md sm:p-8"
             >
               <div className="bg-muted mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg">
                 <FolderOpen className="text-muted-foreground h-6 w-6" />
@@ -341,7 +341,7 @@ export function LandingPage() {
                 <Link
                   href="/privacy-policy"
                   target="_blank"
-                  className="text-primary underline underline-offset-2"
+                  className="text-primary cursor-pointer underline underline-offset-2"
                   onClick={(e) => e.stopPropagation()}
                 >
                   Privacy Policy
@@ -366,7 +366,7 @@ export function LandingPage() {
                 <Link
                   href="/terms"
                   target="_blank"
-                  className="text-primary underline underline-offset-2"
+                  className="text-primary cursor-pointer underline underline-offset-2"
                   onClick={(e) => e.stopPropagation()}
                 >
                   Terms and Conditions

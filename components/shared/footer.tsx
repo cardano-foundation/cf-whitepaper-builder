@@ -7,19 +7,19 @@ export function Footer() {
         <div className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <Link
             href="/privacy-policy"
-            className="hover:text-foreground transition-colors"
+            className="cursor-pointer hover:text-foreground transition-colors"
           >
             Privacy Policy
           </Link>
           <Link
             href="/terms"
-            className="hover:text-foreground transition-colors"
+            className="cursor-pointer hover:text-foreground transition-colors"
           >
             Terms & Conditions
           </Link>
           <Link
             href="/disclaimer"
-            className="hover:text-foreground transition-colors"
+            className="cursor-pointer hover:text-foreground transition-colors"
           >
             Disclaimer
           </Link>
