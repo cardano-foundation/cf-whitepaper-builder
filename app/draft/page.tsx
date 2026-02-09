@@ -64,7 +64,7 @@ import { cn } from '@/lib/utils'
 
 function DraftForm() {
   const router = useRouter()
-  const { data, setData, getTotalStats } = useWhitepaper()
+  const { data, setData, getTotalStats, getIncompleteFields } = useWhitepaper()
   const [activeSection, setActiveSection] = useState<SectionId>('generalInfo')
   const [showExportDialog, setShowExportDialog] = useState(false)
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>(
@@ -407,12 +407,28 @@ function DraftForm() {
             </div>
 
             {totalStats.percentage < 100 && (
-              <div className="flex items-start gap-2 rounded-lg border border-amber-500/20 bg-amber-500/5 p-3">
-                <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-500" />
-                <p className="text-muted-foreground text-sm">
-                  Some fields are incomplete. You can still export, but the
-                  white paper may not meet all regulatory requirements.
-                </p>
+              <div className="space-y-2 rounded-lg border border-amber-500/20 bg-amber-500/5 p-3">
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-500" />
+                  <p className="text-muted-foreground text-sm">
+                    Some fields are incomplete. You can still export, but the
+                    white paper may not meet all regulatory requirements.
+                  </p>
+                </div>
+                <div className="max-h-40 overflow-y-auto pl-6">
+                  {getIncompleteFields().map((group) => (
+                    <div key={group.section} className="mb-2 last:mb-0">
+                      <p className="text-foreground text-xs font-medium">
+                        {group.section}
+                      </p>
+                      <ul className="text-muted-foreground list-disc pl-4 text-xs">
+                        {group.fields.map((field) => (
+                          <li key={field}>{field}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </div>

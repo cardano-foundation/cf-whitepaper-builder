@@ -463,6 +463,19 @@ function getFieldValue(data: Record<string, unknown>, path: string): unknown {
   return current
 }
 
+// Convert a camelCase field path to a readable label
+function fieldPathToLabel(path: string): string {
+  return path
+    .split('.')
+    .map((part) =>
+      part
+        .replace(/([A-Z])/g, ' $1')
+        .replace(/^./, (c) => c.toUpperCase())
+        .trim()
+    )
+    .join(' — ')
+}
+
 // Check whether a single value counts as "filled"
 function isFieldFilled(value: unknown): boolean {
   if (value === null || value === undefined || value === '') return false
@@ -496,6 +509,7 @@ interface WhitepaperContextValue {
   updateProjectPerson: (index: number, payload: Partial<ProjectPerson>) => void
   getSectionStats: (sectionId: SectionId) => SectionStats
   getTotalStats: () => SectionStats
+  getIncompleteFields: () => { section: string; fields: string[] }[]
 }
 
 const WhitepaperContext = createContext<WhitepaperContextValue | null>(null)
@@ -647,6 +661,69 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
     }
   }, [getSectionStats])
 
+  const getIncompleteFields = useCallback((): {
+    section: string
+    fields: string[]
+  }[] => {
+    const result: { section: string; fields: string[] }[] = []
+
+    for (const section of SECTIONS) {
+      const sectionData = data[section.id] as unknown as Record<string, unknown>
+      const fields = SECTION_FIELD_DEFINITIONS[section.id]
+      const missing: string[] = []
+
+      for (const field of fields) {
+        if (!field.required && !field.condition) continue
+
+        if (field.condition) {
+          const depValue = getFieldValue(sectionData, field.condition.dependsOn)
+          if (depValue !== field.condition.when) continue
+        }
+
+        if (!isFieldFilled(getFieldValue(sectionData, field.path))) {
+          missing.push(fieldPathToLabel(field.path))
+        }
+      }
+
+      // Check repeatable items
+      if (
+        section.id === 'partA' ||
+        (section.id === 'partB' &&
+          (sectionData as unknown as PartB).isDifferentFromOfferor === true)
+      ) {
+        const s = sectionData as unknown as PartA | PartB
+        s.managementBodyMembers.forEach((member, i) => {
+          const memberData = member as unknown as Record<string, unknown>
+          for (const f of MANAGEMENT_MEMBER_FIELDS) {
+            if (!f.required) continue
+            if (!isFieldFilled(getFieldValue(memberData, f.path))) {
+              missing.push(`Member #${i + 1} — ${fieldPathToLabel(f.path)}`)
+            }
+          }
+        })
+      }
+
+      if (section.id === 'partD') {
+        const s = sectionData as unknown as PartD
+        s.personsInvolved.forEach((person, i) => {
+          const personData = person as unknown as Record<string, unknown>
+          for (const f of PROJECT_PERSON_FIELDS) {
+            if (!f.required) continue
+            if (!isFieldFilled(getFieldValue(personData, f.path))) {
+              missing.push(`Person #${i + 1} — ${fieldPathToLabel(f.path)}`)
+            }
+          }
+        })
+      }
+
+      if (missing.length > 0) {
+        result.push({ section: section.shortLabel, fields: missing })
+      }
+    }
+
+    return result
+  }, [data])
+
   const value = useMemo(
     () => ({
       data,
@@ -661,6 +738,7 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
       updateProjectPerson,
       getSectionStats,
       getTotalStats,
+      getIncompleteFields,
     }),
     [
       data,
@@ -675,6 +753,7 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
       updateProjectPerson,
       getSectionStats,
       getTotalStats,
+      getIncompleteFields,
     ]
   )
 
