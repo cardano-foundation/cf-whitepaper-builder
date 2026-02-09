@@ -81,7 +81,7 @@ function generateMemberContexts(
 }
 
 // Generate the main XHTML document
-export function generateXHTML(data: WhitepaperData): string {
+export function generateXHTML(data: WhitepaperData, logoData?: string): string {
   const lei = data.partA.legalEntityIdentifier || 'UNKNOWN'
   const tokenId = data.partF.digitalTokenIdentifier || data.partD.abbreviation || 'TOKEN'
   const startDate = data.generalInfo.notificationDate || '2025-01-01'
@@ -138,10 +138,12 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
       .toc a:hover { text-decoration: underline; }
       .warning { background: #fff3cd; border: 1px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 4px; }
       .member-card { background: #f5f5f5; padding: 15px; margin: 10px 0; border-radius: 4px; }
+      .header-logo { height: 120px; width: auto; margin-bottom: 16px; }
    </style>
 </head>
 <body>
 <div class="header-info">
+  ${logoData ? `<img class="header-logo" src="${logoData}" alt="Logo" />` : ''}
   <h1>White paper for crypto-assets other than asset-referenced tokens or e-money tokens</h1>
   <p><strong>Digital Token Identifier:</strong> ${escapeHtml(tokenId)}</p>
   <p><strong>Offeror:</strong> ${escapeHtml(lei)} - ${escapeHtml(data.partA.name)}</p>

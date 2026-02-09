@@ -13,7 +13,9 @@ import {
   FileText,
   FolderOpen,
   Home,
+  ImagePlus,
   Save,
+  X,
 } from 'lucide-react'
 
 import {
@@ -72,8 +74,10 @@ function DraftForm() {
   )
   const [showLeaveDialog, setShowLeaveDialog] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
+  const [logoData, setLogoData] = useState<string | null>(null)
   const leavingRef = useRef(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const logoInputRef = useRef<HTMLInputElement>(null)
 
   // Warn on browser reload / close tab (native prompt, can't be customized)
   useEffect(() => {
@@ -201,7 +205,7 @@ function DraftForm() {
   // Export to XHTML
   const handleExportXHTML = useCallback(async () => {
     const { generateXHTML } = await import('@/lib/export/xhtml-generator')
-    const xhtml = generateXHTML(data)
+    const xhtml = generateXHTML(data, logoData ?? undefined)
 
     const blob = new Blob([xhtml], { type: 'application/xhtml+xml' })
     await saveFile(
@@ -211,12 +215,12 @@ function DraftForm() {
       { 'application/xhtml+xml': ['.xhtml'] }
     )
     setShowExportDialog(false)
-  }, [data, saveFile])
+  }, [data, logoData, saveFile])
 
   // Export to PDF (print-based, via hidden iframe)
   const handleExportPDF = useCallback(async () => {
     const { generateXHTML } = await import('@/lib/export/xhtml-generator')
-    const xhtml = generateXHTML(data)
+    const xhtml = generateXHTML(data, logoData ?? undefined)
 
     const iframe = document.createElement('iframe')
     iframe.style.position = 'fixed'
@@ -238,7 +242,7 @@ function DraftForm() {
     }
 
     setShowExportDialog(false)
-  }, [data])
+  }, [data, logoData])
 
   // Export to JSON
   const handleExportJSON = useCallback(async () => {
@@ -369,6 +373,53 @@ function DraftForm() {
           </DialogHeader>
 
           <div className="space-y-4 py-4">
+            {/* Logo upload */}
+            <div className="border-border bg-muted/50 rounded-lg border p-4">
+              <span className="text-muted-foreground mb-2 block text-sm">
+                Logo (optional)
+              </span>
+              {logoData ? (
+                <div className="flex items-center gap-3">
+                  <img
+                    src={logoData}
+                    alt="Logo preview"
+                    className="h-12 max-w-[160px] rounded border object-contain"
+                  />
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8"
+                    onClick={() => setLogoData(null)}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              ) : (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => logoInputRef.current?.click()}
+                >
+                  <ImagePlus className="mr-2 h-4 w-4" />
+                  Upload Logo
+                </Button>
+              )}
+              <input
+                ref={logoInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/svg+xml"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0]
+                  if (!file) return
+                  const reader = new FileReader()
+                  reader.onload = () => setLogoData(reader.result as string)
+                  reader.readAsDataURL(file)
+                  if (logoInputRef.current) logoInputRef.current.value = ''
+                }}
+              />
+            </div>
+
             {/* Completion status */}
             <div className="border-border bg-muted/50 rounded-lg border p-4">
               <div className="mb-2 flex items-center justify-between">
