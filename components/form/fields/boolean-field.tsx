@@ -46,13 +46,18 @@ export function BooleanField({
           <div className="flex items-start gap-3">
             <Checkbox
               id={fieldId}
-              checked={value === true}
-              onCheckedChange={(checked) => onChange(checked === true)}
+              checked={required || value === true}
+              onCheckedChange={
+                required
+                  ? undefined
+                  : (checked) => onChange(checked === true)
+              }
+              disabled={required}
               className="mt-1"
             />
             <Label
               htmlFor={fieldId}
-              className="text-muted-foreground cursor-pointer text-sm leading-relaxed"
+              className={`text-sm leading-relaxed ${required ? 'text-foreground/70' : 'text-muted-foreground cursor-pointer'}`}
             >
               {fixedText}
             </Label>
