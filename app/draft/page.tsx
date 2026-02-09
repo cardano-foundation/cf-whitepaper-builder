@@ -11,6 +11,7 @@ import {
   FileCode,
   FileJson,
   FileText,
+  FolderOpen,
   Home,
   Save,
 } from 'lucide-react'
@@ -70,7 +71,9 @@ function DraftForm() {
     'idle'
   )
   const [showLeaveDialog, setShowLeaveDialog] = useState(false)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const leavingRef = useRef(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   // Warn on browser reload / close tab (native prompt, can't be customized)
   useEffect(() => {
@@ -166,6 +169,34 @@ function DraftForm() {
     setSaveStatus('saved')
     setTimeout(() => setSaveStatus('idle'), 2000)
   }, [data, saveFile])
+
+  // Load draft from JSON file
+  const handleLoadDraft = useCallback(
+    async (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0]
+      if (!file) return
+
+      try {
+        const text = await file.text()
+        const parsed = JSON.parse(text)
+
+        if (!parsed.version || !parsed.generalInfo || !parsed.partA) {
+          throw new Error('Invalid draft file format')
+        }
+
+        setData(parsed as WhitepaperData)
+      } catch (err) {
+        setLoadError(
+          err instanceof Error ? err.message : 'Failed to load draft file'
+        )
+      }
+
+      if (fileInputRef.current) {
+        fileInputRef.current.value = ''
+      }
+    },
+    [setData]
+  )
 
   // Export to XHTML
   const handleExportXHTML = useCallback(async () => {
@@ -274,6 +305,15 @@ function DraftForm() {
             )}
 
             <ThemeToggle />
+
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <FolderOpen className="mr-2 h-4 w-4" />
+              Load Draft
+            </Button>
 
             <Button
               variant="outline"
@@ -450,6 +490,32 @@ function DraftForm() {
               }}
             >
               Leave Without Saving
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      {/* Hidden file input for loading drafts */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".json"
+        onChange={handleLoadDraft}
+        className="hidden"
+      />
+
+      {/* Load error dialog */}
+      <Dialog open={!!loadError} onOpenChange={() => setLoadError(null)}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-destructive flex items-center gap-2">
+              <AlertTriangle className="h-5 w-5" />
+              Import Error
+            </DialogTitle>
+          </DialogHeader>
+          <p className="text-muted-foreground">{loadError}</p>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setLoadError(null)}>
+              Close
             </Button>
           </DialogFooter>
         </DialogContent>
