@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import {
   ChevronLeft,
   ChevronRight,
@@ -190,11 +191,34 @@ export function TableOfContents({
         {!isCollapsed && (
           <>
             <Separator />
-            <div className="p-4">
+            <div className="space-y-3 p-4">
               <p className="text-xs text-muted-foreground">
                 Fill in all sections to generate a complete MiCA-compliant white
                 paper.
               </p>
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                <Link
+                  href="/privacy-policy"
+                  target="_blank"
+                  className="hover:text-foreground transition-colors"
+                >
+                  Privacy Policy
+                </Link>
+                <Link
+                  href="/terms"
+                  target="_blank"
+                  className="hover:text-foreground transition-colors"
+                >
+                  Terms
+                </Link>
+                <Link
+                  href="/disclaimer"
+                  target="_blank"
+                  className="hover:text-foreground transition-colors"
+                >
+                  Disclaimer
+                </Link>
+              </div>
             </div>
           </>
         )}
