@@ -6,7 +6,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   AlertTriangle,
   Check,
+  ChevronDown,
   Download,
+  FileCode,
+  FileJson,
   FileText,
   Home,
   Save,
@@ -37,6 +40,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { Separator } from '@/components/ui/separator'
 import {
   Tooltip,
@@ -128,7 +137,7 @@ function DraftForm() {
   }, [data])
 
   // Export to XHTML
-  const handleExport = useCallback(async () => {
+  const handleExportXHTML = useCallback(async () => {
     const { generateXHTML } = await import('@/lib/export/xhtml-generator')
     const xhtml = generateXHTML(data)
 
@@ -137,6 +146,38 @@ function DraftForm() {
     const a = document.createElement('a')
     a.href = url
     a.download = `mica-whitepaper-${data.partD.abbreviation || 'OTHR'}-${new Date().toISOString().slice(0, 10)}.xhtml`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+
+    setShowExportDialog(false)
+  }, [data])
+
+  // Export to PDF (print-based)
+  const handleExportPDF = useCallback(async () => {
+    const { generateXHTML } = await import('@/lib/export/xhtml-generator')
+    const xhtml = generateXHTML(data)
+
+    const printWindow = window.open('', '_blank')
+    if (printWindow) {
+      printWindow.document.write(xhtml)
+      printWindow.document.close()
+      printWindow.onload = () => printWindow.print()
+    }
+
+    setShowExportDialog(false)
+  }, [data])
+
+  // Export to JSON
+  const handleExportJSON = useCallback(() => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
+      type: 'application/json',
+    })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `mica-whitepaper-${data.partD.abbreviation || 'OTHR'}-${new Date().toISOString().slice(0, 10)}.json`
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -209,7 +250,7 @@ function DraftForm() {
 
             <Button size="sm" onClick={() => setShowExportDialog(true)}>
               <Download className="mr-2 h-4 w-4" />
-              Export XHTML
+              Export
             </Button>
           </div>
         </header>
@@ -245,7 +286,7 @@ function DraftForm() {
               Export White Paper
             </DialogTitle>
             <DialogDescription>
-              Generate the final XHTML document with embedded XBRL tags.
+              Choose a format to export your white paper.
             </DialogDescription>
           </DialogHeader>
 
@@ -305,10 +346,29 @@ function DraftForm() {
             >
               Cancel
             </Button>
-            <Button onClick={handleExport}>
-              <Download className="mr-2 h-4 w-4" />
-              Export XHTML
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button>
+                  <Download className="mr-2 h-4 w-4" />
+                  Export to
+                  <ChevronDown className="ml-2 h-3.5 w-3.5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={handleExportXHTML}>
+                  <FileCode className="mr-2 h-4 w-4" />
+                  XHTML + XBRL
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleExportPDF}>
+                  <FileText className="mr-2 h-4 w-4" />
+                  PDF
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleExportJSON}>
+                  <FileJson className="mr-2 h-4 w-4" />
+                  JSON
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </DialogFooter>
         </DialogContent>
       </Dialog>

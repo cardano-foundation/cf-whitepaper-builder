@@ -107,7 +107,7 @@
   
   /* Primary - Main accent blue (slightly brighter for dark mode) */
   --primary: oklch(0.68 0.19 255);
-  --primary-foreground: oklch(0.12 0.01 260);
+  --primary-foreground: oklch(0.99 0 0);
   
   --secondary: oklch(0.22 0.01 260);
   --secondary-foreground: oklch(0.92 0.005 260);
