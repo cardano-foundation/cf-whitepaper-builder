@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 
@@ -10,9 +11,9 @@ import {
   FolderOpen,
   Scale,
   Shield,
-  Sparkles,
 } from 'lucide-react'
 
+import { Footer } from '@/components/shared/footer'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -26,19 +27,57 @@ import {
 } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
 
+interface ConsentRecord {
+  disclaimers: boolean
+  privacyPolicy: boolean
+  terms: boolean
+  consentedAt: string
+}
+
+const CONSENT_KEY = 'mica-consent'
+
+function getStoredConsent(): ConsentRecord | null {
+  try {
+    const stored = localStorage.getItem(CONSENT_KEY)
+    if (!stored) return null
+    return JSON.parse(stored) as ConsentRecord
+  } catch {
+    return null
+  }
+}
+
+function saveConsent(consent: ConsentRecord) {
+  localStorage.setItem(CONSENT_KEY, JSON.stringify(consent))
+}
+
 export function LandingPage() {
   const router = useRouter()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [showTerms, setShowTerms] = useState(false)
+  const [disclaimersAccepted, setDisclaimersAccepted] = useState(false)
+  const [privacyAccepted, setPrivacyAccepted] = useState(false)
   const [termsAccepted, setTermsAccepted] = useState(false)
   const [importError, setImportError] = useState<string | null>(null)
 
+  const allAccepted = disclaimersAccepted && privacyAccepted && termsAccepted
+
   const handleStartNew = () => {
+    const consent = getStoredConsent()
+    if (consent?.disclaimers && consent?.privacyPolicy && consent?.terms) {
+      router.push('/draft')
+      return
+    }
     setShowTerms(true)
   }
 
   const handleAcceptTerms = () => {
-    if (termsAccepted) {
+    if (allAccepted) {
+      saveConsent({
+        disclaimers: true,
+        privacyPolicy: true,
+        terms: true,
+        consentedAt: new Date().toISOString(),
+      })
       setShowTerms(false)
       router.push('/draft')
     }
@@ -196,13 +235,7 @@ export function LandingPage() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="border-border relative z-10 border-t px-6 py-4">
-        <div className="text-muted-foreground mx-auto max-w-6xl text-center text-xs">
-          This tool generates documents in the format specified by the Markets
-          in Crypto-Assets Regulation (MiCA).
-        </div>
-      </footer>
+      <Footer />
 
       {/* Hidden file input */}
       <input
@@ -271,28 +304,82 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="border-border bg-muted/50 flex items-start gap-3 rounded-lg border p-4">
-            <Checkbox
-              id="terms"
-              checked={termsAccepted}
-              onCheckedChange={(checked) => setTermsAccepted(checked === true)}
-              className="mt-0.5"
-            />
-            <Label
-              htmlFor="terms"
-              className="text-muted-foreground cursor-pointer text-sm leading-relaxed"
-            >
-              I have read and understand the disclaimers above. I acknowledge
-              that I am responsible for the accuracy of the information I
-              provide.
-            </Label>
+          <div className="space-y-3">
+            <div className="border-border bg-muted/50 flex items-start gap-3 rounded-lg border p-4">
+              <Checkbox
+                id="disclaimers"
+                checked={disclaimersAccepted}
+                onCheckedChange={(checked) =>
+                  setDisclaimersAccepted(checked === true)
+                }
+                className="mt-0.5"
+              />
+              <Label
+                htmlFor="disclaimers"
+                className="text-muted-foreground cursor-pointer text-sm leading-relaxed"
+              >
+                I have read and understand the disclaimers above. I acknowledge
+                that I am responsible for the accuracy of the information I
+                provide.
+              </Label>
+            </div>
+
+            <div className="border-border bg-muted/50 flex items-start gap-3 rounded-lg border p-4">
+              <Checkbox
+                id="privacy"
+                checked={privacyAccepted}
+                onCheckedChange={(checked) =>
+                  setPrivacyAccepted(checked === true)
+                }
+                className="mt-0.5"
+              />
+              <Label
+                htmlFor="privacy"
+                className="text-muted-foreground cursor-pointer text-sm leading-relaxed"
+              >
+                I have read and agree to the{' '}
+                <Link
+                  href="/privacy-policy"
+                  target="_blank"
+                  className="text-primary underline underline-offset-2"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  Privacy Policy
+                </Link>
+              </Label>
+            </div>
+
+            <div className="border-border bg-muted/50 flex items-start gap-3 rounded-lg border p-4">
+              <Checkbox
+                id="terms"
+                checked={termsAccepted}
+                onCheckedChange={(checked) =>
+                  setTermsAccepted(checked === true)
+                }
+                className="mt-0.5"
+              />
+              <Label
+                htmlFor="terms"
+                className="text-muted-foreground cursor-pointer text-sm leading-relaxed"
+              >
+                I have read and agree to the{' '}
+                <Link
+                  href="/terms"
+                  target="_blank"
+                  className="text-primary underline underline-offset-2"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  Terms and Conditions
+                </Link>
+              </Label>
+            </div>
           </div>
 
           <DialogFooter className="gap-3">
             <Button variant="outline" onClick={() => setShowTerms(false)}>
               Cancel
             </Button>
-            <Button onClick={handleAcceptTerms} disabled={!termsAccepted}>
+            <Button onClick={handleAcceptTerms} disabled={!allAccepted}>
               Accept & Continue
             </Button>
           </DialogFooter>
