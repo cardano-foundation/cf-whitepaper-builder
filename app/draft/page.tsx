@@ -182,16 +182,28 @@ function DraftForm() {
     setShowExportDialog(false)
   }, [data, saveFile])
 
-  // Export to PDF (print-based)
+  // Export to PDF (print-based, via hidden iframe)
   const handleExportPDF = useCallback(async () => {
     const { generateXHTML } = await import('@/lib/export/xhtml-generator')
     const xhtml = generateXHTML(data)
 
-    const printWindow = window.open('', '_blank')
-    if (printWindow) {
-      printWindow.document.write(xhtml)
-      printWindow.document.close()
-      printWindow.onload = () => printWindow.print()
+    const iframe = document.createElement('iframe')
+    iframe.style.position = 'fixed'
+    iframe.style.width = '0'
+    iframe.style.height = '0'
+    iframe.style.border = 'none'
+    iframe.style.opacity = '0'
+    document.body.appendChild(iframe)
+
+    const doc = iframe.contentDocument || iframe.contentWindow?.document
+    if (doc) {
+      doc.open()
+      doc.write(xhtml)
+      doc.close()
+      iframe.onload = () => {
+        iframe.contentWindow?.print()
+        setTimeout(() => document.body.removeChild(iframe), 1000)
+      }
     }
 
     setShowExportDialog(false)

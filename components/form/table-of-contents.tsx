@@ -9,7 +9,10 @@ import {
   CircleDot,
   CircleCheck,
   FileText,
+  MessageSquare,
 } from 'lucide-react'
+
+import { FeedbackDialog } from '@/components/feedback/feedback-dialog'
 
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -52,6 +55,7 @@ export function TableOfContents({
   onSectionClick,
 }: TableOfContentsProps) {
   const [isCollapsed, setIsCollapsed] = useState(false)
+  const [showFeedback, setShowFeedback] = useState(false)
   const { getSectionStats, getTotalStats } = useWhitepaper()
   const totalStats = getTotalStats()
 
@@ -188,40 +192,63 @@ export function TableOfContents({
         </div>
 
         {/* Footer */}
-        {!isCollapsed && (
-          <>
-            <Separator />
-            <div className="space-y-3 p-4">
-              <p className="text-xs text-muted-foreground">
-                Fill in all sections to generate a complete MiCA-compliant white
-                paper.
-              </p>
-              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                <Link
-                  href="/privacy-policy"
-                  target="_blank"
-                  className="hover:text-foreground transition-colors"
+        <Separator />
+        {isCollapsed ? (
+          <div className="p-2">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  onClick={() => setShowFeedback(true)}
+                  className="flex w-full items-center justify-center rounded-lg p-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
-                  Privacy Policy
-                </Link>
-                <Link
-                  href="/terms"
-                  target="_blank"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Terms
-                </Link>
-                <Link
-                  href="/disclaimer"
-                  target="_blank"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Disclaimer
-                </Link>
-              </div>
+                  <MessageSquare className="h-4 w-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="right">Send Feedback</TooltipContent>
+            </Tooltip>
+          </div>
+        ) : (
+          <div className="space-y-3 p-4">
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full"
+              onClick={() => setShowFeedback(true)}
+            >
+              <MessageSquare className="mr-2 h-4 w-4" />
+              Send Feedback
+            </Button>
+            <p className="text-xs text-muted-foreground">
+              Fill in all sections to generate a complete MiCA-compliant white
+              paper.
+            </p>
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+              <Link
+                href="/privacy-policy"
+                target="_blank"
+                className="hover:text-foreground transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                target="_blank"
+                className="hover:text-foreground transition-colors"
+              >
+                Terms
+              </Link>
+              <Link
+                href="/disclaimer"
+                target="_blank"
+                className="hover:text-foreground transition-colors"
+              >
+                Disclaimer
+              </Link>
             </div>
-          </>
+          </div>
         )}
+
+        <FeedbackDialog open={showFeedback} onOpenChange={setShowFeedback} />
       </div>
     </TooltipProvider>
   )
