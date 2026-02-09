@@ -29,6 +29,11 @@ import type {
   WhitepaperData,
 } from '@/lib/types/whitepaper'
 import { SECTIONS } from '@/lib/types/whitepaper'
+import {
+  MANAGEMENT_MEMBER_FIELDS,
+  PROJECT_PERSON_FIELDS,
+  SECTION_FIELD_DEFINITIONS,
+} from '@/lib/types/field-definitions'
 
 // Initial empty address
 const emptyAddress: Address = {
@@ -447,65 +452,24 @@ export interface SectionStats {
   percentage: number
 }
 
-// Calculate filled fields for a section
-function countFilledFields(data: Record<string, unknown>): {
-  filled: number
-  total: number
-} {
-  let filled = 0
-  let total = 0
-
-  for (const [key, value] of Object.entries(data)) {
-    // Skip meta fields and arrays (handled separately)
-    if (
-      key === 'managementBodyMembers' ||
-      key === 'personsInvolved' ||
-      key === 'hostMemberStates'
-    ) {
-      continue
-    }
-
-    // Handle nested objects (addresses)
-    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-      const nested = countFilledFields(value as Record<string, unknown>)
-      filled += nested.filled
-      total += nested.total
-      continue
-    }
-
-    total++
-
-    // Check if field is filled
-    if (value !== null && value !== '' && value !== undefined) {
-      if (typeof value === 'boolean') {
-        filled++ // Booleans count as filled if they have any value
-      } else if (typeof value === 'number') {
-        filled++
-      } else if (typeof value === 'string' && value.trim() !== '') {
-        filled++
-      }
-    }
+// Resolve a dotted path (e.g. "registeredAddress.country") against section data
+function getFieldValue(data: Record<string, unknown>, path: string): unknown {
+  const parts = path.split('.')
+  let current: unknown = data
+  for (const part of parts) {
+    if (current == null || typeof current !== 'object') return undefined
+    current = (current as Record<string, unknown>)[part]
   }
-
-  return { filled, total }
+  return current
 }
 
-// Calculate stats for repeatable items
-function countRepeatableStats(
-  items: ManagementBodyMember[] | ProjectPerson[]
-): { filled: number; total: number } {
-  let filled = 0
-  let total = 0
-
-  for (const item of items) {
-    const itemData = { ...item }
-    delete (itemData as Record<string, unknown>).id
-    const stats = countFilledFields(itemData as Record<string, unknown>)
-    filled += stats.filled
-    total += stats.total
-  }
-
-  return { filled, total }
+// Check whether a single value counts as "filled"
+function isFieldFilled(value: unknown): boolean {
+  if (value === null || value === undefined || value === '') return false
+  if (typeof value === 'boolean') return true
+  if (typeof value === 'number') return true
+  if (typeof value === 'string') return value.trim() !== ''
+  return false
 }
 
 // Context value type
@@ -605,35 +569,61 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
 
   const getSectionStats = useCallback(
     (sectionId: SectionId): SectionStats => {
-      const sectionData = data[sectionId]
-      const base = countFilledFields(
-        sectionData as unknown as Record<string, unknown>
-      )
+      const sectionData = data[sectionId] as unknown as Record<string, unknown>
+      const fields = SECTION_FIELD_DEFINITIONS[sectionId]
 
-      // Add repeatable items
+      let filled = 0
+      let total = 0
+
+      for (const field of fields) {
+        // Skip optional fields entirely
+        if (!field.required && !field.condition) continue
+
+        // For conditional fields, check if the condition is met
+        if (field.condition) {
+          const depValue = getFieldValue(sectionData, field.condition.dependsOn)
+          if (depValue !== field.condition.when) continue
+        }
+
+        total++
+        if (isFieldFilled(getFieldValue(sectionData, field.path))) {
+          filled++
+        }
+      }
+
+      // Add repeatable items (all member/person fields are required)
       if (
         sectionId === 'partA' ||
-        sectionId === 'partB' ||
-        sectionId === 'partC'
+        (sectionId === 'partB' &&
+          (sectionData as unknown as PartB).isDifferentFromOfferor === true)
       ) {
-        const section = sectionData as PartA | PartB | PartC
-        const memberStats = countRepeatableStats(section.managementBodyMembers)
-        base.filled += memberStats.filled
-        base.total += memberStats.total
+        const section = sectionData as unknown as PartA | PartB | PartC
+        for (const member of section.managementBodyMembers) {
+          const memberData = member as unknown as Record<string, unknown>
+          for (const f of MANAGEMENT_MEMBER_FIELDS) {
+            if (!f.required) continue
+            total++
+            if (isFieldFilled(getFieldValue(memberData, f.path))) filled++
+          }
+        }
       }
 
       if (sectionId === 'partD') {
-        const section = sectionData as PartD
-        const personStats = countRepeatableStats(section.personsInvolved)
-        base.filled += personStats.filled
-        base.total += personStats.total
+        const section = sectionData as unknown as PartD
+        for (const person of section.personsInvolved) {
+          const personData = person as unknown as Record<string, unknown>
+          for (const f of PROJECT_PERSON_FIELDS) {
+            if (!f.required) continue
+            total++
+            if (isFieldFilled(getFieldValue(personData, f.path))) filled++
+          }
+        }
       }
 
       return {
-        filled: base.filled,
-        total: base.total,
-        percentage:
-          base.total > 0 ? Math.round((base.filled / base.total) * 100) : 0,
+        filled,
+        total,
+        percentage: total > 0 ? Math.round((filled / total) * 100) : 100,
       }
     },
     [data]

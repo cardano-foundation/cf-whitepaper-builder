@@ -30,11 +30,9 @@ const condWhen = (
 
 // General Info fields - all regulatory statements are required
 export const GENERAL_INFO_FIELDS: FieldDefinition[] = [
-  req('tableOfContent'),
   req('notificationDate'),
   req('complianceStatement'),
   req('potentialRisksStatement'),
-  req('regulatoryStatement'),
   req('compensationStatement'),
 ]
 
@@ -65,11 +63,9 @@ export const PART_A_FIELDS: FieldDefinition[] = [
   opt('parentCompany'),
   req('businessActivity'),
   opt('parentCompanyBusinessActivity'),
-  req('newlyEstablished'),
-  // Required if NOT newly established (newlyEstablished === false)
-  condWhen('financialConditionThreeYears', 'newlyEstablished', false),
-  // Required if newly established (newlyEstablished === true)
-  condWhen('financialConditionSinceRegistration', 'newlyEstablished', true),
+  opt('newlyEstablished'),
+  opt('financialConditionThreeYears'),
+  opt('financialConditionSinceRegistration'),
 ]
 
 // Management body member fields (per member) - all required
