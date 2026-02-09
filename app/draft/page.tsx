@@ -116,26 +116,56 @@ function DraftForm() {
     }
   }, [])
 
+  // Save file with native "Save As" dialog (fallback to auto-download)
+  const saveFile = useCallback(
+    async (
+      blob: Blob,
+      suggestedName: string,
+      description: string,
+      accept: Record<string, string[]>
+    ) => {
+      if ('showSaveFilePicker' in window) {
+        try {
+          const handle = await (window as unknown as { showSaveFilePicker: (opts: { suggestedName: string; types: { description: string; accept: Record<string, string[]> }[] }) => Promise<FileSystemFileHandle> }).showSaveFilePicker({
+            suggestedName,
+            types: [{ description, accept }],
+          })
+          const writable = await handle.createWritable()
+          await writable.write(blob)
+          await writable.close()
+          return
+        } catch (e) {
+          if (e instanceof DOMException && e.name === 'AbortError') return
+        }
+      }
+      // Fallback for browsers without File System Access API
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = suggestedName
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+    },
+    []
+  )
+
   // Save draft to JSON file
-  const handleSaveDraft = useCallback(() => {
+  const handleSaveDraft = useCallback(async () => {
     setSaveStatus('saving')
     const blob = new Blob([JSON.stringify(data, null, 2)], {
       type: 'application/json',
     })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `mica-whitepaper-draft-${new Date().toISOString().slice(0, 10)}.json`
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    URL.revokeObjectURL(url)
-
-    setTimeout(() => {
-      setSaveStatus('saved')
-      setTimeout(() => setSaveStatus('idle'), 2000)
-    }, 500)
-  }, [data])
+    await saveFile(
+      blob,
+      `mica-whitepaper-draft-${new Date().toISOString().slice(0, 10)}.json`,
+      'JSON Draft',
+      { 'application/json': ['.json'] }
+    )
+    setSaveStatus('saved')
+    setTimeout(() => setSaveStatus('idle'), 2000)
+  }, [data, saveFile])
 
   // Export to XHTML
   const handleExportXHTML = useCallback(async () => {
@@ -143,17 +173,14 @@ function DraftForm() {
     const xhtml = generateXHTML(data)
 
     const blob = new Blob([xhtml], { type: 'application/xhtml+xml' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `mica-whitepaper-${data.partD.abbreviation || 'OTHR'}-${new Date().toISOString().slice(0, 10)}.xhtml`
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    URL.revokeObjectURL(url)
-
+    await saveFile(
+      blob,
+      `mica-whitepaper-${data.partD.abbreviation || 'OTHR'}-${new Date().toISOString().slice(0, 10)}.xhtml`,
+      'XHTML + XBRL Document',
+      { 'application/xhtml+xml': ['.xhtml'] }
+    )
     setShowExportDialog(false)
-  }, [data])
+  }, [data, saveFile])
 
   // Export to PDF (print-based)
   const handleExportPDF = useCallback(async () => {
@@ -171,21 +198,18 @@ function DraftForm() {
   }, [data])
 
   // Export to JSON
-  const handleExportJSON = useCallback(() => {
+  const handleExportJSON = useCallback(async () => {
     const blob = new Blob([JSON.stringify(data, null, 2)], {
       type: 'application/json',
     })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `mica-whitepaper-${data.partD.abbreviation || 'OTHR'}-${new Date().toISOString().slice(0, 10)}.json`
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    URL.revokeObjectURL(url)
-
+    await saveFile(
+      blob,
+      `mica-whitepaper-${data.partD.abbreviation || 'OTHR'}-${new Date().toISOString().slice(0, 10)}.json`,
+      'JSON Document',
+      { 'application/json': ['.json'] }
+    )
     setShowExportDialog(false)
-  }, [data])
+  }, [data, saveFile])
 
   const totalStats = getTotalStats()
 
