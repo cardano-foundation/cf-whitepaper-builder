@@ -179,7 +179,7 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   
   <div class="field">
     <span class="field-label">01 Date of notification</span>
-    <div class="field-value">${escapeHtml(data.generalInfo.notificationDate || 'Not specified')}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:DateOfNotificationOfOtherTokenWhitePaper" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(data.generalInfo.notificationDate || 'Not specified')}</ix:nonNumeric></div>
   </div>
   
   ${data.generalInfo.complianceStatement ? `
@@ -213,19 +213,19 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   ${data.summary.cryptoAssetCharacteristics ? `
   <div class="field">
     <span class="field-label">08 Characteristics of the crypto-asset</span>
-    <div class="field-value">${textToHtml(data.summary.cryptoAssetCharacteristics)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:CharacteristicsOfOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.summary.cryptoAssetCharacteristics)}</ix:nonNumeric></div>
   </div>` : ''}
   
   ${data.summary.utilityTokenInfo ? `
   <div class="field">
     <span class="field-label">09 Further information about utility tokens</span>
-    <div class="field-value">${textToHtml(data.summary.utilityTokenInfo)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:FurtherInformationAboutUtilityTokensForOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.summary.utilityTokenInfo)}</ix:nonNumeric></div>
   </div>` : ''}
   
   ${data.summary.keyOfferInfo ? `
   <div class="field">
     <span class="field-label">10 Key information about the offer</span>
-    <div class="field-value">${textToHtml(data.summary.keyOfferInfo)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:KeyInformationAboutOfferToPublicOfOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.summary.keyOfferInfo)}</ix:nonNumeric></div>
   </div>` : ''}
 </div>
 
@@ -250,7 +250,7 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   </div>
   <div class="field">
     <span class="field-label">Country</span>
-    <div class="field-value">${escapeHtml(getCountryName(data.partA.registeredAddress.country))}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:OfferorsRegisteredCountry" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(getCountryName(data.partA.registeredAddress.country))}</ix:nonNumeric></div>
   </div>
   <div class="field">
     <span class="field-label">Sub-division</span>
@@ -264,7 +264,7 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   </div>
   <div class="field">
     <span class="field-label">Country</span>
-    <div class="field-value">${escapeHtml(getCountryName(data.partA.headOffice.country))}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:OfferorsHeadOfficeCountry" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(getCountryName(data.partA.headOffice.country))}</ix:nonNumeric></div>
   </div>
   <div class="field">
     <span class="field-label">Sub-division</span>
@@ -384,7 +384,7 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   ${data.partC.name ? `
   <div class="field">
     <span class="field-label">C.1 Name</span>
-    <div class="field-value">${escapeHtml(data.partC.name)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:NameOfTradingPlatformOperator" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(data.partC.name)}</ix:nonNumeric></div>
   </div>` : '<p>Part C is not applicable.</p>'}
 </div>
 
@@ -394,22 +394,22 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   
   <div class="field">
     <span class="field-label">D.1 Crypto-asset project name</span>
-    <div class="field-value">${escapeHtml(data.partD.projectName)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:OtherTokenProjectName" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(data.partD.projectName)}</ix:nonNumeric></div>
   </div>
   
   <div class="field">
     <span class="field-label">D.2 Crypto-asset name</span>
-    <div class="field-value">${escapeHtml(data.partD.cryptoAssetName)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:OtherTokenCryptoAssetName" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(data.partD.cryptoAssetName)}</ix:nonNumeric></div>
   </div>
   
   <div class="field">
     <span class="field-label">D.3 Abbreviation</span>
-    <div class="field-value">${escapeHtml(data.partD.abbreviation)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:OtherTokenAbbreviationOrTicker" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(data.partD.abbreviation)}</ix:nonNumeric></div>
   </div>
   
   <div class="field">
     <span class="field-label">D.4 Crypto-asset project description</span>
-    <div class="field-value">${textToHtml(data.partD.projectDescription)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:OtherTokenProjectDescription" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.partD.projectDescription)}</ix:nonNumeric></div>
   </div>
 </div>
 
@@ -420,13 +420,13 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   ${data.partE.publicOfferingType ? `
   <div class="field">
     <span class="field-label">E.1 Public offering or admission to trading</span>
-    <div class="field-value">${escapeHtml(data.partE.publicOfferingType)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:PublicOfferingOrAdmissionToTradingOfOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(data.partE.publicOfferingType)}</ix:nonNumeric></div>
   </div>` : ''}
   
   ${data.partE.reasonsForOffer ? `
   <div class="field">
     <span class="field-label">E.2 Reasons for public offer or admission to trading</span>
-    <div class="field-value">${textToHtml(data.partE.reasonsForOffer)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:ReasonsForPublicOfferOrAdmissionToTradingOfOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.partE.reasonsForOffer)}</ix:nonNumeric></div>
   </div>` : ''}
 </div>
 
@@ -437,7 +437,7 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   ${data.partF.cryptoAssetType ? `
   <div class="field">
     <span class="field-label">F.1 Crypto-asset type</span>
-    <div class="field-value">${escapeHtml(data.partF.cryptoAssetType)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:OtherTokenCryptoAssetType" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(data.partF.cryptoAssetType)}</ix:nonNumeric></div>
   </div>` : ''}
   
   <div class="field">
@@ -453,7 +453,7 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   ${data.partG.purchaserRightsObligations ? `
   <div class="field">
     <span class="field-label">G.1 Purchaser rights and obligations</span>
-    <div class="field-value">${textToHtml(data.partG.purchaserRightsObligations)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:PurchaserRightsAndObligationsAttachedToOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.partG.purchaserRightsObligations)}</ix:nonNumeric></div>
   </div>` : ''}
 </div>
 
@@ -464,13 +464,13 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   ${data.partH.distributedLedgerTechnology ? `
   <div class="field">
     <span class="field-label">H.1 Distributed ledger technology (DLT)</span>
-    <div class="field-value">${escapeHtml(data.partH.distributedLedgerTechnology)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:DistributedLedgerTechnologyUsedForOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(data.partH.distributedLedgerTechnology)}</ix:nonNumeric></div>
   </div>` : ''}
   
   ${data.partH.consensusMechanism ? `
   <div class="field">
     <span class="field-label">H.4 Consensus mechanism</span>
-    <div class="field-value">${escapeHtml(data.partH.consensusMechanism)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:ConsensusMechanismUsedForOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(data.partH.consensusMechanism)}</ix:nonNumeric></div>
   </div>` : ''}
 </div>
 
@@ -481,37 +481,37 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   ${data.partI.offerRelatedRisks ? `
   <div class="field">
     <span class="field-label">I.1 Offer-related risks</span>
-    <div class="field-value">${textToHtml(data.partI.offerRelatedRisks)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:OfferRelatedRisksForOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.partI.offerRelatedRisks)}</ix:nonNumeric></div>
   </div>` : ''}
   
   ${data.partI.issuerRelatedRisks ? `
   <div class="field">
     <span class="field-label">I.2 Issuer-related risks</span>
-    <div class="field-value">${textToHtml(data.partI.issuerRelatedRisks)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:IssuerRelatedRisksForOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.partI.issuerRelatedRisks)}</ix:nonNumeric></div>
   </div>` : ''}
   
   ${data.partI.tokenRelatedRisks ? `
   <div class="field">
     <span class="field-label">I.3 Other tokens-related risks</span>
-    <div class="field-value">${textToHtml(data.partI.tokenRelatedRisks)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:OtherTokenRelatedRisks" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.partI.tokenRelatedRisks)}</ix:nonNumeric></div>
   </div>` : ''}
   
   ${data.partI.projectImplementationRisks ? `
   <div class="field">
     <span class="field-label">I.4 Project implementation-related risks</span>
-    <div class="field-value">${textToHtml(data.partI.projectImplementationRisks)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:ProjectImplementationRelatedRisksForOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.partI.projectImplementationRisks)}</ix:nonNumeric></div>
   </div>` : ''}
   
   ${data.partI.technologyRelatedRisks ? `
   <div class="field">
     <span class="field-label">I.5 Technology-related risks</span>
-    <div class="field-value">${textToHtml(data.partI.technologyRelatedRisks)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:TechnologyRelatedRisksForOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.partI.technologyRelatedRisks)}</ix:nonNumeric></div>
   </div>` : ''}
   
   ${data.partI.mitigationMeasures ? `
   <div class="field">
     <span class="field-label">I.6 Mitigation measures</span>
-    <div class="field-value">${textToHtml(data.partI.mitigationMeasures)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:MitigationMeasuresForOtherTokenRisks" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.partI.mitigationMeasures)}</ix:nonNumeric></div>
   </div>` : ''}
 </div>
 
@@ -522,13 +522,13 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   ${data.partJ.adverseImpacts ? `
   <div class="field">
     <span class="field-label">J.1 Adverse impacts on climate and environment</span>
-    <div class="field-value">${textToHtml(data.partJ.adverseImpacts)}</div>
+    <div class="field-value"><ix:nonNumeric name="mica:AdverseImpactsOnClimateAndEnvironmentForOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${textToHtml(data.partJ.adverseImpacts)}</ix:nonNumeric></div>
   </div>` : ''}
   
   ${data.partJ.energyConsumption !== null ? `
   <div class="field">
     <span class="field-label">S.8 Energy consumption</span>
-    <div class="field-value">${data.partJ.energyConsumption} kWh</div>
+    <div class="field-value"><ix:nonFraction name="mica:EnergyConsumptionForOtherToken" contextRef="_ctx1" unitRef="XBRLI_PURE" decimals="0" scale="0" format="ixt4:num-dot-decimal">${data.partJ.energyConsumption}</ix:nonFraction> kWh</div>
   </div>` : ''}
 </div>
 
