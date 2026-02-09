@@ -1,3 +1,4 @@
+export { CommonFieldsSection } from './common-fields-section'
 export { GeneralInfoSection } from './general-info-section'
 export { SummarySection } from './summary-section'
 export { PartASection } from './part-a-section'

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 
 import {
+  CommonFieldsSection,
   GeneralInfoSection,
   PartASection,
   PartBSection,
@@ -258,6 +259,7 @@ function DraftForm() {
         {/* Form content */}
         <div className="bg-muted/30 flex-1 overflow-y-auto">
           <div className="mx-auto max-w-4xl space-y-6 p-6">
+            <CommonFieldsSection />
             <GeneralInfoSection />
             <SummarySection />
             <PartASection />
