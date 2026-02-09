@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import {
   AlertTriangle,
@@ -59,6 +59,29 @@ function DraftForm() {
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>(
     'idle'
   )
+  const [showLeaveDialog, setShowLeaveDialog] = useState(false)
+  const leavingRef = useRef(false)
+
+  // Warn on browser reload / close tab (native prompt, can't be customized)
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (!leavingRef.current) e.preventDefault()
+    }
+    window.addEventListener('beforeunload', handleBeforeUnload)
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload)
+  }, [])
+
+  // Intercept browser back/forward button — show custom dialog instead
+  useEffect(() => {
+    history.pushState(null, '', location.href)
+    const handlePopState = () => {
+      if (leavingRef.current) return
+      history.pushState(null, '', location.href)
+      setShowLeaveDialog(true)
+    }
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
 
   // Load draft from sessionStorage on mount
   useEffect(() => {
@@ -143,7 +166,7 @@ function DraftForm() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    onClick={() => router.push('/')}
+                    onClick={() => setShowLeaveDialog(true)}
                     className="text-muted-foreground hover:text-foreground"
                   >
                     <Home className="h-5 w-5" />
@@ -285,6 +308,50 @@ function DraftForm() {
             <Button onClick={handleExport}>
               <Download className="mr-2 h-4 w-4" />
               Export XHTML
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Leave confirmation dialog */}
+      <Dialog open={showLeaveDialog} onOpenChange={setShowLeaveDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <AlertTriangle className="h-5 w-5 text-amber-500" />
+              Unsaved Changes
+            </DialogTitle>
+            <DialogDescription>
+              You have unsaved progress. If you leave without saving, your
+              changes will be lost.
+            </DialogDescription>
+          </DialogHeader>
+
+          <DialogFooter className="gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setShowLeaveDialog(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                handleSaveDraft()
+                setShowLeaveDialog(false)
+              }}
+            >
+              <Save className="mr-2 h-4 w-4" />
+              Save Draft
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={() => {
+                leavingRef.current = true
+                router.push('/')
+              }}
+            >
+              Leave Without Saving
             </Button>
           </DialogFooter>
         </DialogContent>
