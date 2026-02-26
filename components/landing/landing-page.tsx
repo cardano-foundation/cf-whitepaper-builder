@@ -177,7 +177,7 @@ export function LandingPage() {
             {/* Start new draft */}
             <button
               onClick={handleStartNew}
-              className="group relative cursor-pointer rounded-xl border border-white/10 bg-white/10 p-6 text-left backdrop-blur-md transition-all hover:border-blue-400/30 hover:bg-white/15 sm:p-8"
+              className="group relative cursor-pointer rounded-xl border border-white/10 bg-black/40 p-6 text-left backdrop-blur-md transition-all hover:border-blue-400/30 hover:bg-black/50 sm:p-8"
             >
               <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-blue-500/15">
                 <FileText className="h-6 w-6 text-blue-400" />
@@ -198,7 +198,7 @@ export function LandingPage() {
             {/* Import draft */}
             <button
               onClick={handleImport}
-              className="group relative cursor-pointer rounded-xl border border-white/10 bg-white/10 p-6 text-left backdrop-blur-md transition-all hover:border-blue-400/30 hover:bg-white/15 sm:p-8"
+              className="group relative cursor-pointer rounded-xl border border-white/10 bg-black/40 p-6 text-left backdrop-blur-md transition-all hover:border-blue-400/30 hover:bg-black/50 sm:p-8"
             >
               <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/10">
                 <FolderOpen className="h-6 w-6 text-blue-200/80" />
@@ -218,7 +218,7 @@ export function LandingPage() {
           </div>
 
           {/* Info section */}
-          <div className="rounded-xl border border-white/10 bg-white/10 p-6 backdrop-blur-md">
+          <div className="rounded-xl border border-white/10 bg-black/40 p-6 backdrop-blur-md">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
                 <Shield className="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-400" />
