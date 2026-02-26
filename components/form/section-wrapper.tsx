@@ -55,7 +55,7 @@ export function SectionWrapper({
         <div className="flex items-center gap-4">
           {/* Progress indicator */}
           <div className="flex items-center gap-3">
-            <div className="w-24">
+            <div className="hidden sm:block w-24">
               <Progress value={stats.percentage} className="h-2" />
             </div>
             <span
@@ -90,7 +90,7 @@ export function SectionWrapper({
       </div>
 
       {/* Content */}
-      {isExpanded && <div className="space-y-6 p-6">{children}</div>}
+      {isExpanded && <div className="space-y-6 p-4 md:p-6">{children}</div>}
     </section>
   )
 }

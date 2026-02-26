@@ -14,6 +14,7 @@ import {
   FolderOpen,
   Home,
   ImagePlus,
+  Menu,
   Save,
   X,
 } from 'lucide-react'
@@ -75,6 +76,7 @@ function DraftForm() {
   const [showLeaveDialog, setShowLeaveDialog] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [logoData, setLogoData] = useState<string | null>(null)
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
   const leavingRef = useRef(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const logoInputRef = useRef<HTMLInputElement>(null)
@@ -266,13 +268,25 @@ function DraftForm() {
       <TableOfContents
         activeSection={activeSection}
         onSectionClick={handleSectionClick}
+        isMobileOpen={isMobileSidebarOpen}
+        onMobileClose={() => setIsMobileSidebarOpen(false)}
       />
 
       {/* Main content */}
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* Header */}
-        <header className="border-border bg-card flex items-center justify-between border-b px-6 py-3">
-          <div className="flex items-center gap-4">
+        <header className="border-border bg-card flex items-center justify-between border-b px-4 md:px-6 py-3">
+          <div className="flex items-center gap-2 sm:gap-4">
+            {/* Mobile hamburger */}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsMobileSidebarOpen(true)}
+              className="md:hidden text-muted-foreground hover:text-foreground"
+            >
+              <Menu className="h-5 w-5" />
+            </Button>
+
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -288,8 +302,8 @@ function DraftForm() {
                 <TooltipContent>Back to home</TooltipContent>
               </Tooltip>
             </TooltipProvider>
-            <Separator orientation="vertical" className="h-6" />
-            <div>
+            <Separator orientation="vertical" className="hidden sm:block h-6" />
+            <div className="hidden sm:block">
               <h1 className="text-foreground text-lg font-semibold">
                 MiCA White Paper Draft
               </h1>
@@ -300,45 +314,75 @@ function DraftForm() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             {saveStatus === 'saved' && (
               <span className="flex items-center gap-1 text-sm text-green-600 dark:text-green-400">
                 <Check className="h-4 w-4" />
-                Saved
+                <span className="hidden sm:inline">Saved</span>
               </span>
             )}
 
             <ThemeToggle />
 
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <FolderOpen className="mr-2 h-4 w-4" />
-              Load Draft
-            </Button>
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <FolderOpen className="h-4 w-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Load Draft</span>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="sm:hidden">
+                  Load Draft
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
 
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleSaveDraft}
-              disabled={saveStatus === 'saving'}
-            >
-              <Save className="mr-2 h-4 w-4" />
-              {saveStatus === 'saving' ? 'Saving...' : 'Save Draft'}
-            </Button>
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleSaveDraft}
+                    disabled={saveStatus === 'saving'}
+                  >
+                    <Save className="h-4 w-4 sm:mr-2" />
+                    <span className="hidden sm:inline">
+                      {saveStatus === 'saving' ? 'Saving...' : 'Save Draft'}
+                    </span>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="sm:hidden">
+                  Save Draft
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
 
-            <Button size="sm" onClick={() => setShowExportDialog(true)}>
-              <Download className="mr-2 h-4 w-4" />
-              Export
-            </Button>
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    size="sm"
+                    onClick={() => setShowExportDialog(true)}
+                  >
+                    <Download className="h-4 w-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Export</span>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="sm:hidden">Export</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </div>
         </header>
 
         {/* Form content */}
         <div className="bg-muted/30 flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-4xl space-y-6 p-6">
+          <div className="mx-auto max-w-4xl space-y-6 p-4 md:p-6">
             <CommonFieldsSection />
             <GeneralInfoSection />
             <SummarySection />
