@@ -537,10 +537,12 @@ function DraftForm() {
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button>
-                  <Download className="mr-2 h-4 w-4" />
-                  Export to
-                  <ChevronDown className="ml-2 h-3.5 w-3.5" />
+                <Button className="relative sm:inline-flex flex w-full sm:w-auto justify-center">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Download className="h-4 w-4" />
+                    Export to
+                  </span>
+                  <ChevronDown className="absolute right-3 h-3.5 w-3.5 sm:static" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
