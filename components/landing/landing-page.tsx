@@ -1,5 +1,6 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
@@ -13,7 +14,6 @@ import {
   Shield,
 } from 'lucide-react'
 
-import { Footer } from '@/components/shared/footer'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -26,6 +26,8 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
+
+const Beams = dynamic(() => import('@/components/Beams'), { ssr: false })
 
 interface ConsentRecord {
   disclaimers: boolean
@@ -113,31 +115,39 @@ export function LandingPage() {
   }
 
   return (
-    <div className="bg-background relative flex min-h-screen flex-col">
-      {/* Subtle background pattern */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="from-primary/5 absolute -top-1/2 left-0 h-full w-full bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] via-transparent to-transparent" />
-        <div className="from-primary/5 absolute right-0 -bottom-1/2 h-full w-full bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] via-transparent to-transparent" />
+    <div className="dark relative flex min-h-screen flex-col bg-black">
+      {/* Animated beams background */}
+      <div className="pointer-events-none absolute inset-0">
+        <Beams
+          beamWidth={2}
+          beamHeight={15}
+          beamNumber={12}
+          lightColor="#3B82F6"
+          speed={2}
+          noiseIntensity={1.75}
+          scale={0.2}
+          rotation={0}
+        />
       </div>
 
       {/* Header */}
-      <header className="border-border bg-background/80 relative z-10 border-b px-6 py-4 backdrop-blur-sm">
+      <header className="relative z-10 border-b border-white/10 bg-black/30 px-6 py-4 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="bg-primary flex h-10 w-10 items-center justify-center rounded-lg">
-              <Scale className="text-primary-foreground h-5 w-5" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500">
+              <Scale className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h1 className="text-foreground text-lg font-semibold tracking-tight">
+              <h1 className="text-lg font-semibold tracking-tight text-white">
                 MiCA Whitepaper Generator
               </h1>
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-blue-200/80">
                 Regulatory Compliance Tool
               </p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="bg-primary/10 text-primary hidden rounded-md px-3 py-1.5 text-xs font-medium sm:inline-flex">
+            <span className="hidden rounded-md bg-blue-500/15 px-3 py-1.5 text-xs font-medium text-blue-300 sm:inline-flex">
               EU MiCA Compliant
             </span>
             <ThemeToggle />
@@ -150,12 +160,12 @@ export function LandingPage() {
         <div className="w-full max-w-3xl">
           {/* Hero section */}
           <div className="mb-16 text-center">
-            <h2 className="text-foreground mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
               Generate Compliant
               <br />
-              <span className="text-primary">Crypto-Asset Documentation</span>
+              <span className="text-blue-400">Crypto-Asset Documentation</span>
             </h2>
-            <p className="text-muted-foreground mx-auto max-w-xl text-base sm:text-lg">
+            <p className="mx-auto max-w-xl text-base text-blue-100/70 sm:text-lg">
               Create MiCA-compliant white papers for tokens other than
               asset-referenced tokens or e-money tokens, ready for regulatory
               submission.
@@ -167,19 +177,19 @@ export function LandingPage() {
             {/* Start new draft */}
             <button
               onClick={handleStartNew}
-              className="group border-border bg-card hover:border-primary/50 relative cursor-pointer rounded-xl border p-6 text-left shadow-sm transition-all hover:shadow-md sm:p-8"
+              className="group relative cursor-pointer rounded-xl border border-white/10 bg-white/5 p-6 text-left backdrop-blur-md transition-all hover:border-blue-400/30 hover:bg-white/10 sm:p-8"
             >
-              <div className="bg-primary/10 mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg">
-                <FileText className="text-primary h-6 w-6" />
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-blue-500/15">
+                <FileText className="h-6 w-6 text-blue-400" />
               </div>
-              <h3 className="text-card-foreground mb-2 text-lg font-semibold">
+              <h3 className="mb-2 text-lg font-semibold text-white">
                 Create New Document
               </h3>
-              <p className="text-muted-foreground mb-6 text-sm">
+              <p className="mb-6 text-sm text-blue-100/60">
                 Start with a blank template and fill in all required sections
                 with guided form fields.
               </p>
-              <div className="text-primary flex items-center text-sm font-medium">
+              <div className="flex items-center text-sm font-medium text-blue-400">
                 Get started
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
@@ -188,19 +198,19 @@ export function LandingPage() {
             {/* Import draft */}
             <button
               onClick={handleImport}
-              className="group border-border bg-card hover:border-primary/50 relative cursor-pointer rounded-xl border p-6 text-left shadow-sm transition-all hover:shadow-md sm:p-8"
+              className="group relative cursor-pointer rounded-xl border border-white/10 bg-white/5 p-6 text-left backdrop-blur-md transition-all hover:border-blue-400/30 hover:bg-white/10 sm:p-8"
             >
-              <div className="bg-muted mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg">
-                <FolderOpen className="text-muted-foreground h-6 w-6" />
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/10">
+                <FolderOpen className="h-6 w-6 text-blue-200/80" />
               </div>
-              <h3 className="text-card-foreground mb-2 text-lg font-semibold">
+              <h3 className="mb-2 text-lg font-semibold text-white">
                 Import Existing Draft
               </h3>
-              <p className="text-muted-foreground mb-6 text-sm">
+              <p className="mb-6 text-sm text-blue-100/60">
                 Continue working on a previously saved draft by importing your
                 JSON file.
               </p>
-              <div className="text-muted-foreground group-hover:text-foreground flex items-center text-sm font-medium">
+              <div className="flex items-center text-sm font-medium text-blue-200/70 group-hover:text-blue-200">
                 Select file
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
@@ -208,25 +218,25 @@ export function LandingPage() {
           </div>
 
           {/* Info section */}
-          <div className="border-border bg-card/50 rounded-xl border p-6">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
-                <Shield className="text-primary mt-0.5 h-5 w-5 flex-shrink-0" />
+                <Shield className="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-400" />
                 <div>
-                  <p className="text-card-foreground text-sm font-medium">
+                  <p className="text-sm font-medium text-white">
                     Data Privacy
                   </p>
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-xs text-blue-100/60">
                     All data stays in your browser. Nothing is transmitted or
                     stored externally.
                   </p>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
-                <span className="bg-muted text-muted-foreground inline-flex items-center rounded-md px-2.5 py-1 text-xs font-medium">
+                <span className="inline-flex items-center rounded-md bg-white/10 px-2.5 py-1 text-xs font-medium text-blue-200/80">
                   XHTML + XBRL
                 </span>
-                <span className="bg-muted text-muted-foreground inline-flex items-center rounded-md px-2.5 py-1 text-xs font-medium">
+                <span className="inline-flex items-center rounded-md bg-white/10 px-2.5 py-1 text-xs font-medium text-blue-200/80">
                   ESMA 2025-03-31
                 </span>
               </div>
@@ -235,7 +245,34 @@ export function LandingPage() {
         </div>
       </main>
 
-      <Footer />
+      <footer className="relative z-10 border-t border-white/10 px-6 py-4">
+        <div className="mx-auto max-w-6xl space-y-2 text-center text-xs">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-blue-200/60">
+            <Link
+              href="/privacy-policy"
+              className="cursor-pointer transition-colors hover:text-blue-200"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms"
+              className="cursor-pointer transition-colors hover:text-blue-200"
+            >
+              Terms & Conditions
+            </Link>
+            <Link
+              href="/disclaimer"
+              className="cursor-pointer transition-colors hover:text-blue-200"
+            >
+              Disclaimer
+            </Link>
+          </div>
+          <p className="text-blue-200/50">
+            This tool generates documents in the format specified by the Markets
+            in Crypto-Assets Regulation (MiCA).
+          </p>
+        </div>
+      </footer>
 
       {/* Hidden file input */}
       <input
