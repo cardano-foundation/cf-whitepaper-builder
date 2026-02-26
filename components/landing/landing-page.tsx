@@ -27,7 +27,7 @@ import {
 } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
 
-const Beams = dynamic(() => import('@/components/Beams'), { ssr: false })
+const LightRays = dynamic(() => import('@/components/LightRays'), { ssr: false })
 
 interface ConsentRecord {
   disclaimers: boolean
@@ -116,17 +116,21 @@ export function LandingPage() {
 
   return (
     <div className="dark relative flex min-h-screen flex-col bg-black">
-      {/* Animated beams background */}
+      {/* Animated light rays background */}
       <div className="pointer-events-none absolute inset-0">
-        <Beams
-          beamWidth={2}
-          beamHeight={15}
-          beamNumber={12}
-          lightColor="#3B82F6"
-          speed={2}
-          noiseIntensity={1.75}
-          scale={0.2}
-          rotation={0}
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#3B82F6"
+          raysSpeed={0.4}
+          lightSpread={1.5}
+          rayLength={3}
+          pulsating={false}
+          fadeDistance={1}
+          saturation={1}
+          followMouse
+          mouseInfluence={0.1}
+          noiseAmount={0}
+          distortion={0}
         />
       </div>
 
