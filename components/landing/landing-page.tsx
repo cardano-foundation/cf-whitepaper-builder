@@ -245,7 +245,7 @@ export function LandingPage() {
         </div>
       </main>
 
-      <footer className="relative z-10 border-t border-white/10 px-6 py-4">
+      <footer className="relative z-10 border-t border-white/10 bg-black/30 px-6 py-4 backdrop-blur-md">
         <div className="mx-auto max-w-6xl space-y-2 text-center text-xs">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-blue-200/60">
             <Link
