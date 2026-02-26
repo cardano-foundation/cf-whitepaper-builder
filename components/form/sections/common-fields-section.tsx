@@ -212,8 +212,11 @@ export function CommonFieldsSection() {
       </div>
 
       {/* Content */}
-      {isExpanded && (
-        <div className="space-y-6 p-6">
+      <div
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+      >
+        <div className="overflow-hidden">
+        <div className="space-y-6 p-4 md:p-6">
           {/* Entity information group */}
           <div className="space-y-4 rounded-lg border border-border bg-muted/5 p-4 dark:bg-muted/20">
             <h3 className="text-sm font-medium text-foreground">
@@ -506,7 +509,8 @@ export function CommonFieldsSection() {
             </div>
           </div>
         </div>
-      )}
+        </div>
+      </div>
     </section>
   )
 }
