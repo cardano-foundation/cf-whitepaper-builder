@@ -279,15 +279,27 @@ export function TableOfContents({
       <div className="hidden md:flex h-full">{sidebarContent}</div>
 
       {/* Mobile drawer */}
-      {isMobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/50"
-            onClick={onMobileClose}
-          />
-          {/* Drawer panel */}
-          <div className="relative z-10 flex h-full w-80 flex-col border-r border-border bg-card shadow-xl">
+      <div
+        className={cn(
+          'fixed inset-0 z-50 md:hidden',
+          isMobileOpen ? 'pointer-events-auto' : 'pointer-events-none'
+        )}
+      >
+        {/* Backdrop */}
+        <div
+          className={cn(
+            'absolute inset-0 bg-black/50 transition-opacity duration-300 ease-out',
+            isMobileOpen ? 'opacity-100' : 'opacity-0'
+          )}
+          onClick={onMobileClose}
+        />
+        {/* Drawer panel */}
+        <div
+          className={cn(
+            'relative z-10 flex h-full w-80 flex-col border-r border-border bg-card shadow-xl transition-transform duration-300 ease-out',
+            isMobileOpen ? 'translate-x-0' : '-translate-x-full'
+          )}
+        >
             {/* Close button */}
             <div className="flex items-center justify-between border-b border-border p-4">
               <div className="flex items-center gap-2">
@@ -415,7 +427,6 @@ export function TableOfContents({
             />
           </div>
         </div>
-      )}
     </>
   )
 }
