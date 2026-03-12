@@ -2,7 +2,7 @@
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 
-import { BooleanField, TextBlockField } from '../fields'
+import { BooleanField, MarkdownField } from '../fields'
 import { SectionWrapper } from '../section-wrapper'
 
 const WARNING_STATEMENT = `Warning
@@ -35,7 +35,7 @@ export function SummarySection() {
           fixedText={WARNING_STATEMENT}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="08 Characteristics of the crypto-asset"
           fieldId="cryptoAssetCharacteristics"
           value={summary.cryptoAssetCharacteristics}
@@ -47,7 +47,7 @@ export function SummarySection() {
           rows={5}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="09 Further information about utility tokens"
           fieldId="utilityTokenInfo"
           value={summary.utilityTokenInfo}
@@ -56,7 +56,7 @@ export function SummarySection() {
           rows={4}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="10 Key information about the offer to the public or admission to trading"
           fieldId="keyOfferInfo"
           value={summary.keyOfferInfo}

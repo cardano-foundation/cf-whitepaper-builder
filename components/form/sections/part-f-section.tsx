@@ -10,8 +10,8 @@ import {
 import {
   BooleanField,
   DateField,
+  MarkdownField,
   SelectField,
-  TextBlockField,
   TextField,
 } from '../fields'
 import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
@@ -36,7 +36,7 @@ export function PartFSection() {
           placeholder="Type of crypto-asset"
         />
 
-        <TextBlockField
+        <MarkdownField
           label="F.2 Other token functionality"
           fieldId="partF-functionality"
           value={partF.tokenFunctionality}
@@ -46,7 +46,7 @@ export function PartFSection() {
           rows={4}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="F.3 Planned application of functionalities"
           fieldId="partF-plannedFunctionalities"
           value={partF.plannedFunctionalities}
@@ -76,7 +76,7 @@ export function PartFSection() {
             />
           </FieldGrid>
 
-          <TextBlockField
+          <MarkdownField
             label="F.6 Other token characteristics"
             fieldId="partF-characteristics"
             value={partF.tokenCharacteristics}
@@ -123,7 +123,7 @@ export function PartFSection() {
             />
           </FieldGrid>
 
-          <TextBlockField
+          <MarkdownField
             label="F.11 Any other services provided by the issuer"
             fieldId="partF-otherServices"
             value={partF.otherServices}

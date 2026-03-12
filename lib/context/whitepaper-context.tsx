@@ -114,6 +114,7 @@ export function createInitialWhitepaperData(): WhitepaperData {
       parentCompanyBusinessActivity: '',
     },
     partC: {
+      isApplicable: true,
       name: '',
       legalForm: '',
       registeredAddress: { ...emptyAddress },
@@ -609,7 +610,9 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
       if (
         sectionId === 'partA' ||
         (sectionId === 'partB' &&
-          (sectionData as unknown as PartB).isDifferentFromOfferor === true)
+          (sectionData as unknown as PartB).isDifferentFromOfferor === true) ||
+        (sectionId === 'partC' &&
+          (sectionData as unknown as PartC).isApplicable === true)
       ) {
         const section = sectionData as unknown as PartA | PartB | PartC
         for (const member of section.managementBodyMembers) {
@@ -689,9 +692,11 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
       if (
         section.id === 'partA' ||
         (section.id === 'partB' &&
-          (sectionData as unknown as PartB).isDifferentFromOfferor === true)
+          (sectionData as unknown as PartB).isDifferentFromOfferor === true) ||
+        (section.id === 'partC' &&
+          (sectionData as unknown as PartC).isApplicable === true)
       ) {
-        const s = sectionData as unknown as PartA | PartB
+        const s = sectionData as unknown as PartA | PartB | PartC
         s.managementBodyMembers.forEach((member, i) => {
           const memberData = member as unknown as Record<string, unknown>
           for (const f of MANAGEMENT_MEMBER_FIELDS) {

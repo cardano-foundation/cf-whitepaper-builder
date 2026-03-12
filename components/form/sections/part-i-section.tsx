@@ -2,7 +2,7 @@
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 
-import { TextBlockField } from '../fields'
+import { MarkdownField } from '../fields'
 import { SectionWrapper } from '../section-wrapper'
 
 export function PartISection() {
@@ -16,7 +16,7 @@ export function PartISection() {
   return (
     <SectionWrapper sectionId="partI">
       <div className="space-y-6">
-        <TextBlockField
+        <MarkdownField
           label="I.1 Offer-related risks"
           fieldId="partI-offerRisks"
           value={partI.offerRelatedRisks}
@@ -26,7 +26,7 @@ export function PartISection() {
           rows={5}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="I.2 Issuer-related risks"
           fieldId="partI-issuerRisks"
           value={partI.issuerRelatedRisks}
@@ -36,7 +36,7 @@ export function PartISection() {
           rows={5}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="I.3 Other tokens-related risks"
           fieldId="partI-tokenRisks"
           value={partI.tokenRelatedRisks}
@@ -46,7 +46,7 @@ export function PartISection() {
           rows={5}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="I.4 Project implementation-related risks"
           fieldId="partI-projectRisks"
           value={partI.projectImplementationRisks}
@@ -58,7 +58,7 @@ export function PartISection() {
           rows={5}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="I.5 Technology-related risks"
           fieldId="partI-techRisks"
           value={partI.technologyRelatedRisks}
@@ -68,7 +68,7 @@ export function PartISection() {
           rows={5}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="I.6 Mitigation measures"
           fieldId="partI-mitigation"
           value={partI.mitigationMeasures}

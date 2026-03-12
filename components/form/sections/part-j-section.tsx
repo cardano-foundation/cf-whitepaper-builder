@@ -2,7 +2,7 @@
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 
-import { DateField, NumberField, TextBlockField, TextField } from '../fields'
+import { DateField, MarkdownField, NumberField, TextField } from '../fields'
 import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
 
 export function PartJSection() {
@@ -16,7 +16,7 @@ export function PartJSection() {
   return (
     <SectionWrapper sectionId="partJ">
       <div className="space-y-8">
-        <TextBlockField
+        <MarkdownField
           label="J.1 Adverse impacts on climate and other environment-related adverse impacts"
           fieldId="partJ-adverseImpacts"
           value={partJ.adverseImpacts}
@@ -106,7 +106,7 @@ export function PartJSection() {
             unit="kWh"
             placeholder="Energy consumption"
           />
-          <TextBlockField
+          <MarkdownField
             label="S.9 Energy consumption sources and methodologies"
             fieldId="partJ-energyMethodology"
             value={partJ.energyConsumptionMethodology}
@@ -170,7 +170,7 @@ export function PartJSection() {
           />
 
           <FieldGrid columns={2}>
-            <TextBlockField
+            <MarkdownField
               label="S.15 Key energy sources and methodologies"
               fieldId="partJ-keyEnergyMethodology"
               value={partJ.keyEnergyMethodology}
@@ -178,7 +178,7 @@ export function PartJSection() {
               placeholder="Describe methodologies..."
               rows={2}
             />
-            <TextBlockField
+            <MarkdownField
               label="S.16 Key GHG sources and methodologies"
               fieldId="partJ-keyGHGMethodology"
               value={partJ.keyGHGMethodology}
@@ -243,7 +243,7 @@ export function PartJSection() {
             placeholder="Emissions"
           />
 
-          <TextBlockField
+          <MarkdownField
             label="S.21 GHG emissions reduction targets or commitments"
             fieldId="partJ-ghgReductionTargets"
             value={partJ.ghgReductionTargets}
@@ -309,7 +309,7 @@ export function PartJSection() {
             />
           </FieldGrid>
 
-          <TextBlockField
+          <MarkdownField
             label="S.28 Waste reduction targets or commitments (all types)"
             fieldId="partJ-wasteReductionTargets"
             value={partJ.wasteReductionTargets}
@@ -319,7 +319,7 @@ export function PartJSection() {
           />
 
           <FieldGrid columns={2}>
-            <TextBlockField
+            <MarkdownField
               label="S.29 Impact of use of equipment on natural resources"
               fieldId="partJ-naturalResourcesImpact"
               value={partJ.naturalResourcesImpact}
@@ -329,7 +329,7 @@ export function PartJSection() {
               placeholder="Describe impact on natural resources..."
               rows={3}
             />
-            <TextBlockField
+            <MarkdownField
               label="S.30 Natural resources use reduction targets or commitments"
               fieldId="partJ-naturalResourcesTargets"
               value={partJ.naturalResourcesReductionTargets}
@@ -363,7 +363,7 @@ export function PartJSection() {
 
         {/* Sources and methodologies */}
         <Subsection title="Sources and methodologies">
-          <TextBlockField
+          <MarkdownField
             label="S.33 Other energy sources and methodologies"
             fieldId="partJ-otherEnergyMethodology"
             value={partJ.otherEnergyMethodology}
@@ -371,7 +371,7 @@ export function PartJSection() {
             placeholder="Describe other energy sources and methodologies..."
             rows={3}
           />
-          <TextBlockField
+          <MarkdownField
             label="S.34 Other GHG sources and methodologies"
             fieldId="partJ-otherGHGMethodology"
             value={partJ.otherGHGMethodology}
@@ -379,7 +379,7 @@ export function PartJSection() {
             placeholder="Describe other GHG sources and methodologies..."
             rows={3}
           />
-          <TextBlockField
+          <MarkdownField
             label="S.35 Waste sources and methodologies"
             fieldId="partJ-wasteMethodology"
             value={partJ.wasteMethodology}
@@ -387,7 +387,7 @@ export function PartJSection() {
             placeholder="Describe waste sources and methodologies..."
             rows={3}
           />
-          <TextBlockField
+          <MarkdownField
             label="S.36 Natural resources sources and methodologies"
             fieldId="partJ-naturalResourcesMethodology"
             value={partJ.naturalResourcesMethodology}

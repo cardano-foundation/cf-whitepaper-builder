@@ -187,6 +187,7 @@ export interface PartB {
 
 // Part C - Trading Platform Operator
 export interface PartC {
+  isApplicable: boolean | null
   name: string
   legalForm: string
   registeredAddress: Address

@@ -95,22 +95,23 @@ export const PART_B_FIELDS: FieldDefinition[] = [
   opt('parentCompanyBusinessActivity'),
 ]
 
-// Part C - Trading platform operator fields (all optional - only if applicable)
+// Part C - Trading platform operator fields (conditionally required when applicable)
 export const PART_C_FIELDS: FieldDefinition[] = [
-  opt('name'),
-  opt('legalForm'),
-  opt('registeredAddress.address'),
-  opt('registeredAddress.country'),
+  req('isApplicable'),
+  condWhen('name', 'isApplicable', true),
+  condWhen('legalForm', 'isApplicable', true),
+  condWhen('registeredAddress.address', 'isApplicable', true),
+  condWhen('registeredAddress.country', 'isApplicable', true),
   opt('registeredAddress.subdivision'),
   opt('headOffice.address'),
   opt('headOffice.country'),
   opt('headOffice.subdivision'),
-  opt('registrationDate'),
-  opt('legalEntityIdentifier'),
+  condWhen('registrationDate', 'isApplicable', true),
+  condWhen('legalEntityIdentifier', 'isApplicable', true),
   opt('nationalIdentifier'),
   opt('parentCompany'),
-  opt('reasonForPreparation'),
-  opt('operatorBusinessActivity'),
+  condWhen('reasonForPreparation', 'isApplicable', true),
+  condWhen('operatorBusinessActivity', 'isApplicable', true),
   opt('parentCompanyBusinessActivity'),
   opt('otherPersonsDrawingWhitepaper'),
   opt('reasonForOtherPersonsDrawing'),

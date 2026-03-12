@@ -12,6 +12,7 @@ import {
   BooleanField,
   DateField,
   LEIField,
+  MarkdownField,
   NumberField,
   SelectField,
   TextBlockField,
@@ -40,7 +41,7 @@ export function PartESection() {
           placeholder="Select type"
         />
 
-        <TextBlockField
+        <MarkdownField
           label="E.2 Reasons for public offer or admission to trading"
           fieldId="partE-reasons"
           value={partE.reasonsForOffer}
@@ -271,13 +272,14 @@ export function PartESection() {
           </FieldGrid>
         </Subsection>
 
-        <TextField
+        <MarkdownField
           label="E.11 Offer price determination method"
           fieldId="partE-priceMethod"
           value={partE.priceMethod}
           onChange={(value) => handleUpdate('priceMethod', value)}
           required
           placeholder="Describe how the offer price is determined"
+          rows={4}
         />
 
         <NumberField
@@ -335,7 +337,7 @@ export function PartESection() {
           />
         </FieldGrid>
 
-        <TextBlockField
+        <MarkdownField
           label="E.18 Offer phases"
           fieldId="partE-offerPhases"
           value={partE.offerPhases}
@@ -344,7 +346,7 @@ export function PartESection() {
           rows={3}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="E.19 Early purchase discount"
           fieldId="partE-earlyDiscount"
           value={partE.earlyPurchaseDiscount}
@@ -383,7 +385,7 @@ export function PartESection() {
           </FieldGrid>
         )}
 
-        <TextBlockField
+        <MarkdownField
           label="E.23 Safeguarding arrangements for offered funds or other tokens"
           fieldId="partE-safeguarding"
           value={partE.safeguardingArrangements}
@@ -393,7 +395,7 @@ export function PartESection() {
           rows={3}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="E.24 Payment methods for other token purchase"
           fieldId="partE-paymentMethods"
           value={partE.paymentMethods}
@@ -403,7 +405,7 @@ export function PartESection() {
           rows={3}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="E.25 Value transfer methods for reimbursement"
           fieldId="partE-reimbursementMethods"
           value={partE.reimbursementMethods}
@@ -412,7 +414,7 @@ export function PartESection() {
           rows={3}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="E.26 Right of withdrawal"
           fieldId="partE-withdrawal"
           value={partE.rightOfWithdrawal}
@@ -505,7 +507,7 @@ export function PartESection() {
           />
         </Subsection>
 
-        <TextBlockField
+        <MarkdownField
           label="E.36 Involved costs"
           fieldId="partE-costs"
           value={partE.involvedCosts}
@@ -515,7 +517,7 @@ export function PartESection() {
           rows={3}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="E.37 Offer expenses"
           fieldId="partE-expenses"
           value={partE.offerExpenses}
@@ -524,7 +526,7 @@ export function PartESection() {
           rows={3}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="E.38 Conflicts of interest"
           fieldId="partE-conflicts"
           value={partE.conflictsOfInterest}
