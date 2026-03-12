@@ -8,6 +8,7 @@ import {
   Circle,
   CircleDot,
   CircleCheck,
+  Copy,
   FileText,
   MessageSquare,
   X,
@@ -33,6 +34,7 @@ import { SECTIONS, type SectionId } from '@/lib/types/whitepaper'
 interface TableOfContentsProps {
   activeSection: SectionId
   onSectionClick: (sectionId: SectionId) => void
+  onCommonFieldsClick: () => void
   isMobileOpen?: boolean
   onMobileClose?: () => void
 }
@@ -56,6 +58,7 @@ function getStatusColor(stats: SectionStats) {
 export function TableOfContents({
   activeSection,
   onSectionClick,
+  onCommonFieldsClick,
   isMobileOpen,
   onMobileClose,
 }: TableOfContentsProps) {
@@ -136,6 +139,39 @@ export function TableOfContents({
         {/* Sections list */}
         <div className="flex-1 overflow-y-auto">
           <div className={cn('space-y-1 p-2', isCollapsed && 'px-2')}>
+            {/* Common Fields entry */}
+            {isCollapsed ? (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    onClick={onCommonFieldsClick}
+                    className="flex w-full items-center justify-center rounded-lg p-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  >
+                    <Copy className="h-4 w-4" />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="right">
+                  <p className="text-sm font-medium">Common Fields</p>
+                </TooltipContent>
+              </Tooltip>
+            ) : (
+              <button
+                onClick={onCommonFieldsClick}
+                className="grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                <div className="flex items-center justify-center">
+                  <Copy className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">Common Fields</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    Shared entity, legal &amp; tech fields
+                  </p>
+                </div>
+              </button>
+            )}
+            <div className="mx-2 border-b border-border" />
+
             {SECTIONS.map((section) => {
               const stats = getSectionStats(section.id)
               const isActive = activeSection === section.id
@@ -338,6 +374,26 @@ export function TableOfContents({
             {/* Sections list */}
             <div className="flex-1 overflow-y-auto">
               <div className="space-y-1 p-2">
+                {/* Common Fields entry */}
+                <button
+                  onClick={() => {
+                    onCommonFieldsClick()
+                    onMobileClose?.()
+                  }}
+                  className="grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  <div className="flex items-center justify-center">
+                    <Copy className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium">Common Fields</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      Shared entity, legal &amp; tech fields
+                    </p>
+                  </div>
+                </button>
+                <div className="mx-2 border-b border-border" />
+
                 {SECTIONS.map((section) => {
                   const stats = getSectionStats(section.id)
                   const isActive = activeSection === section.id

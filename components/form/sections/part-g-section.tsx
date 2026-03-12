@@ -2,7 +2,7 @@
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 
-import { BooleanField, NumberField, TextBlockField, TextField } from '../fields'
+import { BooleanField, MarkdownField, NumberField, TextBlockField, TextField } from '../fields'
 import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
 
 export function PartGSection() {
@@ -16,7 +16,7 @@ export function PartGSection() {
   return (
     <SectionWrapper sectionId="partG">
       <div className="space-y-8">
-        <TextBlockField
+        <MarkdownField
           label="G.1 Purchaser rights and obligations"
           fieldId="partG-rights"
           value={partG.purchaserRightsObligations}
@@ -28,7 +28,7 @@ export function PartGSection() {
           rows={5}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="G.2 Exercise of rights and obligations"
           fieldId="partG-exercise"
           value={partG.exerciseOfRights}
@@ -38,7 +38,7 @@ export function PartGSection() {
           rows={4}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="G.3 Conditions for modifications of rights and obligations"
           fieldId="partG-modifications"
           value={partG.modificationConditions}
@@ -48,7 +48,7 @@ export function PartGSection() {
           rows={4}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="G.4 Future public offers"
           fieldId="partG-futureOffers"
           value={partG.futurePublicOffers}
@@ -78,12 +78,13 @@ export function PartGSection() {
 
         {partG.utilityTokenClassification === true && (
           <>
-            <TextField
+            <MarkdownField
               label="G.7 Key features of goods or services utility tokens"
               fieldId="partG-keyFeatures"
               value={partG.keyFeaturesUtility}
               onChange={(value) => handleUpdate('keyFeaturesUtility', value)}
               placeholder="Key features of goods/services for utility tokens"
+              rows={4}
             />
             <TextField
               label="G.8 Utility tokens redemption"
@@ -105,20 +106,22 @@ export function PartGSection() {
           hint="Has a non-trading request been made?"
         />
 
-        <TextField
+        <MarkdownField
           label="G.10 Other tokens purchase or sale modalities"
           fieldId="partG-modalities"
           value={partG.purchaseSaleModalities}
           onChange={(value) => handleUpdate('purchaseSaleModalities', value)}
           placeholder="Describe purchase/sale modalities"
+          rows={4}
         />
 
-        <TextField
+        <MarkdownField
           label="G.11 Other tokens transfer restrictions"
           fieldId="partG-transferRestrictions"
           value={partG.transferRestrictions}
           onChange={(value) => handleUpdate('transferRestrictions', value)}
           placeholder="Describe any transfer restrictions"
+          rows={4}
         />
 
         <BooleanField
@@ -131,7 +134,7 @@ export function PartGSection() {
         />
 
         {partG.supplyAdjustmentProtocols === true && (
-          <TextField
+          <MarkdownField
             label="G.13 Supply adjustment mechanisms"
             fieldId="partG-supplyMechanisms"
             value={partG.supplyAdjustmentMechanisms}
@@ -140,6 +143,7 @@ export function PartGSection() {
             }
             required
             placeholder="Describe supply adjustment mechanisms"
+            rows={4}
           />
         )}
 
@@ -155,7 +159,7 @@ export function PartGSection() {
           />
 
           {partG.tokenValueProtection === true && (
-            <TextBlockField
+            <MarkdownField
               label="G.15 Token value protection schemes description"
               fieldId="partG-valueProtectionDesc"
               value={partG.tokenValueProtectionDescription}
@@ -178,7 +182,7 @@ export function PartGSection() {
           />
 
           {partG.compensationSchemes === true && (
-            <TextBlockField
+            <MarkdownField
               label="G.17 Compensation schemes description"
               fieldId="partG-compensationDesc"
               value={partG.compensationSchemesDescription}

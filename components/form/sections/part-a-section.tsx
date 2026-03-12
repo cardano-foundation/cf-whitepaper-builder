@@ -11,6 +11,7 @@ import {
   DateField,
   EmailField,
   LEIField,
+  MarkdownField,
   NumberField,
   PhoneField,
   SelectField,
@@ -279,7 +280,7 @@ export function PartASection() {
         </Subsection>
 
         {/* Business activity */}
-        <TextBlockField
+        <MarkdownField
           label="A.13 Business activity"
           fieldId="partA-businessActivity"
           value={partA.businessActivity}
@@ -289,7 +290,7 @@ export function PartASection() {
           rows={4}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="A.14 Parent company business activity"
           fieldId="partA-parentBusinessActivity"
           value={partA.parentCompanyBusinessActivity}
@@ -310,7 +311,7 @@ export function PartASection() {
         />
 
         {partA.newlyEstablished === false && (
-          <TextBlockField
+          <MarkdownField
             label="A.16 Financial condition for the past three years"
             fieldId="partA-financialCondition3y"
             value={partA.financialConditionThreeYears}

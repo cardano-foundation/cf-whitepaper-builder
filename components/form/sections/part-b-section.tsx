@@ -10,8 +10,8 @@ import {
   BooleanField,
   DateField,
   LEIField,
+  MarkdownField,
   SelectField,
-  TextBlockField,
   TextField,
 } from '../fields'
 import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
@@ -264,7 +264,7 @@ export function PartBSection() {
             </Subsection>
 
             {/* Business activity */}
-            <TextBlockField
+            <MarkdownField
               label="B.11 Business activity"
               fieldId="partB-businessActivity"
               value={partB.businessActivity}
@@ -274,7 +274,7 @@ export function PartBSection() {
               rows={4}
             />
 
-            <TextBlockField
+            <MarkdownField
               label="B.12 Parent company business activity"
               fieldId="partB-parentBusinessActivity"
               value={partB.parentCompanyBusinessActivity}

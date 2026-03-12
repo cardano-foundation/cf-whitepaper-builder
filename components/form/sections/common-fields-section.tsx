@@ -13,8 +13,10 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
 
 import {
+  BooleanField,
   DateField,
   LEIField,
+  MarkdownField,
   SelectField,
   TextBlockField,
   TextField,
@@ -55,10 +57,18 @@ function TargetCheckboxes({
 
 const EMPTY_ADDRESS: Address = { address: '', country: '' as CountryCode | '', subdivision: '' }
 
-export function CommonFieldsSection() {
+interface CommonFieldsSectionProps {
+  expandTrigger?: number
+}
+
+export function CommonFieldsSection({ expandTrigger }: CommonFieldsSectionProps) {
   const { data, updateSection } = useWhitepaper()
 
   const [isExpanded, setIsExpanded] = useState(false)
+
+  useEffect(() => {
+    if (expandTrigger) setIsExpanded(true)
+  }, [expandTrigger])
 
   // --- Entity fields ---
   const [name, setName] = useState('')
@@ -183,7 +193,7 @@ export function CommonFieldsSection() {
     consensusMechanism.trim() !== '' || incentiveMechanisms.trim() !== ''
 
   return (
-    <section className="scroll-mt-20 rounded-xl border border-primary/20 bg-card shadow-sm">
+    <section id="section-commonFields" className="scroll-mt-20 rounded-xl border border-primary/20 bg-card shadow-sm">
       {/* Header */}
       <div
         className={`flex cursor-pointer items-center justify-between p-4 hover:bg-muted/50${isExpanded ? ' border-b border-primary/20' : ''}`}
@@ -344,7 +354,7 @@ export function CommonFieldsSection() {
               />
             </FieldGrid>
 
-            <TextBlockField
+            <MarkdownField
               label="Business activity"
               fieldId="common-businessActivity"
               value={businessActivity}
@@ -354,7 +364,7 @@ export function CommonFieldsSection() {
               rows={3}
             />
 
-            <TextBlockField
+            <MarkdownField
               label="Parent company business activity"
               fieldId="common-parentBusinessActivity"
               value={parentCompanyBusinessActivity}
@@ -507,6 +517,20 @@ export function CommonFieldsSection() {
                 )}
               </Button>
             </div>
+          </div>
+
+          {/* Part C applicability */}
+          <div className="space-y-4 rounded-lg border border-border bg-muted/5 p-4 dark:bg-muted/20">
+            <h3 className="text-sm font-medium text-foreground">Part C applicability</h3>
+
+            <BooleanField
+              label="Is the white paper drawn up by the operator of a trading platform or other persons pursuant to Article 6(1), second subparagraph, of Regulation (EU) 2023/1114?"
+              fieldId="common-partC-isApplicable"
+              value={data.partC.isApplicable}
+              onChange={(value) => updateSection('partC', { isApplicable: value })}
+              required
+              hint="Yes = Part C applicable; No = Part C not applicable"
+            />
           </div>
         </div>
         </div>

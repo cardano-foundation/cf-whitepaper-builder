@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 import { EU_COUNTRIES, PERSON_TYPES } from '@/lib/types/whitepaper'
 
-import { BooleanField, SelectField, TextBlockField, TextField } from '../fields'
+import { BooleanField, MarkdownField, SelectField, TextField } from '../fields'
 import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
 
 export function PartDSection() {
@@ -56,7 +56,7 @@ export function PartDSection() {
           maxLength={10}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="D.4 Crypto-asset project description"
           fieldId="partD-projectDescription"
           value={partD.projectDescription}
@@ -158,18 +158,19 @@ export function PartDSection() {
         />
 
         {partD.utilityTokenClassification === true && (
-          <TextField
+          <MarkdownField
             label="D.7 Key features of goods or services for utility token projects"
             fieldId="partD-keyFeatures"
             value={partD.keyFeaturesForUtility}
             onChange={(value) => handleUpdate('keyFeaturesForUtility', value)}
             placeholder="Describe the key features of goods or services..."
+            rows={4}
           />
         )}
 
         {/* Plans for the token */}
         <Subsection title="D.8 Plans for the token">
-          <TextBlockField
+          <MarkdownField
             label="Description of past milestones"
             fieldId="partD-pastMilestones"
             value={partD.pastMilestones}
@@ -178,7 +179,7 @@ export function PartDSection() {
             placeholder="Describe milestones already achieved..."
             rows={4}
           />
-          <TextBlockField
+          <MarkdownField
             label="Description of future milestones"
             fieldId="partD-futureMilestones"
             value={partD.futureMilestones}
@@ -189,22 +190,24 @@ export function PartDSection() {
           />
         </Subsection>
 
-        <TextField
+        <MarkdownField
           label="D.9 Resource allocation"
           fieldId="partD-resourceAllocation"
           value={partD.resourceAllocation}
           onChange={(value) => handleUpdate('resourceAllocation', value)}
           required
           placeholder="Describe how resources are allocated to the project..."
+          rows={4}
         />
 
-        <TextField
+        <MarkdownField
           label="D.10 Planned use of collected funds or other tokens"
           fieldId="partD-plannedUse"
           value={partD.plannedUseOfFunds}
           onChange={(value) => handleUpdate('plannedUseOfFunds', value)}
           required
           placeholder="Describe the planned use of funds raised..."
+          rows={4}
         />
       </div>
     </SectionWrapper>

@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   Check,
   ChevronDown,
+  Copy,
   Download,
   FileCode,
   FileJson,
@@ -77,9 +78,12 @@ function DraftForm() {
   const [loadError, setLoadError] = useState<string | null>(null)
   const [logoData, setLogoData] = useState<string | null>(null)
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
+  const [commonFieldsExpandTrigger, setCommonFieldsExpandTrigger] = useState(0)
+  const [showFloatingButton, setShowFloatingButton] = useState(false)
   const leavingRef = useRef(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const logoInputRef = useRef<HTMLInputElement>(null)
+  const scrollContainerRef = useRef<HTMLDivElement>(null)
 
   // Warn on browser reload / close tab (native prompt, can't be customized)
   useEffect(() => {
@@ -122,6 +126,21 @@ function DraftForm() {
     const element = document.getElementById(`section-${sectionId}`)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [])
+
+  // Scroll to Common Fields section
+  const scrollToCommonFields = useCallback(() => {
+    setCommonFieldsExpandTrigger((c) => c + 1)
+    const el = document.getElementById('section-commonFields')
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [])
+
+  // Track scroll position for floating button
+  const handleScroll = useCallback(() => {
+    const container = scrollContainerRef.current
+    if (container) {
+      setShowFloatingButton(container.scrollTop > 300)
     }
   }, [])
 
@@ -268,12 +287,13 @@ function DraftForm() {
       <TableOfContents
         activeSection={activeSection}
         onSectionClick={handleSectionClick}
+        onCommonFieldsClick={scrollToCommonFields}
         isMobileOpen={isMobileSidebarOpen}
         onMobileClose={() => setIsMobileSidebarOpen(false)}
       />
 
       {/* Main content */}
-      <div className="flex flex-1 flex-col overflow-hidden">
+      <div className="relative flex flex-1 flex-col overflow-hidden">
         {/* Header */}
         <header className="border-border bg-card flex items-center justify-between border-b px-4 md:px-6 py-3">
           <div className="flex items-center gap-2 sm:gap-4">
@@ -381,9 +401,13 @@ function DraftForm() {
         </header>
 
         {/* Form content */}
-        <div className="bg-muted/30 flex-1 overflow-y-auto">
+        <div
+          ref={scrollContainerRef}
+          onScroll={handleScroll}
+          className="bg-muted/30 flex-1 overflow-y-auto"
+        >
           <div className="mx-auto max-w-4xl space-y-6 p-4 md:p-6">
-            <CommonFieldsSection />
+            <CommonFieldsSection expandTrigger={commonFieldsExpandTrigger} />
             <GeneralInfoSection />
             <SummarySection />
             <PartASection />
@@ -401,6 +425,28 @@ function DraftForm() {
             <div className="h-24" />
           </div>
         </div>
+
+        {/* Floating Common Fields button */}
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                size="icon"
+                variant="outline"
+                className={cn(
+                  'absolute bottom-6 right-6 z-10 hidden h-10 w-10 rounded-full border-primary/30 bg-card shadow-lg transition-all hover:bg-primary/10 md:flex',
+                  showFloatingButton
+                    ? 'translate-y-0 opacity-100'
+                    : 'pointer-events-none translate-y-4 opacity-0'
+                )}
+                onClick={scrollToCommonFields}
+              >
+                <Copy className="h-4 w-4 text-primary" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="left">Common Fields</TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
       </div>
 
       {/* Export dialog */}

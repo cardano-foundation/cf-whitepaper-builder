@@ -6,8 +6,9 @@ import { useWhitepaper } from '@/lib/context/whitepaper-context'
 import { EU_COUNTRIES } from '@/lib/types/whitepaper'
 import { SectionWrapper, Subsection, FieldGrid } from '../section-wrapper'
 import {
+  BooleanField,
   TextField,
-  TextBlockField,
+  MarkdownField,
   DateField,
   SelectField,
   LEIField,
@@ -41,20 +42,29 @@ export function PartCSection() {
     })
   }
 
-  // Check if Part C is relevant (usually only if operator drew up the whitepaper)
-  const isRelevant = partC.name || partC.reasonForPreparation
-
   return (
     <SectionWrapper sectionId="partC">
       <div className="space-y-8">
-        <div className="rounded-lg border border-amber-600/30 bg-amber-50 p-4 dark:border-amber-500/20 dark:bg-amber-500/10">
-          <p className="text-amber-900 text-sm dark:text-amber-100">
-            <strong className="text-amber-700 dark:text-amber-400">Note:</strong> Part C is only applicable if the
-            crypto-asset white paper is drawn up by the operator of a trading platform or other
-            persons pursuant to Article 6(1), second subparagraph, of Regulation (EU) 2023/1114.
-          </p>
-        </div>
+        <BooleanField
+          label="Is the white paper drawn up by the operator of a trading platform or other persons pursuant to Article 6(1), second subparagraph, of Regulation (EU) 2023/1114?"
+          fieldId="partC-isApplicable"
+          value={partC.isApplicable}
+          onChange={(value) => handleUpdate('isApplicable', value)}
+          required
+          hint="Yes = Part C applicable; No = Part C not applicable"
+        />
 
+        {partC.isApplicable === false && (
+          <div className="rounded-lg border border-zinc-700 bg-zinc-800/30 p-6 text-center">
+            <p className="text-zinc-400">
+              Part C is not applicable because the white paper is not drawn up by
+              a trading platform operator or other persons pursuant to Article 6(1).
+            </p>
+          </div>
+        )}
+
+        {partC.isApplicable !== false && (
+          <>
         {/* Basic information */}
         <FieldGrid columns={2}>
           <TextField
@@ -164,7 +174,7 @@ export function PartCSection() {
           />
         </FieldGrid>
 
-        <TextBlockField
+        <MarkdownField
           label="C.9 Reason for crypto-asset white paper preparation"
           fieldId="partC-reason"
           value={partC.reasonForPreparation}
@@ -240,7 +250,7 @@ export function PartCSection() {
         </Subsection>
 
         {/* Business activity */}
-        <TextBlockField
+        <MarkdownField
           label="C.11 Operator business activity"
           fieldId="partC-operatorActivity"
           value={partC.operatorBusinessActivity}
@@ -249,7 +259,7 @@ export function PartCSection() {
           rows={4}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="C.12 Parent company business activity"
           fieldId="partC-parentActivity"
           value={partC.parentCompanyBusinessActivity}
@@ -258,7 +268,7 @@ export function PartCSection() {
           rows={3}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="C.13 Other persons drawing up the crypto-asset white paper according to Article 6(1)"
           fieldId="partC-otherPersons"
           value={partC.otherPersonsDrawingWhitepaper}
@@ -267,7 +277,7 @@ export function PartCSection() {
           rows={3}
         />
 
-        <TextBlockField
+        <MarkdownField
           label="C.14 Reason for drawing the white paper by persons referred to in Article 6(1)"
           fieldId="partC-otherPersonsReason"
           value={partC.reasonForOtherPersonsDrawing}
@@ -275,6 +285,8 @@ export function PartCSection() {
           placeholder="Explain the reason..."
           rows={3}
         />
+          </>
+        )}
       </div>
     </SectionWrapper>
   )
