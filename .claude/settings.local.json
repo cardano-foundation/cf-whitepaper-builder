@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(find /Users/fillickevics/Projects/whitepaer/cf-whitepaper-builder -name \"package.json\" -o -name \"package-lock.json\" -o -name \"pnpm-lock.yaml\" | head -1 | xargs cat 2>/dev/null | grep -A 50 '\"dependencies\"' | head -60)",
-      "Bash(pnpm build:*)",
-      "Bash(pnpm lint:*)"
-    ]
-  }
-}
