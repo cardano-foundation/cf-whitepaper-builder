@@ -7,7 +7,6 @@ import {
   AlertTriangle,
   Check,
   ChevronDown,
-  Copy,
   Download,
   FileCode,
   FileJson,
@@ -15,6 +14,7 @@ import {
   FolderOpen,
   Home,
   ImagePlus,
+  Layers,
   Menu,
   Save,
   X,
@@ -406,7 +406,7 @@ function DraftForm() {
           onScroll={handleScroll}
           className="bg-muted/30 flex-1 overflow-y-auto"
         >
-          <div className="mx-auto max-w-4xl space-y-6 p-4 md:p-6">
+          <div className="mx-auto max-w-4xl space-y-6 p-4 md:p-6 md:pr-20">
             <CommonFieldsSection expandTrigger={commonFieldsExpandTrigger} />
             <GeneralInfoSection />
             <SummarySection />
@@ -427,26 +427,19 @@ function DraftForm() {
         </div>
 
         {/* Floating Common Fields button */}
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                size="icon"
-                variant="outline"
-                className={cn(
-                  'absolute bottom-6 right-6 z-10 hidden h-10 w-10 rounded-full border-primary/30 bg-card shadow-lg transition-all hover:bg-primary/10 md:flex',
-                  showFloatingButton
-                    ? 'translate-y-0 opacity-100'
-                    : 'pointer-events-none translate-y-4 opacity-0'
-                )}
-                onClick={scrollToCommonFields}
-              >
-                <Copy className="h-4 w-4 text-primary" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="left">Common Fields</TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
+        <Button
+          variant="outline"
+          className={cn(
+            'absolute bottom-6 right-4 z-10 hidden h-9 items-center gap-1.5 rounded-full border-primary/30 bg-card px-3.5 shadow-lg transition-all hover:bg-primary/10 md:flex',
+            showFloatingButton
+              ? 'translate-y-0 opacity-100'
+              : 'pointer-events-none translate-y-4 opacity-0'
+          )}
+          onClick={scrollToCommonFields}
+        >
+          <Layers className="h-3.5 w-3.5 text-primary" />
+          <span className="text-xs font-medium text-primary">Common Fields</span>
+        </Button>
       </div>
 
       {/* Export dialog */}

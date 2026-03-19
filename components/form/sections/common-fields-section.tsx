@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-import { Check, ChevronDown, ChevronUp, Copy } from 'lucide-react'
+import { Check, ChevronDown, ChevronUp, Layers } from 'lucide-react'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 import type { Address, CountryCode } from '@/lib/types/whitepaper'
@@ -201,7 +201,7 @@ export function CommonFieldsSection({ expandTrigger }: CommonFieldsSectionProps)
       >
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-semibold text-card-foreground">
-            <Copy className="mr-2 inline-block h-4 w-4 text-primary" />
+            <Layers className="mr-2 inline-block h-4 w-4 text-primary" />
             Common Fields
           </h2>
           <p className="text-sm text-muted-foreground">
