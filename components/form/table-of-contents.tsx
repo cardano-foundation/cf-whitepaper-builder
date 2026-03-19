@@ -8,8 +8,8 @@ import {
   Circle,
   CircleDot,
   CircleCheck,
-  Copy,
   FileText,
+  Layers,
   MessageSquare,
   X,
 } from 'lucide-react'
@@ -147,7 +147,7 @@ export function TableOfContents({
                     onClick={onCommonFieldsClick}
                     className="flex w-full items-center justify-center rounded-lg p-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   >
-                    <Copy className="h-4 w-4" />
+                    <Layers className="h-4 w-4" />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">
@@ -160,7 +160,7 @@ export function TableOfContents({
                 className="grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <div className="flex items-center justify-center">
-                  <Copy className="h-4 w-4" />
+                  <Layers className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium">Common Fields</p>
@@ -383,7 +383,7 @@ export function TableOfContents({
                   className="grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                   <div className="flex items-center justify-center">
-                    <Copy className="h-4 w-4" />
+                    <Layers className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">Common Fields</p>
