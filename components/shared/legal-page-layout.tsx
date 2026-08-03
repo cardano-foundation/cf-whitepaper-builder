@@ -33,7 +33,7 @@ export function LegalPageLayout({ title, children }: LegalPageLayoutProps) {
                 MiCA Whitepaper Generator
               </h1>
               <p className="text-muted-foreground text-xs">
-                Regulatory Compliance Tool
+                MiCA white papers made easy
               </p>
             </div>
           </div>

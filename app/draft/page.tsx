@@ -324,9 +324,20 @@ function DraftForm() {
             </TooltipProvider>
             <Separator orientation="vertical" className="hidden sm:block h-6" />
             <div className="hidden sm:block">
-              <h1 className="text-foreground text-lg font-semibold">
-                MiCA White Paper Draft
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="text-foreground text-lg font-semibold">
+                  MiCA White Paper Draft
+                </h1>
+                <span
+                  className="border-primary/30 bg-primary/10 text-primary rounded-md border px-2 py-0.5 text-xs font-medium"
+                  title="Tokens other than asset-referenced tokens or e-money tokens"
+                >
+                  <span className="hidden lg:inline">
+                    Tokens other than asset-referenced tokens or e-money tokens
+                  </span>
+                  <span className="lg:hidden">OTHR</span>
+                </span>
+              </div>
               <p className="text-muted-foreground text-xs">
                 {data.partD.projectName || 'Untitled'} &middot;{' '}
                 {totalStats.percentage}% complete
