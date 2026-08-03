@@ -16,6 +16,7 @@ import {
 
 import { FeedbackDialog } from '@/components/feedback/feedback-dialog'
 
+import { EXTERNAL_LINKS } from '@/lib/links'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
@@ -274,32 +275,38 @@ export function TableOfContents({
               <MessageSquare className="mr-2 h-4 w-4" />
               Send Feedback
             </Button>
-            <p className="text-xs text-muted-foreground">
-              Fill in all sections to generate a complete MiCA-compliant white
-              paper.
-            </p>
             <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-              <Link
-                href="/privacy-policy"
+              <a
+                href={EXTERNAL_LINKS.privacyPolicy}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="hover:text-foreground transition-colors"
               >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms"
+                Privacy
+              </a>
+              <a
+                href={EXTERNAL_LINKS.termsAndConditions}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="hover:text-foreground transition-colors"
               >
-                Terms
-              </Link>
+                Terms &amp; Conditions
+              </a>
               <Link
                 href="/disclaimer"
                 target="_blank"
                 className="hover:text-foreground transition-colors"
               >
-                Disclaimer
+                Specific Terms &amp; Disclaimers
               </Link>
+              <a
+                href={EXTERNAL_LINKS.repository}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-foreground transition-colors"
+              >
+                GitHub
+              </a>
             </div>
           </div>
         )}
