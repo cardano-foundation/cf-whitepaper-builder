@@ -9,6 +9,29 @@ import {
   useReducer,
 } from 'react'
 
+import {
+  createVariantFieldDefaults,
+  getNavigationSections,
+  getRepeatableCountKey,
+  getTokenFieldStorageKey,
+  getTokenSchema,
+  isTokenFieldFilled,
+  isTokenType,
+} from '@/lib/token-config'
+import {
+  getRegulatoryTokenFieldError,
+  isRegulatoryTokenFieldRequired,
+} from '@/lib/token-validation'
+import {
+  MANAGEMENT_MEMBER_FIELDS,
+  PROJECT_PERSON_FIELDS,
+  SECTION_FIELD_DEFINITIONS,
+} from '@/lib/types/field-definitions'
+import type {
+  NavigationSectionId,
+  TokenFieldValue,
+  TokenType,
+} from '@/lib/types/token'
 import type {
   Address,
   GeneralInfo,
@@ -29,11 +52,6 @@ import type {
   WhitepaperData,
 } from '@/lib/types/whitepaper'
 import { SECTIONS } from '@/lib/types/whitepaper'
-import {
-  MANAGEMENT_MEMBER_FIELDS,
-  PROJECT_PERSON_FIELDS,
-  SECTION_FIELD_DEFINITIONS,
-} from '@/lib/types/field-definitions'
 
 // Initial empty address
 const emptyAddress: Address = {
@@ -60,12 +78,16 @@ const createEmptyPerson = (id: number): ProjectPerson => ({
 })
 
 // Create initial whitepaper data
-export function createInitialWhitepaperData(): WhitepaperData {
+export function createInitialWhitepaperData(
+  tokenType: TokenType = 'OTHR'
+): WhitepaperData {
   const now = new Date().toISOString()
   return {
-    version: '1.0.0',
+    version: '2.0.0',
     createdAt: now,
     updatedAt: now,
+    tokenType,
+    variantFields: createVariantFieldDefaults(tokenType),
     generalInfo: {
       tableOfContent: true,
       notificationDate: '',
@@ -302,6 +324,146 @@ export function createInitialWhitepaperData(): WhitepaperData {
   }
 }
 
+const SECTION_IDS: SectionId[] = [
+  'generalInfo',
+  'summary',
+  'partA',
+  'partB',
+  'partC',
+  'partD',
+  'partE',
+  'partF',
+  'partG',
+  'partH',
+  'partI',
+  'partJ',
+]
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function normalizeVariantFields(
+  value: unknown
+): Record<string, TokenFieldValue> {
+  if (!isRecord(value)) return {}
+
+  const normalized: Record<string, TokenFieldValue> = {}
+  for (const [fieldId, fieldValue] of Object.entries(value)) {
+    if (
+      typeof fieldValue === 'string' ||
+      typeof fieldValue === 'number' ||
+      typeof fieldValue === 'boolean' ||
+      fieldValue === null
+    ) {
+      normalized[fieldId] = fieldValue
+    } else if (Array.isArray(fieldValue)) {
+      normalized[fieldId] = fieldValue.filter(
+        (item): item is string => typeof item === 'string'
+      )
+    }
+  }
+
+  return normalized
+}
+
+export function isWhitepaperDraft(value: unknown): boolean {
+  if (!isRecord(value) || typeof value.version !== 'string') return false
+  if (isTokenType(value.tokenType) && value.tokenType !== 'OTHR') {
+    return isRecord(value.variantFields)
+  }
+  return isRecord(value.generalInfo) && isRecord(value.partA)
+}
+
+// Draft version 1 did not have a top-level token discriminator. Normalising on
+// import keeps those OTHR files working while filling in fields introduced by
+// later versions without discarding user data.
+export function normalizeWhitepaperData(
+  value: unknown,
+  fallbackTokenType: TokenType = 'OTHR'
+): WhitepaperData {
+  const candidate = isRecord(value) ? value : {}
+  const tokenType = isTokenType(candidate.tokenType)
+    ? candidate.tokenType
+    : fallbackTokenType
+  const base = createInitialWhitepaperData(tokenType)
+  const normalized = {
+    ...base,
+    ...candidate,
+    version: '2.0.0',
+    tokenType,
+    variantFields: {
+      ...base.variantFields,
+      ...normalizeVariantFields(candidate.variantFields),
+    },
+  } as WhitepaperData
+
+  for (const section of getTokenSchema(tokenType)?.sections ?? []) {
+    for (const group of section.groups) {
+      for (const field of group.fields) {
+        if (field.type === 'booleanTrue') {
+          normalized.variantFields[field.id] = true
+        }
+      }
+    }
+  }
+
+  for (const sectionId of SECTION_IDS) {
+    const candidateSection = candidate[sectionId]
+    if (isRecord(candidateSection)) {
+      ;(normalized as unknown as Record<string, unknown>)[sectionId] = {
+        ...base[sectionId],
+        ...candidateSection,
+      }
+    }
+  }
+
+  if (isRecord(candidate.partA)) {
+    normalized.partA.registeredAddress = {
+      ...base.partA.registeredAddress,
+      ...(isRecord(candidate.partA.registeredAddress)
+        ? candidate.partA.registeredAddress
+        : {}),
+    } as Address
+    normalized.partA.headOffice = {
+      ...base.partA.headOffice,
+      ...(isRecord(candidate.partA.headOffice)
+        ? candidate.partA.headOffice
+        : {}),
+    } as Address
+  }
+  if (isRecord(candidate.partB)) {
+    normalized.partB.registeredAddress = {
+      ...base.partB.registeredAddress,
+      ...(isRecord(candidate.partB.registeredAddress)
+        ? candidate.partB.registeredAddress
+        : {}),
+    } as Address
+    normalized.partB.headOffice = {
+      ...base.partB.headOffice,
+      ...(isRecord(candidate.partB.headOffice)
+        ? candidate.partB.headOffice
+        : {}),
+    } as Address
+  }
+  if (isRecord(candidate.partC)) {
+    normalized.partC.registeredAddress = {
+      ...base.partC.registeredAddress,
+      ...(isRecord(candidate.partC.registeredAddress)
+        ? candidate.partC.registeredAddress
+        : {}),
+    } as Address
+    normalized.partC.headOffice = {
+      ...base.partC.headOffice,
+      ...(isRecord(candidate.partC.headOffice)
+        ? candidate.partC.headOffice
+        : {}),
+    } as Address
+  }
+
+  return normalized
+}
+
 // Action types
 type WhitepaperAction =
   | { type: 'SET_DATA'; payload: WhitepaperData }
@@ -329,6 +491,15 @@ type WhitepaperAction =
       index: number
       payload: Partial<ProjectPerson>
     }
+  | {
+      type: 'UPDATE_VARIANT_FIELD'
+      fieldId: string
+      value: TokenFieldValue
+    }
+  | {
+      type: 'UPDATE_VARIANT_FIELDS'
+      values: Record<string, TokenFieldValue>
+    }
   | { type: 'RESET' }
 
 // Reducer
@@ -347,6 +518,26 @@ function whitepaperReducer(
         [action.section]: {
           ...state[action.section],
           ...action.payload,
+        },
+      }
+
+    case 'UPDATE_VARIANT_FIELD':
+      return {
+        ...state,
+        updatedAt: new Date().toISOString(),
+        variantFields: {
+          ...state.variantFields,
+          [action.fieldId]: action.value,
+        },
+      }
+
+    case 'UPDATE_VARIANT_FIELDS':
+      return {
+        ...state,
+        updatedAt: new Date().toISOString(),
+        variantFields: {
+          ...state.variantFields,
+          ...action.values,
         },
       }
 
@@ -439,7 +630,7 @@ function whitepaperReducer(
       }
 
     case 'RESET':
-      return createInitialWhitepaperData()
+      return createInitialWhitepaperData(state.tokenType)
 
     default:
       return state
@@ -508,7 +699,9 @@ interface WhitepaperContextValue {
   addProjectPerson: () => void
   removeProjectPerson: (index: number) => void
   updateProjectPerson: (index: number, payload: Partial<ProjectPerson>) => void
-  getSectionStats: (sectionId: SectionId) => SectionStats
+  updateVariantField: (fieldId: string, value: TokenFieldValue) => void
+  updateVariantFields: (values: Record<string, TokenFieldValue>) => void
+  getSectionStats: (sectionId: NavigationSectionId) => SectionStats
   getTotalStats: () => SectionStats
   getIncompleteFields: () => { section: string; fields: string[] }[]
 }
@@ -516,10 +709,16 @@ interface WhitepaperContextValue {
 const WhitepaperContext = createContext<WhitepaperContextValue | null>(null)
 
 // Provider
-export function WhitepaperProvider({ children }: { children: ReactNode }) {
+export function WhitepaperProvider({
+  children,
+  initialTokenType = 'OTHR',
+}: {
+  children: ReactNode
+  initialTokenType?: TokenType
+}) {
   const [data, dispatch] = useReducer(
     whitepaperReducer,
-    null,
+    initialTokenType,
     createInitialWhitepaperData
   )
 
@@ -535,7 +734,10 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
   )
 
   const setData = useCallback((newData: WhitepaperData) => {
-    dispatch({ type: 'SET_DATA', payload: newData })
+    dispatch({
+      type: 'SET_DATA',
+      payload: normalizeWhitepaperData(newData, newData.tokenType),
+    })
   }, [])
 
   const reset = useCallback(() => {
@@ -582,8 +784,76 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
     []
   )
 
+  const updateVariantField = useCallback(
+    (fieldId: string, value: TokenFieldValue) => {
+      dispatch({ type: 'UPDATE_VARIANT_FIELD', fieldId, value })
+    },
+    []
+  )
+
+  const updateVariantFields = useCallback(
+    (values: Record<string, TokenFieldValue>) => {
+      dispatch({ type: 'UPDATE_VARIANT_FIELDS', values })
+    },
+    []
+  )
+
   const getSectionStats = useCallback(
-    (sectionId: SectionId): SectionStats => {
+    (sectionId: NavigationSectionId): SectionStats => {
+      if (data.tokenType !== 'OTHR') {
+        const section = getTokenSchema(data.tokenType)?.sections.find(
+          (candidate) => candidate.id === sectionId
+        )
+        let filled = 0
+        let total = 0
+        for (const group of section?.groups ?? []) {
+          const rawCount = group.repeatable
+            ? data.variantFields[getRepeatableCountKey(group.repeatable.key)]
+            : 1
+          const itemCount =
+            group.repeatable && typeof rawCount === 'number'
+              ? Math.max(group.repeatable.minimumItems, rawCount)
+              : 1
+          for (let itemIndex = 0; itemIndex < itemCount; itemIndex++) {
+            for (const field of group.fields) {
+              if (field.hidden) continue
+              const storageKey = getTokenFieldStorageKey(
+                field,
+                group.repeatable ? itemIndex : undefined
+              )
+              const value = data.variantFields[storageKey]
+              const isRequired = isRegulatoryTokenFieldRequired(
+                data.tokenType,
+                field,
+                data.variantFields
+              )
+              const isFilled = isTokenFieldFilled(value)
+              const error = isFilled
+                ? getRegulatoryTokenFieldError(field, value, data.variantFields)
+                : undefined
+              if (!isRequired) {
+                // Optional values do not improve completion, but an invalid value
+                // must prevent the document from appearing complete.
+                if (error) total++
+                continue
+              }
+              total++
+              if (isFilled && !error) {
+                filled++
+              }
+            }
+          }
+        }
+        return {
+          filled,
+          total,
+          percentage: total > 0 ? Math.round((filled / total) * 100) : 100,
+        }
+      }
+
+      if (sectionId === 'partAA') {
+        return { filled: 0, total: 0, percentage: 100 }
+      }
       const sectionData = data[sectionId] as unknown as Record<string, unknown>
       const fields = SECTION_FIELD_DEFINITIONS[sectionId]
 
@@ -650,7 +920,7 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
     let totalFilled = 0
     let totalFields = 0
 
-    for (const section of SECTIONS) {
+    for (const section of getNavigationSections(data.tokenType)) {
       const stats = getSectionStats(section.id)
       totalFilled += stats.filled
       totalFields += stats.total
@@ -662,13 +932,59 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
       percentage:
         totalFields > 0 ? Math.round((totalFilled / totalFields) * 100) : 0,
     }
-  }, [getSectionStats])
+  }, [data.tokenType, getSectionStats])
 
   const getIncompleteFields = useCallback((): {
     section: string
     fields: string[]
   }[] => {
     const result: { section: string; fields: string[] }[] = []
+
+    if (data.tokenType !== 'OTHR') {
+      const schema = getTokenSchema(data.tokenType)
+      for (const section of schema?.sections ?? []) {
+        const missing: string[] = []
+        for (const group of section.groups) {
+          const rawCount = group.repeatable
+            ? data.variantFields[getRepeatableCountKey(group.repeatable.key)]
+            : 1
+          const itemCount =
+            group.repeatable && typeof rawCount === 'number'
+              ? Math.max(group.repeatable.minimumItems, rawCount)
+              : 1
+          for (let itemIndex = 0; itemIndex < itemCount; itemIndex++) {
+            for (const field of group.fields) {
+              if (field.hidden) continue
+              const storageKey = getTokenFieldStorageKey(
+                field,
+                group.repeatable ? itemIndex : undefined
+              )
+              const value = data.variantFields[storageKey]
+              const isFilled = isTokenFieldFilled(value)
+              const error = isFilled
+                ? getRegulatoryTokenFieldError(field, value, data.variantFields)
+                : undefined
+              const isRequired = isRegulatoryTokenFieldRequired(
+                data.tokenType,
+                field,
+                data.variantFields
+              )
+              if ((isRequired && !isFilled) || error) {
+                missing.push(
+                  group.repeatable
+                    ? `${group.repeatable.itemLabel} #${itemIndex + 1} — ${field.label}`
+                    : field.label
+                )
+              }
+            }
+          }
+        }
+        if (missing.length > 0) {
+          result.push({ section: section.shortLabel, fields: missing })
+        }
+      }
+      return result
+    }
 
     for (const section of SECTIONS) {
       const sectionData = data[section.id] as unknown as Record<string, unknown>
@@ -741,6 +1057,8 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
       addProjectPerson,
       removeProjectPerson,
       updateProjectPerson,
+      updateVariantField,
+      updateVariantFields,
       getSectionStats,
       getTotalStats,
       getIncompleteFields,
@@ -756,6 +1074,8 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
       addProjectPerson,
       removeProjectPerson,
       updateProjectPerson,
+      updateVariantField,
+      updateVariantFields,
       getSectionStats,
       getTotalStats,
       getIncompleteFields,

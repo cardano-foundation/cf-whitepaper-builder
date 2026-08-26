@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react'
 
+import { RegulatoryTokenForm } from '@/components/form/regulatory-token-form'
 import {
   CommonFieldsSection,
   GeneralInfoSection,
@@ -33,6 +34,7 @@ import {
   PartHSection,
   PartISection,
   PartJSection,
+  RegulatoryCommonFieldsSection,
   SummarySection,
 } from '@/components/form/sections'
 import { TableOfContents } from '@/components/form/table-of-contents'
@@ -61,15 +63,24 @@ import {
 } from '@/components/ui/tooltip'
 import {
   WhitepaperProvider,
+  isWhitepaperDraft,
+  normalizeWhitepaperData,
   useWhitepaper,
 } from '@/lib/context/whitepaper-context'
-import type { SectionId, WhitepaperData } from '@/lib/types/whitepaper'
+import {
+  getTokenSchema,
+  getTokenTypeMeta,
+  getVariantDisplayValue,
+  isTokenType,
+} from '@/lib/token-config'
+import type { NavigationSectionId, TokenType } from '@/lib/types/token'
 import { cn } from '@/lib/utils'
 
 function DraftForm() {
   const router = useRouter()
   const { data, setData, getTotalStats, getIncompleteFields } = useWhitepaper()
-  const [activeSection, setActiveSection] = useState<SectionId>('generalInfo')
+  const [activeSection, setActiveSection] =
+    useState<NavigationSectionId>('generalInfo')
   const [showExportDialog, setShowExportDialog] = useState(false)
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>(
     'idle'
@@ -84,6 +95,29 @@ function DraftForm() {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const logoInputRef = useRef<HTMLInputElement>(null)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
+  const tokenMeta = getTokenTypeMeta(data.tokenType)
+  const tokenSchema = getTokenSchema(data.tokenType)
+  const documentName =
+    data.tokenType === 'OTHR'
+      ? data.partD.projectName
+      : getVariantDisplayValue(
+          data.tokenType,
+          data.variantFields,
+          tokenSchema?.primaryNameField
+        ) ||
+        getVariantDisplayValue(
+          data.tokenType,
+          data.variantFields,
+          tokenSchema?.fallbackNameField
+        )
+  const documentCode =
+    (data.tokenType === 'OTHR'
+      ? data.partD.abbreviation
+      : getVariantDisplayValue(
+          data.tokenType,
+          data.variantFields,
+          tokenSchema?.abbreviationField
+        )) || data.tokenType
 
   // Warn on browser reload / close tab (native prompt, can't be customized)
   useEffect(() => {
@@ -111,8 +145,11 @@ function DraftForm() {
     const savedDraft = sessionStorage.getItem('whitepaper-draft')
     if (savedDraft) {
       try {
-        const parsed = JSON.parse(savedDraft) as WhitepaperData
-        setData(parsed)
+        const parsed: unknown = JSON.parse(savedDraft)
+        if (!isWhitepaperDraft(parsed)) {
+          throw new Error('Invalid draft file format')
+        }
+        setData(normalizeWhitepaperData(parsed))
         sessionStorage.removeItem('whitepaper-draft')
       } catch (e) {
         console.error('Failed to load draft:', e)
@@ -121,7 +158,7 @@ function DraftForm() {
   }, [setData])
 
   // Handle section navigation
-  const handleSectionClick = useCallback((sectionId: SectionId) => {
+  const handleSectionClick = useCallback((sectionId: NavigationSectionId) => {
     setActiveSection(sectionId)
     const element = document.getElementById(`section-${sectionId}`)
     if (element) {
@@ -154,7 +191,17 @@ function DraftForm() {
     ) => {
       if ('showSaveFilePicker' in window) {
         try {
-          const handle = await (window as unknown as { showSaveFilePicker: (opts: { suggestedName: string; types: { description: string; accept: Record<string, string[]> }[] }) => Promise<FileSystemFileHandle> }).showSaveFilePicker({
+          const handle = await (
+            window as unknown as {
+              showSaveFilePicker: (opts: {
+                suggestedName: string
+                types: {
+                  description: string
+                  accept: Record<string, string[]>
+                }[]
+              }) => Promise<FileSystemFileHandle>
+            }
+          ).showSaveFilePicker({
             suggestedName,
             types: [{ description, accept }],
           })
@@ -205,11 +252,11 @@ function DraftForm() {
         const text = await file.text()
         const parsed = JSON.parse(text)
 
-        if (!parsed.version || !parsed.generalInfo || !parsed.partA) {
+        if (!isWhitepaperDraft(parsed)) {
           throw new Error('Invalid draft file format')
         }
 
-        setData(parsed as WhitepaperData)
+        setData(normalizeWhitepaperData(parsed))
       } catch (err) {
         setLoadError(
           err instanceof Error ? err.message : 'Failed to load draft file'
@@ -231,12 +278,12 @@ function DraftForm() {
     const blob = new Blob([xhtml], { type: 'application/xhtml+xml' })
     await saveFile(
       blob,
-      `mica-whitepaper-${data.partD.abbreviation || 'OTHR'}-${new Date().toISOString().slice(0, 10)}.xhtml`,
+      `mica-whitepaper-${documentCode}-${new Date().toISOString().slice(0, 10)}.xhtml`,
       'XHTML + XBRL Document',
       { 'application/xhtml+xml': ['.xhtml'] }
     )
     setShowExportDialog(false)
-  }, [data, logoData, saveFile])
+  }, [data, documentCode, logoData, saveFile])
 
   // Export to PDF (print-based, via hidden iframe)
   const handleExportPDF = useCallback(async () => {
@@ -272,12 +319,12 @@ function DraftForm() {
     })
     await saveFile(
       blob,
-      `mica-whitepaper-${data.partD.abbreviation || 'OTHR'}-${new Date().toISOString().slice(0, 10)}.json`,
+      `mica-whitepaper-${documentCode}-${new Date().toISOString().slice(0, 10)}.json`,
       'JSON Document',
       { 'application/json': ['.json'] }
     )
     setShowExportDialog(false)
-  }, [data, saveFile])
+  }, [data, documentCode, saveFile])
 
   const totalStats = getTotalStats()
 
@@ -295,14 +342,14 @@ function DraftForm() {
       {/* Main content */}
       <div className="relative flex flex-1 flex-col overflow-hidden">
         {/* Header */}
-        <header className="border-border bg-card flex items-center justify-between border-b px-4 md:px-6 py-3">
-          <div className="flex items-center gap-2 sm:gap-4">
+        <header className="border-border bg-card flex items-center justify-between border-b px-4 py-3 md:px-6">
+          <div className="flex items-center gap-1 sm:gap-4">
             {/* Mobile hamburger */}
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsMobileSidebarOpen(true)}
-              className="md:hidden text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground md:hidden"
             >
               <Menu className="h-5 w-5" />
             </Button>
@@ -322,7 +369,14 @@ function DraftForm() {
                 <TooltipContent>Back to home</TooltipContent>
               </Tooltip>
             </TooltipProvider>
-            <Separator orientation="vertical" className="hidden sm:block h-6" />
+            <span
+              className="border-primary/30 bg-primary/10 text-primary shrink-0 rounded-md border px-1.5 py-0.5 text-xs font-medium sm:hidden"
+              title={`${data.tokenType} — ${tokenMeta.name}`}
+              aria-label={`Token type: ${data.tokenType} — ${tokenMeta.name}`}
+            >
+              {data.tokenType}
+            </span>
+            <Separator orientation="vertical" className="hidden h-6 sm:block" />
             <div className="hidden sm:block">
               <div className="flex items-center gap-2">
                 <h1 className="text-foreground text-lg font-semibold">
@@ -330,17 +384,17 @@ function DraftForm() {
                 </h1>
                 <span
                   className="border-primary/30 bg-primary/10 text-primary rounded-md border px-2 py-0.5 text-xs font-medium"
-                  title="Tokens other than asset-referenced tokens or e-money tokens"
+                  title={tokenMeta.description}
                 >
                   <span className="hidden lg:inline">
-                    Tokens other than asset-referenced tokens or e-money tokens
+                    {data.tokenType} — {tokenMeta.name}
                   </span>
-                  <span className="lg:hidden">OTHR</span>
+                  <span className="lg:hidden">{data.tokenType}</span>
                 </span>
               </div>
               <p className="text-muted-foreground text-xs">
-                {data.partD.projectName || 'Untitled'} &middot;{' '}
-                {totalStats.percentage}% complete
+                {documentName || 'Untitled'} &middot; {totalStats.percentage}%
+                complete
               </p>
             </div>
           </div>
@@ -397,10 +451,7 @@ function DraftForm() {
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button
-                    size="sm"
-                    onClick={() => setShowExportDialog(true)}
-                  >
+                  <Button size="sm" onClick={() => setShowExportDialog(true)}>
                     <Download className="h-4 w-4 sm:mr-2" />
                     <span className="hidden sm:inline">Export</span>
                   </Button>
@@ -418,19 +469,33 @@ function DraftForm() {
           className="bg-muted/30 flex-1 overflow-y-auto"
         >
           <div className="mx-auto max-w-4xl space-y-6 p-4 md:p-6 md:pr-20">
-            <CommonFieldsSection expandTrigger={commonFieldsExpandTrigger} />
-            <GeneralInfoSection />
-            <SummarySection />
-            <PartASection />
-            <PartBSection />
-            <PartCSection />
-            <PartDSection />
-            <PartESection />
-            <PartFSection />
-            <PartGSection />
-            <PartHSection />
-            <PartISection />
-            <PartJSection />
+            {data.tokenType === 'OTHR' ? (
+              <>
+                <CommonFieldsSection
+                  expandTrigger={commonFieldsExpandTrigger}
+                />
+                <GeneralInfoSection />
+                <SummarySection />
+                <PartASection />
+                <PartBSection />
+                <PartCSection />
+                <PartDSection />
+                <PartESection />
+                <PartFSection />
+                <PartGSection />
+                <PartHSection />
+                <PartISection />
+                <PartJSection />
+              </>
+            ) : (
+              <>
+                <RegulatoryCommonFieldsSection
+                  tokenType={data.tokenType}
+                  expandTrigger={commonFieldsExpandTrigger}
+                />
+                <RegulatoryTokenForm />
+              </>
+            )}
 
             {/* Bottom padding */}
             <div className="h-24" />
@@ -441,15 +506,17 @@ function DraftForm() {
         <Button
           variant="outline"
           className={cn(
-            'absolute bottom-6 right-4 z-10 hidden h-9 items-center gap-1.5 rounded-full border-primary/30 bg-card px-3.5 shadow-lg transition-all hover:bg-primary/10 md:flex',
+            'border-primary/30 bg-card hover:bg-primary/10 absolute right-4 bottom-6 z-10 hidden h-9 items-center gap-1.5 rounded-full px-3.5 shadow-lg transition-all md:flex',
             showFloatingButton
               ? 'translate-y-0 opacity-100'
               : 'pointer-events-none translate-y-4 opacity-0'
           )}
           onClick={scrollToCommonFields}
         >
-          <Layers className="h-3.5 w-3.5 text-primary" />
-          <span className="text-xs font-medium text-primary">Common Fields</span>
+          <Layers className="text-primary h-3.5 w-3.5" />
+          <span className="text-primary text-xs font-medium">
+            Common Fields
+          </span>
         </Button>
       </div>
 
@@ -587,7 +654,7 @@ function DraftForm() {
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="relative sm:inline-flex flex w-full sm:w-auto justify-center">
+                <Button className="relative flex w-full justify-center sm:inline-flex sm:w-auto">
                   <span className="inline-flex items-center gap-1.5">
                     <Download className="h-4 w-4" />
                     Export to
@@ -629,10 +696,7 @@ function DraftForm() {
           </DialogHeader>
 
           <DialogFooter className="gap-2">
-            <Button
-              variant="outline"
-              onClick={() => setShowLeaveDialog(false)}
-            >
+            <Button variant="outline" onClick={() => setShowLeaveDialog(false)}>
               Cancel
             </Button>
             <Button
@@ -688,8 +752,45 @@ function DraftForm() {
 }
 
 export default function DraftPage() {
+  const [initialTokenType, setInitialTokenType] = useState<TokenType | null>(
+    null
+  )
+
+  useEffect(() => {
+    let tokenType: TokenType = 'OTHR'
+    const savedDraft = sessionStorage.getItem('whitepaper-draft')
+    if (savedDraft) {
+      try {
+        const parsed = JSON.parse(savedDraft) as { tokenType?: unknown }
+        if (isTokenType(parsed.tokenType)) tokenType = parsed.tokenType
+      } catch {
+        // DraftForm will surface the invalid JSON with the existing load flow.
+      }
+    } else {
+      const queryTokenType = new URLSearchParams(window.location.search).get(
+        'token'
+      )
+      const selected = isTokenType(queryTokenType)
+        ? queryTokenType
+        : sessionStorage.getItem('whitepaper-token-type')
+      if (isTokenType(selected)) tokenType = selected
+    }
+    sessionStorage.removeItem('whitepaper-token-type')
+    setInitialTokenType(tokenType)
+  }, [])
+
+  if (!initialTokenType) {
+    return (
+      <div className="bg-background flex min-h-screen items-center justify-center">
+        <p className="text-muted-foreground text-sm">
+          Preparing your white paper…
+        </p>
+      </div>
+    )
+  }
+
   return (
-    <WhitepaperProvider>
+    <WhitepaperProvider initialTokenType={initialTokenType}>
       <DraftForm />
     </WhitepaperProvider>
   )

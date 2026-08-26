@@ -1,13 +1,14 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
+
 import {
   ChevronLeft,
   ChevronRight,
   Circle,
-  CircleDot,
   CircleCheck,
+  CircleDot,
   FileText,
   Layers,
   MessageSquare,
@@ -15,9 +16,6 @@ import {
 } from 'lucide-react'
 
 import { FeedbackDialog } from '@/components/feedback/feedback-dialog'
-
-import { EXTERNAL_LINKS } from '@/lib/links'
-import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import {
@@ -27,14 +25,17 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import {
-  useWhitepaper,
   type SectionStats,
+  useWhitepaper,
 } from '@/lib/context/whitepaper-context'
-import { SECTIONS, type SectionId } from '@/lib/types/whitepaper'
+import { EXTERNAL_LINKS } from '@/lib/links'
+import { getNavigationSections } from '@/lib/token-config'
+import type { NavigationSectionId } from '@/lib/types/token'
+import { cn } from '@/lib/utils'
 
 interface TableOfContentsProps {
-  activeSection: SectionId
-  onSectionClick: (sectionId: SectionId) => void
+  activeSection: NavigationSectionId
+  onSectionClick: (sectionId: NavigationSectionId) => void
   onCommonFieldsClick: () => void
   isMobileOpen?: boolean
   onMobileClose?: () => void
@@ -42,10 +43,12 @@ interface TableOfContentsProps {
 
 function getStatusIcon(stats: SectionStats) {
   if (stats.percentage === 0) {
-    return <Circle className="h-4 w-4 text-muted-foreground/50" />
+    return <Circle className="text-muted-foreground/50 h-4 w-4" />
   }
   if (stats.percentage === 100) {
-    return <CircleCheck className="h-4 w-4 text-green-600 dark:text-green-400" />
+    return (
+      <CircleCheck className="h-4 w-4 text-green-600 dark:text-green-400" />
+    )
   }
   return <CircleDot className="h-4 w-4 text-amber-600 dark:text-amber-400" />
 }
@@ -65,8 +68,9 @@ export function TableOfContents({
 }: TableOfContentsProps) {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [showFeedback, setShowFeedback] = useState(false)
-  const { getSectionStats, getTotalStats } = useWhitepaper()
+  const { data, getSectionStats, getTotalStats } = useWhitepaper()
   const totalStats = getTotalStats()
+  const sections = getNavigationSections(data.tokenType)
 
   // Lock body scroll when mobile drawer is open
   useEffect(() => {
@@ -78,7 +82,7 @@ export function TableOfContents({
     }
   }, [isMobileOpen])
 
-  const handleSectionClickMobile = (sectionId: SectionId) => {
+  const handleSectionClickMobile = (sectionId: NavigationSectionId) => {
     onSectionClick(sectionId)
     onMobileClose?.()
   }
@@ -87,16 +91,16 @@ export function TableOfContents({
     <TooltipProvider delayDuration={0}>
       <div
         className={cn(
-          'relative flex h-full flex-shrink-0 flex-col border-r border-border bg-card transition-all duration-300',
+          'border-border bg-card relative flex h-full flex-shrink-0 flex-col border-r transition-all duration-300',
           isCollapsed ? 'w-16' : 'w-80'
         )}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-border p-4">
+        <div className="border-border flex items-center justify-between border-b p-4">
           {!isCollapsed && (
             <div className="flex items-center gap-2">
-              <FileText className="h-5 w-5 text-primary" />
-              <span className="font-semibold text-foreground">Contents</span>
+              <FileText className="text-primary h-5 w-5" />
+              <span className="text-foreground font-semibold">Contents</span>
             </div>
           )}
           <Button
@@ -104,7 +108,7 @@ export function TableOfContents({
             size="icon"
             onClick={() => setIsCollapsed(!isCollapsed)}
             className={cn(
-              'h-8 w-8 text-muted-foreground hover:text-foreground',
+              'text-muted-foreground hover:text-foreground h-8 w-8',
               isCollapsed && 'mx-auto'
             )}
           >
@@ -118,20 +122,20 @@ export function TableOfContents({
 
         {/* Total progress */}
         {!isCollapsed && (
-          <div className="border-b border-border p-4">
+          <div className="border-border border-b p-4">
             <div className="mb-2 flex items-center justify-between text-sm">
               <span className="text-muted-foreground">Overall Progress</span>
-              <span className="font-medium text-foreground">
+              <span className="text-foreground font-medium">
                 {totalStats.percentage}%
               </span>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-muted">
+            <div className="bg-muted h-2 overflow-hidden rounded-full">
               <div
-                className="h-full rounded-full bg-primary transition-all duration-500"
+                className="bg-primary h-full rounded-full transition-all duration-500"
                 style={{ width: `${totalStats.percentage}%` }}
               />
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="text-muted-foreground mt-2 text-xs">
               {totalStats.filled} of {totalStats.total} fields completed
             </p>
           </div>
@@ -140,13 +144,12 @@ export function TableOfContents({
         {/* Sections list */}
         <div className="flex-1 overflow-y-auto">
           <div className={cn('space-y-1 p-2', isCollapsed && 'px-2')}>
-            {/* Common Fields entry */}
             {isCollapsed ? (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button
                     onClick={onCommonFieldsClick}
-                    className="flex w-full items-center justify-center rounded-lg p-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    className="text-muted-foreground hover:bg-muted hover:text-foreground flex w-full items-center justify-center rounded-lg p-3 transition-colors"
                   >
                     <Layers className="h-4 w-4" />
                   </button>
@@ -158,22 +161,22 @@ export function TableOfContents({
             ) : (
               <button
                 onClick={onCommonFieldsClick}
-                className="grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="text-muted-foreground hover:bg-muted hover:text-foreground grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors"
               >
                 <div className="flex items-center justify-center">
                   <Layers className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium">Common Fields</p>
-                  <p className="truncate text-xs text-muted-foreground">
+                  <p className="text-muted-foreground truncate text-xs">
                     Shared entity, legal &amp; tech fields
                   </p>
                 </div>
               </button>
             )}
-            <div className="mx-2 border-b border-border" />
+            <div className="border-border mx-2 border-b" />
 
-            {SECTIONS.map((section) => {
+            {sections.map((section) => {
               const stats = getSectionStats(section.id)
               const isActive = activeSection === section.id
 
@@ -228,7 +231,7 @@ export function TableOfContents({
                     >
                       {section.shortLabel}
                     </p>
-                    <p className="truncate text-xs text-muted-foreground">
+                    <p className="text-muted-foreground truncate text-xs">
                       {section.description}
                     </p>
                   </div>
@@ -256,7 +259,7 @@ export function TableOfContents({
               <TooltipTrigger asChild>
                 <button
                   onClick={() => setShowFeedback(true)}
-                  className="flex w-full items-center justify-center rounded-lg p-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="text-muted-foreground hover:bg-muted hover:text-foreground flex w-full items-center justify-center rounded-lg p-3 transition-colors"
                 >
                   <MessageSquare className="h-4 w-4" />
                 </button>
@@ -275,7 +278,7 @@ export function TableOfContents({
               <MessageSquare className="mr-2 h-4 w-4" />
               Send Feedback
             </Button>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+            <div className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-1 text-xs">
               <a
                 href={EXTERNAL_LINKS.privacyPolicy}
                 target="_blank"
@@ -319,7 +322,7 @@ export function TableOfContents({
   return (
     <>
       {/* Desktop sidebar */}
-      <div className="hidden md:flex h-full">{sidebarContent}</div>
+      <div className="hidden h-full md:flex">{sidebarContent}</div>
 
       {/* Mobile drawer */}
       <div
@@ -339,157 +342,154 @@ export function TableOfContents({
         {/* Drawer panel */}
         <div
           className={cn(
-            'relative z-10 flex h-full w-80 flex-col border-r border-border bg-card shadow-xl transition-transform duration-300 ease-out',
+            'border-border bg-card relative z-10 flex h-full w-80 flex-col border-r shadow-xl transition-transform duration-300 ease-out',
             isMobileOpen ? 'translate-x-0' : '-translate-x-full'
           )}
         >
-            {/* Close button */}
-            <div className="flex items-center justify-between border-b border-border p-4">
-              <div className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-primary" />
-                <span className="font-semibold text-foreground">Contents</span>
-              </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={onMobileClose}
-                className="h-8 w-8 text-muted-foreground hover:text-foreground"
-              >
-                <X className="h-4 w-4" />
-              </Button>
+          {/* Close button */}
+          <div className="border-border flex items-center justify-between border-b p-4">
+            <div className="flex items-center gap-2">
+              <FileText className="text-primary h-5 w-5" />
+              <span className="text-foreground font-semibold">Contents</span>
             </div>
-
-            {/* Total progress */}
-            <div className="border-b border-border p-4">
-              <div className="mb-2 flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Overall Progress</span>
-                <span className="font-medium text-foreground">
-                  {totalStats.percentage}%
-                </span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full rounded-full bg-primary transition-all duration-500"
-                  style={{ width: `${totalStats.percentage}%` }}
-                />
-              </div>
-              <p className="mt-2 text-xs text-muted-foreground">
-                {totalStats.filled} of {totalStats.total} fields completed
-              </p>
-            </div>
-
-            {/* Sections list */}
-            <div className="flex-1 overflow-y-auto">
-              <div className="space-y-1 p-2">
-                {/* Common Fields entry */}
-                <button
-                  onClick={() => {
-                    onCommonFieldsClick()
-                    onMobileClose?.()
-                  }}
-                  className="grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                >
-                  <div className="flex items-center justify-center">
-                    <Layers className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium">Common Fields</p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      Shared entity, legal &amp; tech fields
-                    </p>
-                  </div>
-                </button>
-                <div className="mx-2 border-b border-border" />
-
-                {SECTIONS.map((section) => {
-                  const stats = getSectionStats(section.id)
-                  const isActive = activeSection === section.id
-
-                  return (
-                    <button
-                      key={section.id}
-                      onClick={() => handleSectionClickMobile(section.id)}
-                      className={cn(
-                        'grid w-full grid-cols-[16px_1fr_auto] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
-                        isActive
-                          ? 'bg-primary/10 text-primary'
-                          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                      )}
-                    >
-                      <div className="flex items-center justify-center">
-                        {getStatusIcon(stats)}
-                      </div>
-                      <div className="min-w-0">
-                        <p
-                          className={cn(
-                            'truncate text-sm font-medium',
-                            isActive ? 'text-foreground' : ''
-                          )}
-                        >
-                          {section.shortLabel}
-                        </p>
-                        <p className="truncate text-xs text-muted-foreground">
-                          {section.description}
-                        </p>
-                      </div>
-                      <div className="w-12 text-right">
-                        <span
-                          className={cn(
-                            'text-xs font-medium tabular-nums',
-                            getStatusColor(stats)
-                          )}
-                        >
-                          {stats.filled}/{stats.total}
-                        </span>
-                      </div>
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Footer */}
-            <Separator />
-            <div className="space-y-3 p-4">
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full"
-                onClick={() => setShowFeedback(true)}
-              >
-                <MessageSquare className="mr-2 h-4 w-4" />
-                Send Feedback
-              </Button>
-              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                <Link
-                  href="/privacy-policy"
-                  target="_blank"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-                <Link
-                  href="/terms"
-                  target="_blank"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Terms
-                </Link>
-                <Link
-                  href="/disclaimer"
-                  target="_blank"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Disclaimer
-                </Link>
-              </div>
-            </div>
-            <FeedbackDialog
-              open={showFeedback}
-              onOpenChange={setShowFeedback}
-            />
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onMobileClose}
+              className="text-muted-foreground hover:text-foreground h-8 w-8"
+            >
+              <X className="h-4 w-4" />
+            </Button>
           </div>
+
+          {/* Total progress */}
+          <div className="border-border border-b p-4">
+            <div className="mb-2 flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">Overall Progress</span>
+              <span className="text-foreground font-medium">
+                {totalStats.percentage}%
+              </span>
+            </div>
+            <div className="bg-muted h-2 overflow-hidden rounded-full">
+              <div
+                className="bg-primary h-full rounded-full transition-all duration-500"
+                style={{ width: `${totalStats.percentage}%` }}
+              />
+            </div>
+            <p className="text-muted-foreground mt-2 text-xs">
+              {totalStats.filled} of {totalStats.total} fields completed
+            </p>
+          </div>
+
+          {/* Sections list */}
+          <div className="flex-1 overflow-y-auto">
+            <div className="space-y-1 p-2">
+              {/* Common Fields entry */}
+              <button
+                onClick={() => {
+                  onCommonFieldsClick()
+                  onMobileClose?.()
+                }}
+                className="text-muted-foreground hover:bg-muted hover:text-foreground grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors"
+              >
+                <div className="flex items-center justify-center">
+                  <Layers className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">Common Fields</p>
+                  <p className="text-muted-foreground truncate text-xs">
+                    Shared entity, legal &amp; tech fields
+                  </p>
+                </div>
+              </button>
+              <div className="border-border mx-2 border-b" />
+
+              {sections.map((section) => {
+                const stats = getSectionStats(section.id)
+                const isActive = activeSection === section.id
+
+                return (
+                  <button
+                    key={section.id}
+                    onClick={() => handleSectionClickMobile(section.id)}
+                    className={cn(
+                      'grid w-full grid-cols-[16px_1fr_auto] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
+                      isActive
+                        ? 'bg-primary/10 text-primary'
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    )}
+                  >
+                    <div className="flex items-center justify-center">
+                      {getStatusIcon(stats)}
+                    </div>
+                    <div className="min-w-0">
+                      <p
+                        className={cn(
+                          'truncate text-sm font-medium',
+                          isActive ? 'text-foreground' : ''
+                        )}
+                      >
+                        {section.shortLabel}
+                      </p>
+                      <p className="text-muted-foreground truncate text-xs">
+                        {section.description}
+                      </p>
+                    </div>
+                    <div className="w-12 text-right">
+                      <span
+                        className={cn(
+                          'text-xs font-medium tabular-nums',
+                          getStatusColor(stats)
+                        )}
+                      >
+                        {stats.filled}/{stats.total}
+                      </span>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Footer */}
+          <Separator />
+          <div className="space-y-3 p-4">
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full"
+              onClick={() => setShowFeedback(true)}
+            >
+              <MessageSquare className="mr-2 h-4 w-4" />
+              Send Feedback
+            </Button>
+            <div className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-1 text-xs">
+              <Link
+                href="/privacy-policy"
+                target="_blank"
+                className="hover:text-foreground transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                target="_blank"
+                className="hover:text-foreground transition-colors"
+              >
+                Terms
+              </Link>
+              <Link
+                href="/disclaimer"
+                target="_blank"
+                className="hover:text-foreground transition-colors"
+              >
+                Disclaimer
+              </Link>
+            </div>
+          </div>
+          <FeedbackDialog open={showFeedback} onOpenChange={setShowFeedback} />
         </div>
+      </div>
     </>
   )
 }

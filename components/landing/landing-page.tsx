@@ -30,9 +30,17 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
+import {
+  isWhitepaperDraft,
+  normalizeWhitepaperData,
+} from '@/lib/context/whitepaper-context'
 import { EXTERNAL_LINKS } from '@/lib/links'
+import { TOKEN_TYPE_OPTIONS } from '@/lib/token-config'
+import type { TokenType } from '@/lib/types/token'
 
-const LightRays = dynamic(() => import('@/components/LightRays'), { ssr: false })
+const LightRays = dynamic(() => import('@/components/LightRays'), {
+  ssr: false,
+})
 
 interface ConsentRecord {
   information: boolean
@@ -109,8 +117,10 @@ const inlineLinkClass =
 export function LandingPage() {
   const router = useRouter()
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const pendingTokenTypeRef = useRef<TokenType>('OTHR')
   const { resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
+  const [showTokenPicker, setShowTokenPicker] = useState(false)
   const [showTerms, setShowTerms] = useState(false)
   const [informationAccepted, setInformationAccepted] = useState(false)
   const [specificTermsAccepted, setSpecificTermsAccepted] = useState(false)
@@ -126,10 +136,22 @@ export function LandingPage() {
 
   const allAccepted = informationAccepted && specificTermsAccepted
 
+  const startDraft = (tokenType: TokenType) => {
+    sessionStorage.removeItem('whitepaper-draft')
+    sessionStorage.setItem('whitepaper-token-type', tokenType)
+    router.push(`/draft?token=${tokenType}`)
+  }
+
   const handleStartNew = () => {
+    setShowTokenPicker(true)
+  }
+
+  const handleChooseToken = (tokenType: TokenType) => {
+    pendingTokenTypeRef.current = tokenType
+    setShowTokenPicker(false)
     const consent = getStoredConsent()
     if (consent?.information && consent?.specificTerms) {
-      router.push('/draft')
+      startDraft(tokenType)
       return
     }
     setShowTerms(true)
@@ -143,7 +165,7 @@ export function LandingPage() {
         consentedAt: new Date().toISOString(),
       })
       setShowTerms(false)
-      router.push('/draft')
+      startDraft(pendingTokenTypeRef.current)
     }
   }
 
@@ -157,13 +179,17 @@ export function LandingPage() {
 
     try {
       const text = await file.text()
-      const data = JSON.parse(text)
+      const data: unknown = JSON.parse(text)
 
-      if (!data.version || !data.generalInfo || !data.partA) {
+      if (!isWhitepaperDraft(data)) {
         throw new Error('Invalid draft file format')
       }
 
-      sessionStorage.setItem('whitepaper-draft', text)
+      sessionStorage.removeItem('whitepaper-token-type')
+      sessionStorage.setItem(
+        'whitepaper-draft',
+        JSON.stringify(normalizeWhitepaperData(data))
+      )
       router.push('/draft')
     } catch (err) {
       setImportError(
@@ -317,10 +343,9 @@ export function LandingPage() {
             </InfoBox>
 
             <InfoBox icon={Layers} title="Token Categories">
-              This tool is currently available only for &ldquo;tokens other than
-              asset-referenced tokens or e-money tokens&rdquo;; the versions for
-              &ldquo;asset-referenced tokens&rdquo; and e-money tokens might be
-              provided in the future.
+              Create white papers for all three MiCA crypto-asset categories:
+              other crypto-assets (OTHR), asset-referenced tokens (ART), and
+              e-money tokens (EMT), using the corresponding ESMA table.
             </InfoBox>
 
             <InfoBox icon={Info} title="Privacy and Confidentiality">
@@ -346,6 +371,49 @@ export function LandingPage() {
         className="hidden"
       />
 
+      {/* Token category dialog */}
+      <Dialog open={showTokenPicker} onOpenChange={setShowTokenPicker}>
+        <DialogContent className="sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Choose the crypto-asset category</DialogTitle>
+            <DialogDescription>
+              The category determines the ESMA template, required fields, and
+              taxonomy used for export.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="grid gap-3 py-2 sm:grid-cols-3">
+            {TOKEN_TYPE_OPTIONS.map((option) => (
+              <button
+                key={option.code}
+                type="button"
+                onClick={() => handleChooseToken(option.code)}
+                className="border-border bg-card hover:border-primary/50 hover:bg-primary/5 group cursor-pointer rounded-xl border p-4 text-left transition-colors"
+              >
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <span className="bg-primary/10 text-primary rounded-md px-2.5 py-1 font-mono text-sm font-semibold">
+                    {option.code}
+                  </span>
+                  <span className="text-muted-foreground text-xs">
+                    ESMA Table {option.tableNumber}
+                  </span>
+                </div>
+                <p className="text-foreground mb-1.5 text-sm font-semibold">
+                  {option.name}
+                </p>
+                <p className="text-muted-foreground text-xs leading-relaxed">
+                  {option.description}
+                </p>
+                <div className="text-primary mt-4 flex items-center text-xs font-medium">
+                  Use this template
+                  <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </button>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Important information dialog */}
       <Dialog open={showTerms} onOpenChange={setShowTerms}>
         <DialogContent className="sm:max-w-lg">
@@ -369,8 +437,8 @@ export function LandingPage() {
                 format as specified by the European Securities and Markets
                 Authority (ESMA) under the Markets in Crypto-Assets Regulation
                 (EU) 2023/1114 (MiCA). Using this tool does not guarantee
-                regulatory compliance and regulatory requirements may change over
-                time.
+                regulatory compliance and regulatory requirements may change
+                over time.
               </p>
               <p className="text-muted-foreground">
                 It is your sole responsibility to verify that the output meets
@@ -407,8 +475,8 @@ export function LandingPage() {
                 exported as JSON files.
               </p>
               <p className="text-muted-foreground">
-                You are solely responsible for securing, backing up, and managing
-                your draft files.
+                You are solely responsible for securing, backing up, and
+                managing your draft files.
               </p>
             </div>
           </div>

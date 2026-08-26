@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'MiCA Whitepaper Generator',
   description:
-    'Generate MiCA-compliant crypto-asset white papers for tokens other than asset-referenced tokens or e-money tokens (OTHR)',
+    'Draft and export MiCA crypto-asset white papers for OTHR, asset-referenced tokens (ART), and e-money tokens (EMT).',
   icons: {
     icon: [
       {
