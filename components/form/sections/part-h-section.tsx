@@ -2,7 +2,7 @@
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 
-import { BooleanField, TextBlockField, TextField } from '../fields'
+import { BooleanField, MarkdownField, TextField } from '../fields'
 import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
 
 export function PartHSection() {
@@ -36,7 +36,7 @@ export function PartHSection() {
           placeholder="e.g., ERC-20, ERC-721"
         />
 
-        <TextBlockField
+        <MarkdownField
           label="H.3 Technology used"
           fieldId="partH-technology"
           value={partH.technologyUsed}
@@ -55,13 +55,14 @@ export function PartHSection() {
           placeholder="e.g., Proof of Stake, Proof of Work"
         />
 
-        <TextField
+        <MarkdownField
           label="H.5 Incentive mechanisms and applicable fees"
           fieldId="partH-incentives"
           value={partH.incentiveMechanisms}
           onChange={(value) => handleUpdate('incentiveMechanisms', value)}
           required
           placeholder="Describe incentive mechanisms and fees"
+          rows={4}
         />
 
         <BooleanField
@@ -74,7 +75,7 @@ export function PartHSection() {
         />
 
         {partH.useDLT === true && (
-          <TextBlockField
+          <MarkdownField
             label="H.7 DLT functionality description"
             fieldId="partH-dltFunctionality"
             value={partH.dltFunctionalityDescription}
@@ -99,7 +100,7 @@ export function PartHSection() {
           />
 
           {partH.audit === true && (
-            <TextBlockField
+            <MarkdownField
               label="H.9 Audit outcome"
               fieldId="partH-auditOutcome"
               value={partH.auditOutcome}

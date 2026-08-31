@@ -1,20 +1,21 @@
 'use client'
 
 import { type ReactNode } from 'react'
+
 import { ChevronDown, ChevronUp } from 'lucide-react'
 
-import { cn } from '@/lib/utils'
-import { Progress } from '@/components/ui/progress'
 import { Button } from '@/components/ui/button'
+import { Progress } from '@/components/ui/progress'
 import {
-  useWhitepaper,
   type SectionStats,
+  useWhitepaper,
 } from '@/lib/context/whitepaper-context'
-import type { SectionId } from '@/lib/types/whitepaper'
-import { SECTIONS } from '@/lib/types/whitepaper'
+import { getNavigationSections } from '@/lib/token-config'
+import type { NavigationSectionId } from '@/lib/types/token'
+import { cn } from '@/lib/utils'
 
 interface SectionWrapperProps {
-  sectionId: SectionId
+  sectionId: NavigationSectionId
   children: ReactNode
   isExpanded?: boolean
   onToggle?: () => void
@@ -26,36 +27,38 @@ export function SectionWrapper({
   isExpanded = true,
   onToggle,
 }: SectionWrapperProps) {
-  const { getSectionStats } = useWhitepaper()
+  const { data, getSectionStats } = useWhitepaper()
   const stats = getSectionStats(sectionId)
-  const section = SECTIONS.find((s) => s.id === sectionId)
+  const section = getNavigationSections(data.tokenType).find(
+    (candidate) => candidate.id === sectionId
+  )
 
   if (!section) return null
 
   return (
     <section
       id={`section-${sectionId}`}
-      className="scroll-mt-20 rounded-xl border border-border bg-card shadow-sm"
+      className="border-border bg-card scroll-mt-20 rounded-xl border shadow-sm"
     >
       {/* Header */}
       <div
         className={cn(
-          'flex items-center justify-between border-b border-border p-4',
-          onToggle && 'cursor-pointer hover:bg-muted/50'
+          'border-border flex items-center justify-between border-b p-4',
+          onToggle && 'hover:bg-muted/50 cursor-pointer'
         )}
         onClick={onToggle}
       >
         <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-semibold text-card-foreground">
+          <h2 className="text-card-foreground text-lg font-semibold">
             {section.label}
           </h2>
-          <p className="text-sm text-muted-foreground">{section.description}</p>
+          <p className="text-muted-foreground text-sm">{section.description}</p>
         </div>
 
         <div className="flex items-center gap-4">
           {/* Progress indicator */}
           <div className="flex items-center gap-3">
-            <div className="hidden sm:block w-24">
+            <div className="hidden w-24 sm:block">
               <Progress value={stats.percentage} className="h-2" />
             </div>
             <span
@@ -77,7 +80,7 @@ export function SectionWrapper({
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8 text-muted-foreground"
+              className="text-muted-foreground h-8 w-8"
             >
               {isExpanded ? (
                 <ChevronUp className="h-4 w-4" />
@@ -105,8 +108,8 @@ interface SubsectionProps {
 export function Subsection({ title, children, className }: SubsectionProps) {
   return (
     <div className={cn('space-y-4', className)}>
-      <h3 className="text-sm font-medium text-foreground">{title}</h3>
-      <div className="space-y-4 rounded-lg border border-border bg-muted/5 dark:bg-muted/20 p-4">
+      <h3 className="text-foreground text-sm font-medium">{title}</h3>
+      <div className="border-border bg-muted/5 dark:bg-muted/20 space-y-4 rounded-lg border p-4">
         {children}
       </div>
     </div>

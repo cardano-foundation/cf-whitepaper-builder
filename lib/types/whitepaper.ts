@@ -1,5 +1,8 @@
-// MICA Whitepaper Types for OTHR Tokens
+// MiCA white paper types shared by all supported token templates
 // Based on ESMA MiCA taxonomy 2025-03-31
+import type { TokenFieldValue, TokenType } from './token'
+
+export type { TokenFieldValue, TokenType } from './token'
 
 // Field value types
 export type FieldType =
@@ -187,6 +190,7 @@ export interface PartB {
 
 // Part C - Trading Platform Operator
 export interface PartC {
+  isApplicable: boolean | null
   name: string
   legalForm: string
   registeredAddress: Address
@@ -397,6 +401,10 @@ export interface WhitepaperData {
   version: string
   createdAt: string
   updatedAt: string
+  tokenType: TokenType
+  // Table 3 (ART) and Table 4 (EMT) use schema-driven fields. OTHR keeps the
+  // original strongly typed sections below for backwards compatibility.
+  variantFields: Record<string, TokenFieldValue>
   // Sections
   generalInfo: GeneralInfo
   summary: Summary
