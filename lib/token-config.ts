@@ -61,6 +61,7 @@ export const TOKEN_TYPE_OPTIONS: readonly TokenTypeMeta[] = [
     description:
       'Tokens that aim to maintain a stable value by referencing assets or rights.',
     tableNumber: 3,
+    beta: true,
   },
   {
     code: 'EMT',
@@ -69,6 +70,7 @@ export const TOKEN_TYPE_OPTIONS: readonly TokenTypeMeta[] = [
     description:
       'Tokens that aim to maintain a stable value by referencing one official currency.',
     tableNumber: 4,
+    beta: true,
   },
 ] as const
 

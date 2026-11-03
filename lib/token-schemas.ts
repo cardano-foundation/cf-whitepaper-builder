@@ -2257,22 +2257,9 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
         description: 'Environmental and sustainability indicators',
         groups: [
           {
-            fields: [
-              {
-                id: 'art.210',
-                row: 210,
-                label:
-                  'H.1 Adverse impacts on climate and other environment-related adverse impacts',
-                type: 'textBlock',
-                qname:
-                  'mica:InformationOnAdverseImpactsOnClimateAndOtherEnvironmentrelatedAdverseImpactsForAssetreferencedTokenExplanatory',
-                required: false,
-                description:
-                  'Include information referred to Commission Delegated Regulation establishing technical standards adopted pursuant to Article 6(12), fourth subparagraph, Article 19(11), fourth subparagraph, Article 51(15), fourth subparagraph, and Article 66(6), fourth subparagraph of Regulation (EU) 2023/1114 of the European Parliament and of the Council',
-              },
-            ],
-          },
-          {
+            // Heading only: the S.1 et seqq. fields are the input.
+            heading:
+              'H.1 Adverse impacts on climate and other environment-related adverse impacts',
             title: 'General information about adverse impacts',
             fields: [
               {
@@ -4216,22 +4203,9 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
         description: 'Environmental and sustainability indicators',
         groups: [
           {
-            fields: [
-              {
-                id: 'emt.135',
-                row: 135,
-                label:
-                  'G.1 Adverse impacts on climate and other environment-related adverse impacts',
-                type: 'textBlock',
-                qname:
-                  'mica:InformationOnAdverseImpactsOnClimateAndOtherEnvironmentrelatedAdverseImpactsForEmoneyTokenExplanatory',
-                required: false,
-                description:
-                  'Include the information referred to Commission Delegated Regulation establishing technical standards adopted pursuant to Article 6(12), fourth subparagraph, Article 19(11), fourth subparagraph, Article 51(15), fourth subparagraph, and Article 66(6), fourth subparagraph of Regulation (EU) 2023/1114 of the European Parliament and of the Council',
-              },
-            ],
-          },
-          {
+            // Heading only: the S.1 et seqq. fields are the input.
+            heading:
+              'G.1 Adverse impacts on climate and other environment-related adverse impacts',
             title: 'General information about adverse impacts',
             fields: [
               {

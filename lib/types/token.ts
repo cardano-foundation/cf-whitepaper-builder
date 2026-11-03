@@ -79,6 +79,8 @@ export interface TokenFieldSchema {
 }
 
 export interface TokenFieldGroup {
+  /** Section-level heading shown above the group, with no input of its own */
+  heading?: string
   title?: string
   fields: TokenFieldSchema[]
   repeatable?: {
@@ -117,4 +119,6 @@ export interface TokenTypeMeta {
   fullName: string
   description: string
   tableNumber: 2 | 3 | 4
+  /** Still work in progress — flagged as beta in the UI */
+  beta?: boolean
 }

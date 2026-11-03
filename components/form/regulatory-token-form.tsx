@@ -1,5 +1,7 @@
 'use client'
 
+import { Fragment } from 'react'
+
 import { Plus, Trash2 } from 'lucide-react'
 
 import {
@@ -355,20 +357,24 @@ export function RegulatoryTokenForm() {
 
   return schema.sections.map((section) => (
     <SectionWrapper key={section.id} sectionId={section.id}>
-      {section.groups.map((group, index) =>
-        group.repeatable ? (
-          <RepeatableGroup key={`${section.id}-${index}`} group={group} />
-        ) : group.title ? (
-          <Subsection key={`${section.id}-${index}`} title={group.title}>
+      {section.groups.map((group, index) => (
+        <Fragment key={`${section.id}-${index}`}>
+          {group.heading && (
+            <h3 className="text-foreground text-base font-semibold">
+              {group.heading}
+            </h3>
+          )}
+          {group.repeatable ? (
+            <RepeatableGroup group={group} />
+          ) : group.title ? (
+            <Subsection title={group.title}>
+              <RegulatoryFieldGrid fields={group.fields} />
+            </Subsection>
+          ) : (
             <RegulatoryFieldGrid fields={group.fields} />
-          </Subsection>
-        ) : (
-          <RegulatoryFieldGrid
-            key={`${section.id}-${index}`}
-            fields={group.fields}
-          />
-        )
-      )}
+          )}
+        </Fragment>
+      ))}
     </SectionWrapper>
   ))
 }

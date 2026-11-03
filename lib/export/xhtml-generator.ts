@@ -1,7 +1,11 @@
 import { generateRegulatoryTokenXHTML } from '@/lib/export/regulatory-token-xhtml-generator'
 import { MARKDOWN_FIELDS, markdownToHtml } from '@/lib/markdown'
 import type { CountryCode, WhitepaperData } from '@/lib/types/whitepaper'
-import { EU_COUNTRIES } from '@/lib/types/whitepaper'
+import {
+  EU_COUNTRIES,
+  UTILITY_TOKEN_EXCHANGEABILITY_STATEMENT,
+  getResponsibilityStatement,
+} from '@/lib/types/whitepaper'
 
 // Map country code to XBRL value
 function getCountryXBRLValue(code: CountryCode | ''): string {
@@ -202,8 +206,18 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   
   <div class="field">
     <span class="field-label">01 Date of notification</span>
-    <div class="field-value"><ix:nonNumeric name="mica:DateOfNotificationOfOtherTokenWhitePaper" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(data.generalInfo.notificationDate || 'Not specified')}</ix:nonNumeric></div>
+    <div class="field-value"><ix:nonNumeric name="mica:DateOfNotificationForOtherTokenWhitePaper" contextRef="_ctx1" xml:lang="en" escape="false">${escapeHtml(data.generalInfo.notificationDate || 'Not specified')}</ix:nonNumeric></div>
   </div>
+  
+  ${
+    data.generalInfo.responsiblePersonRole
+      ? `
+  <div class="field">
+    <span class="field-label">02 Statement in accordance with Article 6(3)</span>
+    <div class="field-value"><ix:nonNumeric name="mica:StatementEnsuringComplianceWithUnderlyingRegulation" contextRef="_ctx1" format="ixt4:fixed-true" xml:lang="en" escape="false">${textToHtml(getResponsibilityStatement(data.generalInfo.responsiblePersonRole))}</ix:nonNumeric></div>
+  </div>`
+      : ''
+  }
   
   ${
     data.generalInfo.complianceStatement
@@ -224,6 +238,15 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
   </div>`
       : ''
   }
+  
+  <div class="field">
+    <span class="field-label">05 Statement about utility tokens (Article 6(5)(d))</span>
+    <div class="field-value">${
+      data.partD.utilityTokenClassification === true
+        ? `<ix:nonNumeric name="mica:StatementAboutExchangeabilityForOtherToken" contextRef="_ctx1" format="ixt4:fixed-true" xml:lang="en" escape="false">${textToHtml(UTILITY_TOKEN_EXCHANGEABILITY_STATEMENT)}</ix:nonNumeric>`
+        : `<ix:nonNumeric name="mica:StatementAboutExchangeabilityForOtherToken" contextRef="_ctx1" format="ixt4:fixed-false" xml:lang="en" escape="false">Not applicable</ix:nonNumeric>`
+    }</div>
+  </div>
   
   ${
     data.generalInfo.compensationStatement
@@ -658,15 +681,7 @@ This crypto-asset white paper does not constitute a prospectus as referred to in
 <div class="section" id="partJ">
   <h2>Part J - Information on sustainability indicators</h2>
   
-  ${
-    data.partJ.adverseImpacts
-      ? `
-  <div class="field">
-    <span class="field-label">J.1 Adverse impacts on climate and environment</span>
-    <div class="field-value"><ix:nonNumeric name="mica:AdverseImpactsOnClimateAndEnvironmentForOtherToken" contextRef="_ctx1" xml:lang="en" escape="false">${fieldToHtml(data.partJ.adverseImpacts, 'partJ.adverseImpacts')}</ix:nonNumeric></div>
-  </div>`
-      : ''
-  }
+  <h3>J.1 Adverse impacts on climate and other environment-related adverse impacts</h3>
   
   ${
     data.partJ.energyConsumption !== null
