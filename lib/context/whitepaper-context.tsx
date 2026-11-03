@@ -91,6 +91,7 @@ export function createInitialWhitepaperData(
     generalInfo: {
       tableOfContent: true,
       notificationDate: '',
+      responsiblePersonRole: '',
       complianceStatement: true,
       potentialRisksStatement: true,
       regulatoryStatement: false,

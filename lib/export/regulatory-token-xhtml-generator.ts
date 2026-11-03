@@ -35,6 +35,7 @@ interface ExportFact {
 }
 
 interface ExportGroup {
+  heading?: string
   title?: string
   items: Array<{
     label?: string
@@ -407,9 +408,9 @@ export function generateRegulatoryTokenXHTML(
           }
         }).filter((item) => item.facts.length > 0)
 
-        return { title: group.title, items }
+        return { heading: group.heading, title: group.title, items }
       })
-      .filter((group) => group.items.length > 0),
+      .filter((group) => group.items.length > 0 || group.heading),
   }))
 
   const exportedSections = sections.filter(
@@ -453,8 +454,11 @@ ${fields}
             })
             .filter(Boolean)
             .join('\n')
-          if (!items) return ''
-          return `${group.title ? `<h3>${escapeHtml(group.title)}</h3>\n` : ''}${items}`
+          const heading = group.heading
+            ? `<h3>${escapeHtml(group.heading)}</h3>\n`
+            : ''
+          if (!items) return heading
+          return `${heading}${group.title ? `<h3>${escapeHtml(group.title)}</h3>\n` : ''}${items}`
         })
         .filter(Boolean)
         .join('\n')

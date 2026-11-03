@@ -31,6 +31,7 @@ const condWhen = (
 // General Info fields - all regulatory statements are required
 export const GENERAL_INFO_FIELDS: FieldDefinition[] = [
   req('notificationDate'),
+  req('responsiblePersonRole'),
   req('complianceStatement'),
   req('potentialRisksStatement'),
   req('compensationStatement'),
@@ -268,7 +269,6 @@ export const PART_I_FIELDS: FieldDefinition[] = [
 
 // Part J - Sustainability fields
 export const PART_J_FIELDS: FieldDefinition[] = [
-  req('adverseImpacts'),
   opt('sustainabilityName'),
   opt('sustainabilityLEI'),
   opt('cryptoAssetNameSustainability'),

@@ -1,9 +1,14 @@
 'use client'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
+import {
+  RESPONSIBLE_PERSON_ROLES,
+  UTILITY_TOKEN_EXCHANGEABILITY_STATEMENT,
+  getResponsibilityStatement,
+} from '@/lib/types/whitepaper'
 
-import { BooleanField, DateField } from '../fields'
-import { FieldGrid, SectionWrapper } from '../section-wrapper'
+import { BooleanField, DateField, FormField, SelectField } from '../fields'
+import { SectionWrapper } from '../section-wrapper'
 
 // Fixed legal statements
 const COMPLIANCE_STATEMENT = `This crypto-asset white paper complies with Title II of Regulation (EU) 2023/1114 of the European Parliament and of the Council and, to the best of the knowledge of the management body, the information presented in the crypto-asset white paper is fair, clear and not misleading and the crypto-asset white paper makes no omission likely to affect its import.`
@@ -15,6 +20,7 @@ const COMPENSATION_STATEMENT = `The crypto-asset referred to in this white paper
 export function GeneralInfoSection() {
   const { data, updateSection } = useWhitepaper()
   const { generalInfo } = data
+  const isUtilityToken = data.partD.utilityTokenClassification === true
 
   const handleUpdate = (field: keyof typeof generalInfo, value: unknown) => {
     updateSection('generalInfo', { [field]: value })
@@ -31,6 +37,24 @@ export function GeneralInfoSection() {
           required
           hint="The date when this white paper is notified to the competent authority"
         />
+
+        <div className="space-y-3">
+          <SelectField
+            label="02 Statement in accordance with Article 6(3)"
+            fieldId="responsiblePersonRole"
+            value={generalInfo.responsiblePersonRole}
+            onChange={(value) => handleUpdate('responsiblePersonRole', value)}
+            options={RESPONSIBLE_PERSON_ROLES}
+            required
+            placeholder="Select who is responsible for the white paper"
+            hint="The statement wording depends on whether you are the offeror, the person seeking admission to trading, or the operator of a trading platform"
+          />
+          {generalInfo.responsiblePersonRole && (
+            <div className="border-border bg-muted/5 dark:bg-muted/20 text-foreground/70 rounded-lg border p-4 text-sm leading-relaxed">
+              {getResponsibilityStatement(generalInfo.responsiblePersonRole)}
+            </div>
+          )}
+        </div>
 
         <BooleanField
           label="03 Compliance statement (Article 6(6))"
@@ -49,6 +73,29 @@ export function GeneralInfoSection() {
           required
           fixedText={POTENTIAL_RISKS_STATEMENT}
         />
+
+        {isUtilityToken ? (
+          <BooleanField
+            label="05 Statement about utility tokens (Article 6(5)(d))"
+            fieldId="utilityTokenStatement"
+            value={true}
+            onChange={() => {}}
+            required
+            fixedText={UTILITY_TOKEN_EXCHANGEABILITY_STATEMENT}
+            hint="Included because the crypto-asset is classified as a utility token in Part D (D.6)"
+          />
+        ) : (
+          <FormField
+            label="05 Statement about utility tokens (Article 6(5)(d))"
+            fieldId="utilityTokenStatement"
+            hint="Only applies if the crypto-asset is classified as a utility token in Part D (D.6)"
+            isFilled
+          >
+            <div className="border-border text-muted-foreground rounded-lg border border-dashed p-4 text-sm">
+              Not applicable
+            </div>
+          </FormField>
+        )}
 
         <BooleanField
           label="06 Statement about compensation (Article 6(5)(e)(f))"

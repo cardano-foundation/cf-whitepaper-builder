@@ -75,6 +75,38 @@ export const PERSON_TYPES = [
   { code: 'Legal', name: 'Legal person' },
 ] as const
 
+// Role of the person responsible for the white paper (General information, 02)
+export const RESPONSIBLE_PERSON_ROLES = [
+  { code: 'offeror', name: 'Offeror', statementName: 'offeror' },
+  {
+    code: 'admissionSeeker',
+    name: 'Person seeking admission to trading',
+    statementName: 'person seeking admission to trading',
+  },
+  {
+    code: 'tradingPlatformOperator',
+    name: 'Operator of a trading platform',
+    statementName: 'operator of the trading platform',
+  },
+] as const
+
+export type ResponsiblePersonRole =
+  (typeof RESPONSIBLE_PERSON_ROLES)[number]['code']
+
+// Statement in accordance with Article 6(3) of Regulation (EU) 2023/1114.
+// The wording follows the ESMA template for each role.
+export function getResponsibilityStatement(
+  role: ResponsiblePersonRole | ''
+): string {
+  const match = RESPONSIBLE_PERSON_ROLES.find((r) => r.code === role)
+  const subject = `The ${match?.statementName ?? 'offeror'} of the crypto-asset`
+  return `This crypto-asset white paper has not been approved by any competent authority in any Member State of the European Union. ${subject} is solely responsible for the content of this crypto-asset white paper.`
+}
+
+// Statement in accordance with Article 6(5), point (d), of Regulation (EU)
+// 2023/1114. Only applies when the crypto-asset is a utility token (D.6).
+export const UTILITY_TOKEN_EXCHANGEABILITY_STATEMENT = `The utility token referred to in this white paper may not be exchangeable against the good or service promised in this white paper, especially in the case of a failure or discontinuation of the crypto-asset project.`
+
 // Placement forms
 export const PLACEMENT_FORMS = [
   { code: 'FirmCommitment', name: 'Firm commitment' },
@@ -137,6 +169,7 @@ export interface Address {
 export interface GeneralInfo {
   tableOfContent: boolean
   notificationDate: string
+  responsiblePersonRole: ResponsiblePersonRole | ''
   complianceStatement: boolean
   potentialRisksStatement: boolean
   regulatoryStatement: boolean

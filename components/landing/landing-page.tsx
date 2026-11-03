@@ -11,6 +11,7 @@ import {
   FileText,
   FolderOpen,
   Github,
+  Handshake,
   Info,
   Layers,
   Scale,
@@ -35,6 +36,7 @@ import {
   normalizeWhitepaperData,
 } from '@/lib/context/whitepaper-context'
 import { EXTERNAL_LINKS } from '@/lib/links'
+import { PARTNERS } from '@/lib/partners'
 import { TOKEN_TYPE_OPTIONS } from '@/lib/token-config'
 import type { TokenType } from '@/lib/types/token'
 
@@ -105,6 +107,44 @@ function InfoBox({
           <div className="text-muted-foreground text-xs leading-relaxed dark:text-blue-100/60">
             {children}
           </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Partner logos shown above the Open Source box. Configured in lib/partners.ts. */
+function PartnersBox() {
+  return (
+    <div className="border-border bg-card/70 rounded-xl border p-6 backdrop-blur-md dark:border-white/10 dark:bg-black/40">
+      <div className="flex items-start gap-3">
+        <Handshake className="text-primary mt-0.5 h-5 w-5 flex-shrink-0 dark:text-blue-400" />
+        <div className="min-w-0 flex-1 space-y-4">
+          <p className="text-foreground text-sm font-medium dark:text-white">
+            Need professional support? Find trusted providers.
+          </p>
+          {PARTNERS.length > 0 && (
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {PARTNERS.map((partner) => (
+                <li key={partner.name}>
+                  <a
+                    href={partner.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={partner.name}
+                    className="border-border hover:border-primary/40 flex h-16 items-center justify-center rounded-lg border bg-white p-3 transition-colors dark:border-white/10"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </div>
@@ -327,6 +367,8 @@ export function LandingPage() {
 
           {/* Info section */}
           <div className="space-y-4">
+            <PartnersBox />
+
             <InfoBox icon={Github} title="Open Source">
               The MiCA Whitepaper Editor is open source and available on GitHub.
               Inspect the code, submit issues, contribute improvements, or
@@ -391,8 +433,18 @@ export function LandingPage() {
                 className="border-border bg-card hover:border-primary/50 hover:bg-primary/5 group cursor-pointer rounded-xl border p-4 text-left transition-colors"
               >
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <span className="bg-primary/10 text-primary rounded-md px-2.5 py-1 font-mono text-sm font-semibold">
-                    {option.code}
+                  <span className="flex items-center gap-1.5">
+                    <span className="bg-primary/10 text-primary rounded-md px-2.5 py-1 font-mono text-sm font-semibold">
+                      {option.code}
+                    </span>
+                    {option.beta && (
+                      <span
+                        className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-amber-700 uppercase dark:text-amber-400"
+                        title="This template is still a work in progress"
+                      >
+                        Beta
+                      </span>
+                    )}
                   </span>
                   <span className="text-muted-foreground text-xs">
                     ESMA Table {option.tableNumber}

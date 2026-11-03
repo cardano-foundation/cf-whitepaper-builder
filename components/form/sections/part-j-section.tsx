@@ -16,15 +16,11 @@ export function PartJSection() {
   return (
     <SectionWrapper sectionId="partJ">
       <div className="space-y-8">
-        <MarkdownField
-          label="J.1 Adverse impacts on climate and other environment-related adverse impacts"
-          fieldId="partJ-adverseImpacts"
-          value={partJ.adverseImpacts}
-          onChange={(value) => handleUpdate('adverseImpacts', value)}
-          required
-          placeholder="Describe the adverse environmental impacts..."
-          rows={4}
-        />
+        {/* J.1 is a heading only: the S.1 et seqq. fields below are the input */}
+        <h3 className="text-foreground text-base font-semibold">
+          J.1 Adverse impacts on climate and other environment-related adverse
+          impacts
+        </h3>
 
         {/* Mandatory information */}
         <Subsection title="Mandatory information on principal adverse impacts">
