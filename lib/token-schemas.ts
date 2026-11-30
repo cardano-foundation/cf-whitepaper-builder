@@ -1,4 +1,8 @@
-// Generated from the supplied ESMA SCWP Table 3 and Table 4 workbooks.
+// Generated from the supplied ESMA SCWP Table 3 and Table 4 workbooks and
+// checked against the ESMA MiCA taxonomy 2025-03-31 (mica_cor.xsd,
+// mica-pre-table_3.xml, mica-pre-table_4.xml). `dataType` and `periodType` are
+// the concept's taxonomy type and xbrli:periodType; lib/token-schemas.test.ts
+// fails if a field drifts from the taxonomy or a reportable concept is missing.
 // The workbooks are reference data only; this file contains no executable workbook content.
 import type { TokenOption, TokenSchema } from './types/token'
 
@@ -28,13 +32,14 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'I.00 Table of content',
                 type: 'booleanTrue',
                 qname: 'mica:TableOfContentForAssetReferencedTokenWhitePaper',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 hidden: true,
                 description: 'Table of contents',
                 requirement:
                   'The value of "I.00 Table of content" must be provided.',
                 fixedValue: 'true',
-                unitRef: 'true',
               },
               {
                 id: 'art.8',
@@ -43,6 +48,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'date',
                 qname:
                   'mica:DateOfNotificationForAssetreferencedTokenWhitePaper',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: true,
                 description: 'Date of notification',
                 requirement:
@@ -55,6 +62,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'I.02 Statement in accordance with Article 19(4), points (a) to (e), of Regulation (EU) 2023/1114',
                 type: 'booleanTrue',
                 qname: 'mica:StatementOnValueAndTransferabilityRisks',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   '‘The asset-referenced token referred to in this crypto-asset white paper may lose its value in part or in full, may not always be transferable and may not be liquid.\nThe asset-refenced token referred to in this crypto-asset white paper is not covered by the investor compensation schemes under Directive 97/9/EC of the European Parliament and of the Council or the deposit guarantee schemes under Directive 2014/49/EU of the European Parliament and of the Council.’',
@@ -62,7 +71,6 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'The value of "I.02 Statement in accordance with Article 19(4), points (a) to (e), of Regulation (EU) 2023/1114" must be provided.',
                 fixedValue:
                   'The asset-referenced token referred to in this crypto-asset white paper may lose its value in part or in full, may not always be transferable and may not be liquid.\n\nThe asset-refenced token referred to in this crypto-asset white paper is not covered by the investor compensation schemes under Directive 97/9/EC of the European Parliament and of the Council or the deposit guarantee schemes under Directive 2014/49/EU of the European Parliament and of the Council.',
-                unitRef: 'true',
               },
               {
                 id: 'art.10',
@@ -72,14 +80,15 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'booleanTrue',
                 qname:
                   'mica:ComplianceStatementOnInformationIntegrityForAssetreferencedTokenWhitePaper',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   '‘This crypto-asset white paper complies with Title III of Regulation (EU) 2023/1114 of the European Parliament and of the Council and to the best of the knowledge of the management body, the information presented in this crypto-asset white paper is fair, clear and not misleading and the crypto-asset white paper makes no omission likely to affect its import.’',
                 requirement:
                   'The value of "I.03 Compliance statement in accordance with Article 19(5) of Regulation (EU) 2023/1114" must be provided.',
                 fixedValue:
-                  'This crypto-asset white paper complies with Title III of Regulation (EU) 2023/1114 of the European Parliament and of the Council and to the best of the knowledge of the management body, the information presented in this crypto-asset white paper is fair, clear and not misleading and the crypto-asset white paper makes no omission likely to affect its import',
-                unitRef: 'true',
+                  'This crypto-asset white paper complies with Title III of Regulation (EU) 2023/1114 of the European Parliament and of the Council and to the best of the knowledge of the management body, the information presented in this crypto-asset white paper is fair, clear and not misleading and the crypto-asset white paper makes no omission likely to affect its import.',
               },
             ],
           },
@@ -102,6 +111,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'booleanTrue',
                 qname:
                   'mica:WarningOnSummaryLimitationsAndOfferConditionsForAssetreferencedTokenWhitePaper',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   '‘Warning\nThis summary should be read as an introduction to the crypto-asset white paper.\nThe prospective holder should base any decision to purchase this asset-referenced token on the content of the crypto-asset white paper as a whole and not on the summary alone.\nThe offer to the public of this crypto-asset does not constitute an offer or solicitation to purchase financial instruments and any such offer or solicitation can be made only by means of a prospectus or other offer documents pursuant to the applicable national law.\nThis crypto-asset white paper does not constitute a prospectus as referred to in Regulation (EU) 2017/1129 of the European Parliament and of the Council or any other offer document pursuant to Union or national law.’',
@@ -109,7 +120,6 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'The value of "I.04 Warning in accordance with Article 19(6), second subpargraph, of Regulation (EU) 2023/1114" must be provided.',
                 fixedValue:
                   'Warning\n\nThis summary should be read as an introduction to the crypto-asset white paper.\n\nThe prospective holder should base any decision to purchase this asset-referenced token on the content of the crypto-asset white paper as a whole and not on the summary alone.\n\nThe offer to the public of this crypto-asset does not constitute an offer or solicitation to purchase financial instruments and any such offer or solicitation can be made only by means of a prospectus or other offer documents pursuant to the applicable national law.\n\nThis crypto-asset white paper does not constitute a prospectus as referred to in Regulation (EU) 2017/1129 of the European Parliament and of the Council or any other offer document pursuant to Union or national law.',
-                unitRef: 'true',
               },
               {
                 id: 'art.13',
@@ -118,6 +128,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfCharacteristicsOfAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A brief, clear and non-technical description of the characteristics of the asset-referenced token concerned in order to help prospective holders of that asset-referenced token make an informed decision',
@@ -131,6 +143,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:RightOfRedemptionForAssetreferencedTokenWhitePaperExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   '‘The holders of asset-referenced tokens have a right of redemption at any time’\nDescription of the conditions for such redemption',
@@ -145,6 +159,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:KeyInformationAboutOfferToPublicAndOrAdmissionToTradingExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Key information about the offer to the public of the asset-referenced token or the intended admission to trading of the asset-referenced token',
@@ -169,6 +185,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.1 Statutory Name',
                 type: 'text',
                 qname: 'mica:AssetreferencedTokenIssuersStatutoryName',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Statutory name',
                 requirement:
@@ -180,6 +198,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.2 Trading name',
                 type: 'text',
                 qname: 'mica:AssetreferencedTokenIssuersTradingName',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Trading name',
                 requirement:
@@ -191,6 +211,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.3 Legal form',
                 type: 'text',
                 qname: 'mica:AssetreferencedTokenIssuersLegalForm',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Field to be filled in only if an LEI is not provided in field A.7\nLegal form',
@@ -205,9 +227,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
               {
                 id: 'art.21',
                 row: 21,
-                label: 'Registered addess',
+                label: 'Registered address',
                 type: 'text',
                 qname: 'mica:AssetreferencedTokenIssuersRegisteredAddress',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
               },
               {
@@ -216,6 +240,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Country',
                 type: 'enumeration',
                 qname: 'mica:AssetreferencedTokenIssuersRegisteredCountry',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: false,
                 optionSet: 'Country',
               },
@@ -226,6 +252,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:AssetreferencedTokenIssuersRegisteredCountrySubdivision',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
               },
             ],
@@ -239,6 +267,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Head office',
                 type: 'text',
                 qname: 'mica:AssetreferencedTokenIssuersHeadOffice',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
               },
               {
@@ -247,6 +277,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Country',
                 type: 'enumeration',
                 qname: 'mica:AssetreferencedTokenIssuersHeadOfficeCountry',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: false,
                 optionSet: 'Country',
               },
@@ -257,14 +289,22 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:AssetreferencedTokenIssuersHeadOfficeCountrySubdivision',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
               },
+            ],
+          },
+          {
+            fields: [
               {
                 id: 'art.28',
                 row: 28,
                 label: 'A.6 Registration date',
                 type: 'date',
                 qname: 'mica:AssetreferencedTokenIssuersRegistrationDate',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Date of the registration',
                 requirement:
@@ -276,6 +316,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.7 Legal entity identifier',
                 type: 'lei',
                 qname: 'mica:AssetreferencedTokenIssuersLegalEntityIdentifier',
+                dataType: 'lei:leiItemType',
+                periodType: 'duration',
                 required: false,
                 description: 'Legal entity identifier of the issuer',
                 requirement:
@@ -289,6 +331,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:AssetreferencedTokenIssuersOtherIdentifierRequiredPursuantToApplicableNationalLaw',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'National identifier based on the nationality of the issuer, if required under the applicable national law.\nThis field only applies to entities for which a national identifieris required under applicable national law.',
@@ -302,6 +346,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:IdentificationOfAssetreferenceTokenIssuersParentCompany',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Field to be filled in only if an LEI is not provided in field A.7\nWhere applicable, the name of the parent company',
@@ -320,6 +366,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:IdentityOfIssuersManagementBodyMemberForAssetreferencedToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 dimensions: [
                   {
@@ -337,8 +385,9 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:BusinessAddressOfIssuersManagementBodyMemberForAssetreferencedToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
-                optionSet: 'Country',
                 dimensions: [
                   {
                     axis: 'mica:LineIdentifierForIssuersManagementBodyMemberForAssetreferencedTokenTypedAxis',
@@ -355,6 +404,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:FunctionOfIssuersManagementBodyMemberForAssetreferencedToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 dimensions: [
                   {
@@ -382,6 +433,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:AssetreferencedTokensIssuersBusinessActivityExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Business or professional activity of the issuer,',
                 requirement:
@@ -394,6 +447,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:ParentCompanyBusinessActivityOfAssetreferencedTokenIssuerSideExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Business or professional activity of the parent company (if applicable)',
@@ -405,6 +460,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:NewlyEstablishedAssetreferencedTokenIssuersIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the issuer has been established for the past three years',
@@ -418,6 +475,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutAssetreferencedTokenIssuersFinancialConditionForPastThreeYearsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Financial condition of the issuer over the past three years.\nThis shall be assessed based on a fair review of the development and performance of the business of the issuer and of its position for each year and interim period for which historical financial information is required, including the causes of material changes.\nThe review shall be a balanced and comprehensive analysis of the development and performance of the business of the issuer and of its position, consistent with the size and complexity of the business.',
@@ -431,6 +490,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutAssetreferencedTokenIssuersFinancialConditionSinceRegistrationExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where the issuer has not been established for the past three years, its financial condition since the date of its registration.\nThis shall be assessed based on a fair review of the development and performance of the business of the issuer and of its position for each year and interim period for which historical financial information is required, including the causes of material changes.\nThe review shall be a balanced and comprehensive analysis of the development and performance of the business of the issuer and of its position, consistent with the size and complexity of the business.',
@@ -443,6 +504,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.16 Governance arrangements',
                 type: 'textBlock',
                 qname: 'mica:GovernanceArrangementsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A detailed description of the issuer’s governance arrangements',
@@ -455,6 +518,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.17 Exemption from authorisation',
                 type: 'enumeration',
                 qname: 'mica:ExemptionFromAuthorisation',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication of whether the issuer of asset-referenced tokens is exempted from authorisation',
@@ -466,9 +531,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.48',
                 row: 48,
                 label: 'A.18 Authorisation as issuer of asset-referenced token',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:AuthorisationAsIssuerOfAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'If not exempted from authorisation, details about the authorisation as an issuer of an asset-referenced token',
@@ -482,6 +549,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'enumeration',
                 qname:
                   'mica:AuthorisationAuthorityForAssetreferencedTokenIssuer',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Name of the competent authority that granted the authorisation as issuer of asset-referenced tokens',
@@ -495,6 +564,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.20 Competent authority for credit institutions',
                 type: 'enumeration',
                 qname: 'mica:CompetentAuthorityForCreditInstitutions',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'For credit institutions, name of the competent authority of the home Member State',
@@ -509,12 +580,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:IssuanceOfOtherTokenForAssetreferencedTokenIssuerIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication of whether the issuer of the asset-referenced token also issues other crypto-assets',
                 requirement:
                   'The value of "A.21 Issuance of other crypto-assets" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.52',
@@ -523,12 +595,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:ActivitiesRelatedToOtherCryptoassetsIndicatorForAssetreferencedTokenIssuer',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Indication of whether the issuer of the asset-referenced token also has activities related to other crypto-assets',
                 requirement:
                   'If "A.21 Issuance of other crypto-assets" is set to true, then "A.22 Activities related to other crypto-assets" must be provided with a fact value.',
-                optionSet: 'Boolean',
               },
             ],
           },
@@ -543,12 +616,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:ConnectionBetweenAssetreferencedTokenIssuerAndEntityRunningDLTIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication of whether there is any connection between the issuer and the entity running the distributed ledger technology used to issue the crypto-asset, including if the protocols are run or controlled by a person closely connected to the project participants',
                 requirement:
                   'The value of "A.23 Connection between the issuer and entity running DLT" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.55',
@@ -558,11 +632,122 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfConnectionBetweenAssetreferencedTokenIssuerAndEntityRunningDLTExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Description of the connection between the issuer and entity running the distributed ledger technology used to issue the crypto-asset, including if the protocols are run or controlled by a person closely connected to the project participants',
                 requirement:
                   'If "A.23 Connection between the issuer and the entity running the DLT" is set to true, then "A.24 Description of the connection between the issuer and the entity running the DLT" must be provided with a fact value.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'partAA',
+        label:
+          'Part AA – Information on other persons offering, seeking admission to trading or drawing up the white paper',
+        shortLabel: 'Part AA',
+        description:
+          'Only when someone other than the issuer offers the token, seeks its admission to trading or draws up the white paper (Article 19(1), second subparagraph)',
+        groups: [
+          {
+            fields: [
+              {
+                id: 'art.57',
+                row: 57,
+                label:
+                  'AA.1 Persons other than the issuer offering to the public or seeking admission to trading of the asset-referenced token according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114',
+                type: 'lei',
+                qname:
+                  'mica:InformationAboutPersonsOtherThanAssetreferencedTokenIssuerOfferingToPublicOrSeekingAdmissionToTradingOfAssetreferencedToken',
+                dataType: 'lei:leiItemType',
+                periodType: 'duration',
+                required: false,
+                description:
+                  'Where different from the issuer, legal entity identifier of the person offering to the public or seeking admission to trading of the asset-referenced token.',
+                requirement:
+                  'If "AA.2 Reason for offering to the public or seeking admission to trading the asset-referenced token by persons referred to in Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" is provided with fact value and "AA.1.2 Persons other than the issuer offering to the public or seeking admission to trading of the asset referenced token according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" is not provided with a fact value, then "AA.1 Persons other than the issuer offering to the public or seeking admission to trading of the asset referenced token according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" must be provided with fact value.',
+              },
+              {
+                id: 'art.58',
+                row: 58,
+                label:
+                  'AA.1.2 Persons other than the issuer offering to the public or seeking admission to trading of the asset-referenced token: other identifier',
+                type: 'text',
+                qname:
+                  'mica:InformationAboutPersonsOtherThanAssetreferencedTokenIssuerOfferingToPublicOrSeekingAdmissionToTradingOfAssetreferencedTokenAnotherIdentifier',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
+                required: false,
+                description:
+                  'Field to be filled in only if a legal entity identifier is not provided in field AA.1.\nNational identifier based on the nationality of the person other than the issuer offering to the public or seeking admission to trading, if required under the applicable national law.\nThis field only applies to entities for which a national identifier is required in accordance with applicable national law.',
+                requirement:
+                  'If "AA.2 Reason for offering to the public or seeking admission to trading the asset-referenced token by persons referred to in Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" is provided with fact value and "AA.1 Persons other than the issuer offering to the public or seeking admission to trading of the asset referenced token according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" is not provided with a fact value, then "AA.1.2 Persons other than the issuer offering to the public or seeking admission to trading of the asset referenced token according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" must be provided with fact value.',
+              },
+              {
+                id: 'art.59',
+                row: 59,
+                label:
+                  'AA.2 Reason for offering to the public or seeking admission to trading the asset-referenced token by persons referred to in Article 19(1), second subparagraph, of Regulation (EU) 2023/1114',
+                type: 'textBlock',
+                qname: 'mica:ReasonForOfferingAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
+                required: false,
+                description:
+                  'Where the offeror or the person seeking admission to trading is different from the issuer, reason for offering to the public or seeking admission to trading of the asset-referenced token.',
+                requirement:
+                  'If "AA.1 Persons other than the issuer offering to the public or seeking admission to trading of the asset referenced token according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" or "AA.1.2 Persons other than the issuer offering to the public or seeking admission to trading of the asset referenced token according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" is provided with fact value, "AA.2 Reason for offering to the public or seeking admission to trading the asset-referenced token by persons referred to in Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" must also be provided with fact value.',
+              },
+              {
+                id: 'art.60',
+                row: 60,
+                label:
+                  'AA.3 Other persons drawing up the crypto-asset white paper according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114',
+                type: 'lei',
+                qname:
+                  'mica:OtherPersonsDrawingUpAssetreferencedTokenWhitePaper',
+                dataType: 'lei:leiItemType',
+                periodType: 'duration',
+                required: false,
+                description:
+                  'Where different from the issuer, legal entity identifier of the person drawing up the crypto-asset white paper.',
+                requirement:
+                  'If "AA.4 Reason for drawing the white paper by persons referred to in Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" is provided with fact value and "AA.3.1 Other persons drawing up the crypto-asset white paper according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" is not provided with a fact value, then "AA.3 Other persons drawing up the crypto-asset white paper according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" must be provided with fact value.',
+              },
+              {
+                id: 'art.61',
+                row: 61,
+                label:
+                  'AA.3.1 Other persons drawing up the crypto-asset white paper: other identifier',
+                type: 'text',
+                qname:
+                  'mica:OtherPersonsDrawingUpAssetreferencedTokenWhitePaperAnotherIdentifier',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
+                required: false,
+                description:
+                  'Field to be filled in only if a legal entity identifier is not provided in field AA.3.\nNational identifier based on the nationality of the person drawing up the crypto-asset white paper, if required under the applicable national law.\nThis field only applies to entities for which a national identifier is required in accordance with applicable national law.',
+                requirement:
+                  'If "AA.4 Reason for drawing the white paper by persons referred to in Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" is provided with fact value and "AA.3 Other persons drawing up the crypto-asset white paper according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" is not provided with a fact value, then "AA.3.1 Other persons drawing up the crypto-asset white paper according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" must be provided with fact value.',
+              },
+              {
+                id: 'art.62',
+                row: 62,
+                label:
+                  'AA.4 Reason for drawing the white paper by persons referred to in Article 19(1), second subparagraph, of Regulation (EU) 2023/1114',
+                type: 'textBlock',
+                qname:
+                  'mica:ReasonForDrawingAssetreferencedTokenWhitePaperExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
+                required: false,
+                description:
+                  'Where the white paper is drawn up by a person different from the issuer, reason for drawing up the white paper.',
+                requirement:
+                  'If "AA.3 Other persons drawing up the crypto-asset white paper according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" or "AA.3.1 Other persons drawing up the crypto-asset white paper according to Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" is provided with fact value, "AA.4 Reason for drawing the white paper by persons referred to in Article 19(1), second subparagraph, of Regulation (EU) 2023/1114" must also be provided with fact value.',
               },
             ],
           },
@@ -583,6 +768,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.1 Asset-referenced token name',
                 type: 'text',
                 qname: 'mica:AssetreferencedTokenName',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Field to be filled in only if a DTI is not provided in field B.15\nName of the asset-referenced token',
@@ -595,6 +782,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.2 Token abbreviation',
                 type: 'text',
                 qname: 'mica:AssetreferencedTokenAbbreviation',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Field to be filled in only if a DTI is not provided in field B.15\nAbbreviation or ticker handler of the asset-referenced token',
@@ -614,6 +803,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'enumeration',
                 qname:
                   'mica:TypeOfPersonInvolvedInImplementationOfAssetreferencedToken',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 optionSet: 'TypeOfperson',
                 dimensions: [
@@ -632,6 +823,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:NameOfPersonInvolvedInImplementationOfAssetreferencedToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 dimensions: [
                   {
@@ -649,6 +842,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:BusinessAddressOfPersonInvolvedInImplementationOfAssetreferencedToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 dimensions: [
                   {
@@ -666,6 +861,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'enumeration',
                 qname:
                   'mica:DomicileOfCompanyOfPersonInvolvedInImplementationOfAssetreferencedToken',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 optionSet: 'Country',
                 dimensions: [
@@ -693,6 +890,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.4 Third-party roles',
                 type: 'textBlock',
                 qname: 'mica:ThirdpartyRolesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the role, responsibility and accountability of any third-party entities referred to in Article 34(5), first subparagraph, point (h), of Regulation (EU) 2023/1114',
@@ -711,6 +910,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfPastMilestonesForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
               },
               {
@@ -720,15 +921,23 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfFutureMilestonesForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
               },
+            ],
+          },
+          {
+            fields: [
               {
                 id: 'art.81',
                 row: 81,
                 label: 'B.6 Resource allocation',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:ResourceAllocationForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, information about resources already allocated to the project',
@@ -745,6 +954,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.7 Type of white paper',
                 type: 'enumeration',
                 qname: 'mica:AssetreferencedTokenTypeOfWhitePaper',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'The type of white paper notified',
                 requirement:
@@ -757,6 +968,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.8 Type of submission',
                 type: 'enumeration',
                 qname: 'mica:AssetreferencedTokenTypeOfSubmission',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Type of submission',
                 requirement:
@@ -770,6 +983,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfAssetreferencedTokenCharacteristicsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the characteristics of the asset referenced token being offered or admitted to trading',
@@ -782,6 +997,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.10 Website of the issuer',
                 type: 'text',
                 qname: 'mica:AssetreferencedTokenIssuersWebsite',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Website of the issuer',
                 requirement:
@@ -794,6 +1011,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'B.11 Starting date of offer to the public or admission to trading',
                 type: 'date',
                 qname: 'mica:AssetreferencedTokenOfferStartingDate',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: true,
                 description:
                   'Starting date or, if not available at the time of the notification by the competent authority, the intended starting date of offer to the public or admission to trading',
@@ -806,6 +1025,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.12 Publication date',
                 type: 'date',
                 qname: 'mica:AssetreferencedTokenWhitePaperPublicationDate',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: true,
                 description:
                   'Effective or intended publication date of the white paper or of the modified white paper',
@@ -819,6 +1040,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutOtherServicesProvidedByAssetreferencedTokenIssuerExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Any other services provided by the issuer not covered by Regulation (EU) 2023/1114, with a reference to the applicable Union or national legal acts regulating those services',
@@ -832,9 +1055,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:InformationAboutLanguagesUsedInAssetreferencedTokenWhitePaper',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description:
-                  'Language or languages in which the crypto-asset white paper is drafted\nWhen multiple languages have been used, this field shall be reported as many times as necessary',
+                  'Language or languages in which the crypto-asset white paper is drafted\nWhen multiple languages have been used, this field shall be reported as many times as necessary\nThis tool exports white papers in English only and declares English as the document language, so enter English.',
+                placeholder: 'English',
                 requirement:
                   'The value of "B.14 Language or languages of white paper" must be provided.',
               },
@@ -845,11 +1071,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'B.15 Digital token identifier code used to uniquely identify the crypto-asset or each of the several crypto assets to which the white paper relates, where available',
                 type: 'text',
                 qname: 'mica:AssetreferencedTokenDigitalTokenIdentifierCode',
-                required: true,
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
+                required: false,
                 description:
                   'Code used to uniquely identify the crypto-asset or each of the several crypto assets to which the crypto-asset white paper relates, where available',
                 requirement:
-                  'The value of "B.15 Digital token identifier code used to uniquely identify the crypto-asset or each of the several crypto assets to which the white paper relates, where availlable" must be provided.',
+                  'The ITS asks for this only where a DTI is available, so the form does not require it. ESMA validation rule B15PresenceRule nevertheless expects it in every Table 3 white paper: if it is empty, the export dialog warns you that the file will fail that rule. Without it, B.1, B.2 and E.1 are required.',
               },
               {
                 id: 'art.92',
@@ -859,11 +1087,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:AssetreferencedTokenFunctionallyFungibleGroupDigitalTokenIdentifier',
-                required: true,
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
+                required: false,
                 description:
                   'Code used to uniquely identify the functionally fungible group to which the digital asset belongs (i.e., common to each of the several assets to which the white paper relates, i.e. Code used to identify the white paper ISO 24165 DTI of type = 3 (i.e., functionally fungible group), where available',
                 requirement:
-                  'The value of "B.16 Functionally fungible group digital token identifier, where available" must be provided.',
+                  'The ITS asks for this only where a functionally fungible group DTI is available, so the form does not require it. ESMA validation rule B16PresenceRule nevertheless expects it in every Table 3 white paper: if it is empty, the export dialog warns you that the file will fail that rule.',
               },
               {
                 id: 'art.93',
@@ -871,12 +1101,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.17 Personal data flag',
                 type: 'boolean',
                 qname: 'mica:AssetreferencedTokenPersonalDataFlagIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Flag indicating if the submitted white paper contains personal data',
                 requirement:
                   'The value of "B.17 Personal data flag" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.94',
@@ -884,12 +1115,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.18 LEI eligibility',
                 type: 'boolean',
                 qname: 'mica:LEIEligibilityIndicatorForAssetreferencedToken',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication that the issuer is eligible for a Legal Entity Identifier',
                 requirement:
                   'The value of "B.18 LEI eligibility" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.95',
@@ -897,6 +1129,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.19 Home member state',
                 type: 'enumeration',
                 qname: 'mica:AssetreferencedTokenHomeMemberState',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Home Member State as defined in Article 3(1), point (33), of Regulation (EU) 2023/1114',
@@ -907,9 +1141,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
               {
                 id: 'art.96',
                 row: 96,
-                label: 'B.20 Host member states #1',
+                label: 'B.20 Host member states',
                 type: 'enumerationSet',
                 qname: 'mica:AssetreferencedTokenHostMemberStates',
+                dataType: 'enum2:enumerationSetItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Host Member State as defined in Article 3(1), point (34), of Regulation (EU) 2023/1114',
@@ -935,6 +1171,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'enumeration',
                 qname:
                   'mica:PublicOfferingOrAdmissionToTradingForAssetreferencedToken',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the crypto-asset white paper concerns an offer to the public of the asset-referenced token or its admission to trading',
@@ -954,12 +1192,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'monetary',
                 qname:
                   'mica:FundraisingTargetForAssetreferencedTokenExpressedInCurrency',
+                dataType: 'xbrli:monetaryItemType',
+                periodType: 'duration',
                 required: false,
                 optionSet: 'CurrencyCode',
                 defaultUnit: 'EUR',
                 unitRef: 'iso4217:EUR',
-                decimals: 'INF',
-                scale: '0',
+                scale: 0,
               },
               {
                 id: 'art.102',
@@ -968,10 +1207,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'decimal',
                 qname:
                   'mica:FundraisingTargetForAssetreferencedTokenExpressedInUnits',
+                dataType: 'xbrli:decimalItemType',
+                periodType: 'duration',
                 required: false,
                 unitRef: 'xbrli:pure',
-                decimals: 'INF',
-                scale: '0',
+                scale: 0,
               },
               {
                 id: 'art.103',
@@ -980,6 +1220,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:FundraisingTargetForAssetreferencedTokenExpressedInUnitsDigitalTokenIdentifier',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
               },
             ],
@@ -994,12 +1236,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'monetary',
                 qname:
                   'mica:MinimumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInCurrency',
+                dataType: 'xbrli:monetaryItemType',
+                periodType: 'duration',
                 required: false,
                 optionSet: 'CurrencyCode',
                 defaultUnit: 'EUR',
                 unitRef: 'iso4217:EUR',
-                decimals: 'INF',
-                scale: '0',
+                scale: 0,
               },
               {
                 id: 'art.106',
@@ -1008,10 +1251,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'decimal',
                 qname:
                   'mica:MinimumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInUnits',
+                dataType: 'xbrli:decimalItemType',
+                periodType: 'duration',
                 required: false,
                 unitRef: 'xbrli:pure',
-                decimals: 'INF',
-                scale: '0',
+                scale: 0,
               },
               {
                 id: 'art.107',
@@ -1020,6 +1264,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:MinimumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInUnitsDigitalTokenIdentifier',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
               },
             ],
@@ -1034,12 +1280,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'monetary',
                 qname:
                   'mica:MaximumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInCurrency',
+                dataType: 'xbrli:monetaryItemType',
+                periodType: 'duration',
                 required: false,
                 optionSet: 'CurrencyCode',
                 defaultUnit: 'EUR',
                 unitRef: 'iso4217:EUR',
-                decimals: 'INF',
-                scale: '0',
+                scale: 0,
               },
               {
                 id: 'art.110',
@@ -1048,10 +1295,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'decimal',
                 qname:
                   'mica:MaximumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInUnits',
+                dataType: 'xbrli:decimalItemType',
+                periodType: 'duration',
                 required: false,
                 unitRef: 'xbrli:pure',
-                decimals: 'INF',
-                scale: '0',
+                scale: 0,
               },
               {
                 id: 'art.111',
@@ -1060,8 +1308,14 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:MaximumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInUnitsDigitalTokenIdentifier',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
               },
+            ],
+          },
+          {
+            fields: [
               {
                 id: 'art.112',
                 row: 112,
@@ -1069,20 +1323,23 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:OversubscriptionAcceptanceForAssetreferencedTokenIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Indication whether oversubscriptions are accepted',
                 requirement:
                   'If "C.1 Public offering or admission to trading" is set with \'OTPC\' value, then "C.5 Oversubscription acceptance" must be provided with a fact value.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.113',
                 row: 113,
                 label: 'C.6 Oversubscription allocation',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:OversubscriptionAllocationForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where oversubscriptions are accepted, description of how they are allocated',
@@ -1095,12 +1352,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.7 Token offering or trading quantity',
                 type: 'integer',
                 qname: 'mica:AssetreferencedTokenOfferingOrTradingQuantity',
+                dataType: 'xbrli:integerItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, the total number of units of the asset-referenced token to be offered or admitted to trading',
                 unitRef: 'xbrli:pure',
-                decimals: '0',
-                scale: '0',
+                scale: 0,
               },
               {
                 id: 'art.115',
@@ -1108,6 +1366,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.8 Targeted holders',
                 type: 'enumeration',
                 qname: 'mica:TargetedHoldersForAssetreferencedToken',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Indication of the prospective holders targeted by the offer to the public of the asset-referenced token or admission of such asset-referenced token to trading',
@@ -1119,9 +1379,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.116',
                 row: 116,
                 label: 'C.9 Holders restrictions',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:HoldersRestrictionsForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Indication of any restriction as regards the type of holders for the asset-referenced token',
@@ -1134,6 +1396,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.10 Reimbursement notice',
                 type: 'booleanTrue',
                 qname: 'mica:ReimbursementNoticeForAssetreferencedTokenOffer',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   '‘Purchasers participating in the offer to the public of this asset-referenced token will be able to be reimbursed if the minimum target subscription goal is not reached at the end of the offer to the public, if they exercise the right to withdrawal provided for in Article 13 of Regulation (EU) 2023/1114 of the European Parliament and of the Council or if the offer is cancelled’',
@@ -1141,15 +1405,16 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'If "C.1 Public offering or admission to trading" is set with \'OTPC\' value, then "C.10 Reimbursement notice" must be provided with a fact value.',
                 fixedValue:
                   'Purchasers participating in the offer to the public of this asset-referenced token will be able to be reimbursed if the minimum target subscription goal is not reached at the end of the offer to the public, if they exercise the right to withdrawal provided for in Article 13 of Regulation (EU) 2023/1114 of the European Parliament and of the Council or if the offer is cancelled',
-                unitRef: 'true',
               },
               {
                 id: 'art.118',
                 row: 118,
                 label: 'C.11 Refund timeline',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:RefundTimelineForAssetreferencedTokenOfferExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Expected timeline of when such refunds will be completed',
@@ -1162,6 +1427,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.12 Explicit consequences',
                 type: 'textBlock',
                 qname: 'mica:InformationAboutOfExplicitConsequencesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Description of the consequences of exceeding a maximum target subscription goal',
@@ -1174,6 +1441,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.13 Offer phases',
                 type: 'textBlock',
                 qname: 'mica:InformationAboutOfferPhasesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Information about the various phases of the offer to the public of the asset-referenced token',
@@ -1187,6 +1456,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DisclosureOfEarlyPurchaseDiscountForAssetreferencedTokenOfferExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Information on discounted purchase price for early purchasers of the asset-referenced token (pre-public sales) and in the case of discounted purchase price for some purchasers, an explanation as to why the purchase prices may be different and a description of the impact on the other investors',
@@ -1200,11 +1471,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:TimelimitedOfferForAssetreferencedTokenOfferIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'instant',
                 required: false,
                 description: 'Indication whether the offer is time-limited',
                 requirement:
                   'If "C.1 Public offering or admission to trading" is set with \'OTPC\' value, then "C.15 Time-limited offer" should be provided with a fact value.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.123',
@@ -1213,6 +1485,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'date',
                 qname:
                   'mica:SubscriptionPeriodBeginningForAssetreferencedTokenOffer',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: false,
                 description:
                   'For time-limited offers, the beginning of the subscription period during which the offer to the public is open',
@@ -1225,6 +1499,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.17 Subscription period end',
                 type: 'date',
                 qname: 'mica:SubscriptionPeriodEndForAssetreferencedTokenOffer',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: false,
                 description:
                   'For time-limited offers, the end of the subscription period during which the offer to the public is open',
@@ -1238,6 +1514,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutAssetreferencedTokenPurchaseOrRedemptionPaymentExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Methods of payment to purchase and to redeem the asset-referenced token offered',
@@ -1248,8 +1526,10 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.126',
                 row: 126,
                 label: 'C.19 Token transfer',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:AssetreferencedTokenTransferExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Information on the method and time schedule of transferring the purchased asset-referenced token to the holders',
@@ -1263,6 +1543,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:AssetreferencedTokenPurchasersTechnicalRequirementsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Information about technical requirements that the purchaser is required to fulfil to hold the asset-referenced token',
@@ -1281,6 +1563,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:NameOfOtherTokenServiceProviderForAssetreferencedToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, the name of the crypto-asset service provider in charge of the placing of asset-referenced tokens',
@@ -1294,6 +1578,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'lei',
                 qname:
                   'mica:OtherTokenServiceProviderIdentifierForAssetreferencedToken',
+                dataType: 'lei:leiItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'The legal entity identifier of the crypto-asset service provider in charge of the placing of asset-referenced tokens',
@@ -1306,6 +1592,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.23 Placement form',
                 type: 'enumeration',
                 qname: 'mica:PlacementFormForAssetreferencedToken',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, the form of such placement (with or without a firm commitment basis)',
@@ -1324,6 +1612,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.24 Trading platforms name',
                 type: 'text',
                 qname: 'mica:TradingPlatformsNameForAssetreferencedToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, the name of the trading platforms for crypto-assets where admission to trading is sought',
@@ -1337,6 +1627,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:TradingPlatformsIdentifierCodeForAssetreferencedToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Segment MIC for the trading platform operated by the CASP, where available, otherwise operating MIC.',
@@ -1347,9 +1639,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.135',
                 row: 135,
                 label: 'C.26 Trading platforms access',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:TradingPlatformsAccessForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, information about how investors can access such trading platforms',
@@ -1360,8 +1654,10 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.136',
                 row: 136,
                 label: 'C.27 Involved costs',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:InvolvedCostsForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, information about the costs involved for accessing the trading platform for investors',
@@ -1375,20 +1671,23 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfOfferexpensesForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Expenses related to the offer to the public of the asset-referenced token, in an official currency or any other crypto-assets. If more than one type of expense, expenses should be presented in a tabular format.',
                 requirement:
                   'If "C.1 Public offering or admission to trading" is set with \'ATTR\' value, then "C.28 Offer expenses" must be provided with a fact value.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.138',
                 row: 138,
                 label: 'C.29 Conflicts of interest',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:InformationAboutPotentialConflictsOfInterestForAssetreferencedTokenOfferExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Potential conflicts of interest of the persons involved in the offer to the public or admission to trading, arising in relation to the offer or admission to trading',
@@ -1402,6 +1701,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:ApplicableLawForAssetreferencedTokenOfferExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'The law applicable to the offer to the public of the asset-referenced token',
@@ -1415,6 +1716,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:CompetentCourtForAssetreferencedTokenOfferExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description: 'Competent court',
                 requirement:
@@ -1441,6 +1744,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfAssetreferencedTokenFunctionalitiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the functionality of the asset-referenced token being offered or admitted to trading',
@@ -1453,6 +1758,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.2 Planned functional use',
                 type: 'date',
                 qname: 'mica:PlannedFunctionalUse',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: true,
                 description:
                   'Information about when the functionalities are planned to apply',
@@ -1466,6 +1773,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutPurchasersRightsAndObligationsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the rights and obligations, if any, of the purchaser',
@@ -1479,6 +1788,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutRightsExerciseProcedureExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the procedure and conditions for the exercise of those rights',
@@ -1493,6 +1804,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutRightsAndObligationsModificationConditionsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the conditions under which the rights and obligations may be modified',
@@ -1506,6 +1819,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutFuturePublicOffersForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, information on the future offers to the public of the asset-referenced token by the issuer',
@@ -1516,12 +1831,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.7 Issuer retained units',
                 type: 'integer',
                 qname: 'mica:IssuerRetainedUnits',
+                dataType: 'xbrli:integerItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, information on the number of units of the asset-referenced token retained by the issuer itself',
                 unitRef: 'xbrli:pure',
-                decimals: '0',
-                scale: '0',
+                scale: 0,
               },
               {
                 id: 'art.149',
@@ -1530,20 +1846,23 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:NontradingRequestIndicatorRelatedToAssetreferencedToken',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether an admission to trading is sought',
                 requirement:
                   'The value of "D.8 Non-trading request" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.150',
                 row: 150,
                 label: 'D.9 Token purchase or sale modalities',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:AssetreferencedTokenPurchaseOrSaleModalitiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where an admission to trading is not sought, information on how and where the asset-referenced token can be purchased or sold after the offer to the public',
@@ -1554,9 +1873,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.151',
                 row: 151,
                 label: 'D.10 Token transfer restrictions',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:AssetreferencedTokenTransferRestrictionsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Any restrictions on the transferability of the asset-referenced token that is being offered or admitted to trading',
@@ -1570,20 +1891,23 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:SupplyAdjustmentProtocolsIndicatorForAssetReferencedToken',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the asset-referenced token has protocols for the increase or decrease of their supply in response to changes in demand',
                 requirement:
                   'The value of "D.11 Supply adjustment protocols" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.153',
                 row: 153,
                 label: 'D.12 Supply adjustment mechanisms',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:SupplyAdjustmentMechanismsForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where the asset-referenced token has protocols for the increase or decrease of their supply in response to changes in demand, a description of the functioning of such protocols',
@@ -1602,12 +1926,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:AssetreferencedTokenValuesProtectionSchemesIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the asset-referenced token has a protection scheme protecting the value of the asset-referenced token',
                 requirement:
                   'The value of "D.13 Token value protection schemes" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.156',
@@ -1616,6 +1941,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfAssetreferencedTokenValuesProtectionSchemesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where yes in the field D.13, a description of the protection schemes protecting the value of the asset-referenced token',
@@ -1628,12 +1955,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.15 Compensation schemes',
                 type: 'boolean',
                 qname: 'mica:AssetreferencedTokenCompensationSchemesIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the asset-referenced token has a compensation scheme',
                 requirement:
                   'The value of "D.15 Token compensation schemes" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.158',
@@ -1642,6 +1970,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfAssetreferencedTokenCompensationSchemesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where yes in the field D.15, a description of compensation schemes',
@@ -1654,6 +1984,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.17 Nature and enforceability of rights',
                 type: 'textBlock',
                 qname: 'mica:NatureAndEnforceabilityOfRightsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Information on the nature and enforceability of rights, including permanent rights of redemption and any claims that holders and any legal or natural person as referred to in Article 39(2) of Regulation (EU) 2023/1114, may have against the issuer, including information on how such rights will be treated in the case of insolvency procedures and whether different rights are allocated to different holders and the non-discriminatory reasons for such different treatment',
@@ -1666,6 +1998,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.18 Referenced assets description',
                 type: 'textBlock',
                 qname: 'mica:ReferencedAssetsDescriptionExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Detailed description of the claim that the asset-referenced token represents for holders, including a description of each referenced asset including the ISIN code where available and specified proportions of each of those assets',
@@ -1676,8 +2010,10 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.161',
                 row: 161,
                 label: 'D.19 Referenced assets proportions',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:ReferencedAssetsProportionsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of the amount of the claim and the reserve of asset',
@@ -1688,8 +2024,10 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.162',
                 row: 162,
                 label: 'D.20 Value-claim-reserve interrelation',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:ValueclaimreserveInterrelationExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Relation between the value of the referenced assets and the amount of the claim and the reserve of assets',
@@ -1700,8 +2038,10 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.163',
                 row: 163,
                 label: 'D.21 Transparent claim valuation',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:TransparentClaimValuationExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description how a fair and transparent valuation of components of the claim is undertaken, which identifies, where relevant, independent parties',
@@ -1716,6 +2056,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:OtherDetailsAboutClaimAssetReferencedTokenRepresentsOverReferencedAssetsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Additional details describing the claim that the asset-referenced token represents for the holders',
@@ -1724,8 +2066,10 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.165',
                 row: 165,
                 label: 'D.23 Liquidity arrangements',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:InformationAboutLiquidityArrangementsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, information on the arrangements put in place by the issuer to ensure the liquidity of the asset-referenced token',
@@ -1736,8 +2080,10 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.166',
                 row: 166,
                 label: 'D.24 Liquidity providers',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:InformationAboutLiquidityProvidersExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, the name of the entities in charge of ensuring liquidity',
@@ -1748,6 +2094,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.25 Complaint submission contact',
                 type: 'text',
                 qname: 'mica:ComplaintSubmissionContactForAssetreferencedToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Contact details for submitting complaints',
                 requirement:
@@ -1760,6 +2108,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutComplaintsHandlingProceduresForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of the complaints-handling procedures',
@@ -1773,6 +2123,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutDisputeResolutionMechanismForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of any dispute resolution mechanism or redress procedure established by the issuer of the asset-referenced token',
@@ -1786,6 +2138,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutHolderRightsInDefaultOrInsolvencyExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the rights of the holders when the issuer is not able to fulfil its obligations, including in insolvency',
@@ -1799,6 +2153,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutRightsInRecoveryPlanImplementationExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the rights in the context of the implementation of the recovery plan',
@@ -1812,6 +2168,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutRightsInRedemptionPlanImplementationExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the rights in the context of the implementation of the redemption plan',
@@ -1824,6 +2182,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.31 Redemption form',
                 type: 'textBlock',
                 qname: 'mica:InformationAboutRedemptionFormExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Detailed information on how the asset-referenced token is redeemed',
@@ -1836,12 +2196,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.32 Redemption form options',
                 type: 'boolean',
                 qname: 'mica:RedemptionFormOptionsIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'instant',
                 required: true,
                 description:
                   'Indication whether the holder will be able to choose the form of redemption',
                 requirement:
                   'The value of "D.32 Redemption form options" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.175',
@@ -1849,19 +2210,22 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.33 Transference form options',
                 type: 'boolean',
                 qname: 'mica:TransferenceFormOptionsIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the holder will be able to choose the form of transference',
                 requirement:
                   'The value of "D.33 Transference form options" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.176',
                 row: 176,
                 label: 'D.34 Form of transference',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:InformationAboutFormOfTransferenceExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description: 'Form of transference',
                 requirement:
@@ -1873,6 +2237,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.35 Redemption currency',
                 type: 'enumeration',
                 qname: 'mica:RedemptionCurrency',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'instant',
                 required: true,
                 description: 'The official currency of redemption',
                 requirement:
@@ -1885,6 +2251,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.36 Applicable law',
                 type: 'textBlock',
                 qname: 'mica:ApplicableLawForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'The law applicable to the asset-referenced token',
                 requirement:
@@ -1896,6 +2264,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.37 Competent court',
                 type: 'textBlock',
                 qname: 'mica:CompetentCourtForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Competent court',
                 requirement:
@@ -1917,9 +2287,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.181',
                 row: 181,
                 label: 'E.1 Distributed ledger technology',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:DistributedLedgerTechnologyForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Fill in the field only if a DTI is not provided in field B.15\nInformation on the distributed ledger technology',
@@ -1933,6 +2305,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:ProtocolsAndTechnicalStandardsForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Information on the protocols and technical standards used, allowing for the holding, storing and transfer of the asset-referenced token',
@@ -1946,6 +2320,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutTechnologyUsedForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Other information on the technology used allowing for the holding, storing and transfer of asset-referenced tokens, if relevant',
@@ -1956,9 +2332,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.184',
                 row: 184,
                 label: 'E.4 Consensus mechanism',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:ConsensusMechanismForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description: 'The consensus mechanism, where applicable',
               },
@@ -1966,9 +2344,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.185',
                 row: 185,
                 label: 'E.5 Incentive mechanisms and applicable fees',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:IncentiveMechanismsAndApplicableFeesForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Incentive mechanisms to secure transactions and any fees applicable',
@@ -1982,12 +2362,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:UseOfDistributedLedgerTechnologyForAssetreferencedTokenIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the asset-referenced tokens are issued, transferred and stored using distributed ledger technology that is operated by the issuer or a third-party acting on the issuer’s behalf',
                 requirement:
                   'The value of "E.6 Use of distributed ledger technology" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.187',
@@ -1996,6 +2377,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfDLTFunctionalityForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'If the DLT is operated by the issuer or a third party acting on the issuer’s behalf, a detailed description of the functioning of such distributed ledger technology',
@@ -2013,11 +2396,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'E.8 Audit',
                 type: 'boolean',
                 qname: 'mica:AuditIndicatorForAssetreferencedToken',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether an audit of the technology used was conducted',
                 requirement: 'The value of "E.8 Audit" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.190',
@@ -2025,6 +2409,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'E.9 Audit outcome',
                 type: 'textBlock',
                 qname: 'mica:AuditOutcomeForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'If an audit was conducted, information on the outcome of the audit of the technology used',
@@ -2050,6 +2436,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfRisksRelatedToAssetReserveExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'The risks related to the reserve of assets, when the issuer is not able to fulfil its obligations',
@@ -2062,6 +2450,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'F.2 Issuer-related risks',
                 type: 'textBlock',
                 qname: 'mica:DescriptionOfIssuerrelatedRisksExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the risks associated with the issuer of the asset-referenced token',
@@ -2074,6 +2464,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'F.3 Offer-related risks',
                 type: 'textBlock',
                 qname: 'mica:DescriptionOfOfferrelatedRisksExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the risks associated with the offer to the public of the asset-referenced token or its admission to trading',
@@ -2086,6 +2478,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'F.4 Token-related risks',
                 type: 'textBlock',
                 qname: 'mica:DescriptionOfTokenrelatedRisksExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of the risks associated with the asset-referenced token, in particular with regard to the asset referenced',
@@ -2100,6 +2494,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfRisksRelatedToOperationalisationOfAssetreferencedTokenProjectExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the risks associated with the operationalisation of the asset-referenced token project',
@@ -2112,6 +2508,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'F.6 Technology-related risks',
                 type: 'textBlock',
                 qname: 'mica:DescriptionOfTechnologyrelatedRisksExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of the risks associated with the technology used',
@@ -2122,9 +2520,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.198',
                 row: 198,
                 label: 'F.7 Mitigation measures',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:MitigationMeasuresForTechnologyRiskForAssetreferencedTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Mitigation measures of the risks associated with the technology used, if any',
@@ -2147,6 +2547,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'G.1 Value alignment mechanism',
                 type: 'textBlock',
                 qname: 'mica:ValueAlignmentMechanismExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Detailed description of the mechanism aimed at aligning the value of the reserve of assets with the claim associated with the asset-referenced token, including legal and technical aspects',
@@ -2159,6 +2561,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'G.2 Asset reserve description',
                 type: 'textBlock',
                 qname: 'mica:AssetReserveDescriptionExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Detailed description of the reserve of assets and their composition',
@@ -2171,6 +2575,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'G.3 Token issuance and redemption mechanisms',
                 type: 'textBlock',
                 qname: 'mica:TokenIssuanceAndRedemptionMechanismsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the mechanisms through which asset-referenced tokens are issued and redeemed',
@@ -2183,12 +2589,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'G.4 Investment of reserve of assets',
                 type: 'boolean',
                 qname: 'mica:InvestmentOfReserveOfAssetsIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Information on whether a part of the reserve assets are invested',
                 requirement:
                   'The value of "G.4 Investment of reserve of assets" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'art.204',
@@ -2197,6 +2604,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfReserveAssetInvestmentPolicyExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'If a part of the reserve assets are invested, a description of the investment policy for the reserve assets',
@@ -2210,6 +2619,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfReserveAssetCustodyArrangementsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of the custody arrangements for the reserve assets, including their segregation',
@@ -2227,6 +2638,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'G.7 Custodian service providers',
                 type: 'textBlock',
                 qname: 'mica:CustodianServiceProvidersExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Name of crypto-asset service providers providing custody and administration of crypto-assets on behalf of clients, credit institutions, or investment firms appointed as custodians of the reserve assets',
@@ -2239,6 +2652,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'G.8 Custodian service providers',
                 type: 'lei',
                 qname: 'mica:CustodianServiceProvidersIdentification',
+                dataType: 'lei:leiItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'LEI of the CASP providing custody and administration of crypto-assets on behalf of clients, credit institutions, or investment firms appointed as custodians of the reserve assets',
@@ -2255,6 +2670,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
           'Part H - Information on the sustainability indicators in relation to adverse impact on the climate and other environment-related adverse impacts',
         shortLabel: 'Part H',
         description: 'Environmental and sustainability indicators',
+        blockTag: {
+          qname:
+            'mica:InformationOnAdverseImpactsOnClimateAndOtherEnvironmentrelatedAdverseImpactsForAssetreferencedTokenExplanatory',
+          label:
+            'H.1 Adverse impacts on climate and other environment-related adverse impacts',
+        },
         groups: [
           {
             // Heading only: the S.1 et seqq. fields are the input.
@@ -2268,9 +2689,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.1 Name',
                 type: 'text',
                 qname: 'mica:Name',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description:
-                  'Name reported in Annex II to Commission Implementing Regulation (EU) 2024/2984 (1), Table 2, fields A.1, B.2 or C.1, Table 3, field A.1, or Table 4, or name of the crypto-asset service provider',
+                  'Name reported in Annex II to Commission Implementing Regulation (EU) 2024/2984, Table 2, fields A.1, B.2 or C.1, Table 3, field A.1, or Table 4, or name of the crypto-asset service provider',
                 requirement: 'The value of "S.1 Name" must be provided.',
               },
               {
@@ -2279,9 +2702,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.2 Relevant legal entity identifier',
                 type: 'text',
                 qname: 'mica:RelevantLegalEntityIdentifier',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description:
-                  'Identifier referred to in Annex II to Implementing Regulation (EU) 2024/2984, Table 2, fields A.6 or A.7, B.7 or B.8 or C.6 or C.7, Table 3, fields A.7 and A.8 or Table 4, fields A.7 and A.8 or identifier of the crypto-asset service provider referred to in Article 1 of Commission Delegated Regulation (EU) 2025/305 (2)',
+                  'Identifier referred to in Annex II to Implementing Regulation (EU) 2024/2984, Table 2, fields A.6 or A.7, B.7 or B.8 or C.6 or C.7, Table 3, fields A.7 and A.8 or Table 4, fields A.7 and A.8 or identifier of the crypto-asset service provider referred to in Article 1 of Commission Delegated Regulation (EU) 2025/305',
                 requirement:
                   'The value of "S.2 Relevant legal entity identifier" must be provided.',
               },
@@ -2291,6 +2716,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.3 Name of the crypto-asset',
                 type: 'text',
                 qname: 'mica:NameOfCryptoAssetSustainability',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Name of the crypto-asset, as reported in Annex II to Implementing Regulation (EU) 2024/2984, Table 2, field D.2, Table 3, field B.1, or Table 4, field B.1 where relevant',
@@ -2301,8 +2728,10 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.216',
                 row: 216,
                 label: 'S.4 Consensus mechanism',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:ConsensusMechanismSustainabilityExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'The consensus mechanism, as reported in Annex II to Implementing Regulation (EU) 2024/2984, Table 2, field H.4, Table 3, field E.4, or Table 4, field E.5, where relevant, including the information referred to in Article 6(1), point (b), of this Regulation.',
@@ -2313,9 +2742,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'art.217',
                 row: 217,
                 label: 'S.5 Incentive mechanisms and applicable fees',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:IncentiveMechanismsAndApplicableFeesSustainabilityExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Incentive mechanisms to secure transactions and any fees applicable, as reported in Annex II to Implementing Regulation (EU) 2024/2984, Table 2, field H.5, Table 3, field E.5 or Table 4, field E.6, where relevant.\nFor persons drawing up a crypto-asset white paper pursuant to Articles 6, 19 or 51 of Regulation (EU) 2023/1114, the information may be provided by including a cross-reference to the aforementioned fields.',
@@ -2330,6 +2761,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'date',
                 qname:
                   'mica:BeginningOfPeriodToWhichDisclosedInformationRelates',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: true,
                 description:
                   'Start date of the period covered by the disclosed information',
@@ -2343,6 +2776,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'S.7 End of period to which disclosed information relates',
                 type: 'date',
                 qname: 'mica:EndOfPeriodToWhichDisclosedInformationRelates',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: true,
                 description:
                   'End date of the period covered by the disclosed information',
@@ -2360,14 +2795,15 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.8 Energy consumption',
                 type: 'energy',
                 qname: 'mica:EnergyConsumption',
+                dataType: 'dtr-types:energyItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Total amount of energy used for the validation of transactions and the maintenance of the integrity of the distributed ledger, expressed in kilowatt-hours per calendar year',
                 requirement:
                   'The value of "S.8 Energy consumption" must be provided.',
                 unitRef: 'utr:kWh',
-                decimals: 2,
-                scale: 3,
+                scale: 0,
               },
             ],
           },
@@ -2381,6 +2817,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfEnergyConsumptionSourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Sources and methodologies used in relation to the information reported in field S.8',
@@ -2398,11 +2836,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.10 Renewable energy consumption',
                 type: 'percent',
                 qname: 'mica:RenewableEnergyConsumptionPercentage',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Share of energy from renewable sources, used for the validation of transactions and the maintenance of the integrity of the distributed ledger, expressed as a percentage of the total amount of energy used per calendar year',
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
               {
@@ -2411,12 +2850,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.11 Energy intensity',
                 type: 'energy',
                 qname: 'mica:EnergyIntensity',
+                dataType: 'dtr-types:energyItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Average amount of energy used per validated transaction',
                 unitRef: 'utr:kWh',
-                decimals: 2,
-                scale: 3,
+                scale: 0,
               },
               {
                 id: 'art.228',
@@ -2424,11 +2864,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.12 Scope 1 DLT GHG emissions - controlled',
                 type: 'ghgEmissions',
                 qname: 'mica:Scope1DLTGHGEmissionsControlled',
+                dataType: 'dtr-types:ghgEmissionsItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Scope 1 GHG emissions per calendar year for the validation of transactions and the maintenance of the integrity of the distributed ledger',
                 unitRef: 'utr:tCO2e',
-                decimals: 0,
                 scale: 0,
               },
               {
@@ -2437,11 +2878,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.13 Scope 2 DLT GHG emissions - purchased',
                 type: 'ghgEmissions',
                 qname: 'mica:Scope2DLTGHGEmissionsPurchased',
+                dataType: 'dtr-types:ghgEmissionsItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Scope 2 GHG emissions, expressed in tCO2e per calendar year for the validation of transactions and the maintenance of the integrity of the distributed ledger',
                 unitRef: 'utr:tCO2e',
-                decimals: 0,
                 scale: 0,
               },
               {
@@ -2450,12 +2892,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.14 GHG intensity',
                 type: 'ghgEmissions',
                 qname: 'mica:GHGIntensity',
+                dataType: 'dtr-types:ghgEmissionsItemType',
+                periodType: 'duration',
                 required: false,
                 description:
-                  'Average GHG emissions (scope 1 and scope 2) per validated transaction',
+                  'Average GHG emissions (scope 1 and scope 2) per validated transaction, in kilograms of CO2 equivalent (kgCO2e) per transaction',
                 unitRef: 'utr:tCO2e',
-                decimals: 0,
-                scale: 0,
+                scale: -3,
               },
             ],
           },
@@ -2469,6 +2912,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfKeyEnergySourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.10 and S.11',
@@ -2480,6 +2925,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfKeyGHGSourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.12, S.13 and S.14',
@@ -2492,14 +2939,15 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
               {
                 id: 'art.236',
                 row: 236,
-                label: 'S. 17 Energy mix',
+                label: 'S.17 Energy mix',
                 type: 'percent',
                 qname: 'mica:EnergyMixPercentage',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Description of the relative contributions of each different primary energy source used for the validation of transactions and the maintenance of the integrity of the distributed ledger, expressed as percentages',
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
             ],
@@ -2513,10 +2961,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Energy use reduction target (absolute value)',
                 type: 'energy',
                 qname: 'mica:EnergyUseReductionTargetAbsoluteValue',
+                dataType: 'dtr-types:energyItemType',
+                periodType: 'duration',
                 required: false,
                 unitRef: 'utr:kWh',
-                decimals: 2,
-                scale: 3,
+                scale: 0,
               },
               {
                 id: 'art.239',
@@ -2524,22 +2973,28 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Energy use reduction target (percentage)',
                 type: 'percent',
                 qname: 'mica:EnergyUseReductionTargetPercentage',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
+            ],
+          },
+          {
+            fields: [
               {
                 id: 'art.240',
                 row: 240,
                 label: 'S.19 Carbon intensity (kgCO2e/kWh)',
                 type: 'decimal',
                 qname: 'mica:CarbonIntensity',
+                dataType: 'xbrli:decimalItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Carbon intensity of the energy used for the validation of transactions and the maintenance of the integrity of the distributed ledger',
                 unitRef: 'xbrli:pure',
-                decimals: 'INF',
                 scale: 0,
               },
               {
@@ -2548,11 +3003,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.20 Scope 3 DLT GHG emissions - value chain',
                 type: 'ghgEmissions',
                 qname: 'mica:Scope3DLTGHGEmissionsValueChain',
+                dataType: 'dtr-types:ghgEmissionsItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Scope 3 GHG emissions for the validation of transactions and the maintenance of the integrity of the distributed ledger per calendar year',
                 unitRef: 'utr:tCO2e',
-                decimals: 0,
                 scale: 0,
               },
               {
@@ -2562,6 +3018,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:GHGEmissionsReductionTargetsOrCommitmentsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'GHG emissions reduction targets or commitments, expressed in terms of absolute or relative reduction in GHG emissions over one calendar year',
@@ -2574,11 +3032,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'mass',
                 qname:
                   'mica:GenerationOfWasteElectricalAndElectronicEquipmentWEEE',
+                dataType: 'dtr-types:massItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Total amount of WEEE generated for the validation of transactions and the maintenance of the integrity of the distributed ledger per calendar year',
                 unitRef: 'utr:t',
-                decimals: 2,
                 scale: 0,
               },
               {
@@ -2587,11 +3046,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.23 Non-recycled WEEE ratio',
                 type: 'percent',
                 qname: 'mica:NonrecycledWEEEratio',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Share of the total amount of WEEE generated for the validation of transactions and the maintenance of the integrity of the distributed ledger, not recycled per calendar year',
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
               {
@@ -2600,11 +3060,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.24 Generation of hazardous waste',
                 type: 'mass',
                 qname: 'mica:GenerationOfHazardousWaste',
+                dataType: 'dtr-types:massItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Total amount of hazardous waste generated for the validation of transactions and the maintenance of the integrity of the distributed ledger per calendar year',
                 unitRef: 'utr:t',
-                decimals: 2,
                 scale: 0,
               },
               {
@@ -2613,11 +3074,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.25 Generation of waste (all types)',
                 type: 'mass',
                 qname: 'mica:GenerationOfWasteAllTypes',
+                dataType: 'dtr-types:massItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Total amount of waste generated by the validation of transactions and the maintenance of the integrity of the distributed ledger',
                 unitRef: 'utr:t',
-                decimals: 2,
                 scale: 0,
               },
               {
@@ -2626,11 +3088,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.26 Non-recycled waste ratio (all types)',
                 type: 'percent',
                 qname: 'mica:NonrecycledWasteRatioAllTypes',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Share of the total amount of waste generated for the validation of transactions and the maintenance of the integrity of the distributed ledger not recycled per calendar year',
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
               {
@@ -2639,12 +3102,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.27 Waste intensity (all types)',
                 type: 'mass',
                 qname: 'mica:WasteIntensityAllTypes',
+                dataType: 'dtr-types:massItemType',
+                periodType: 'duration',
                 required: false,
                 description:
-                  'Total amount of waste generated per transaction validated',
+                  'Total amount of waste generated per transaction validated, in grams (g) per transaction',
                 unitRef: 'utr:t',
-                decimals: 2,
-                scale: 0,
+                scale: -6,
               },
               {
                 id: 'art.249',
@@ -2654,6 +3118,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:WasteReductionTargetsOrCommitmentsAllTypesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Waste reduction targets or commitments, expressed in absolute or relative reduction in waste generation over one calendar year',
@@ -2665,6 +3131,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:ImpactOfUseOfEquipmentOnNaturalResourcesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Description of the impact on natural resources of the production, the use and the disposal of the devices of the DLT network nodes',
@@ -2677,6 +3145,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:NaturalResourcesUseReductionTargetsOrCommitmentsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Natural resources use reduction targets or commitments, expressed in absolute or relative reduction in use of natural resources over one calendar year',
@@ -2687,11 +3157,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.31 Water use',
                 type: 'volume',
                 qname: 'mica:WaterUse',
+                dataType: 'dtr-types:volumeItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Total water consumption linked to the validation of transactions and the maintenance of the integrity of the distributed ledger, expressed in cubic meters',
                 unitRef: 'utr:m3',
-                decimals: 4,
                 scale: 0,
               },
               {
@@ -2700,11 +3171,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.32 Non recycled water ratio',
                 type: 'percent',
                 qname: 'mica:NonRecycledWaterRatio',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Share of the total water consumed not recycled and not reused linked to the validation of transactions and the maintenance of the integrity of the distributed ledger per calendar year, expressed as a percentage',
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
             ],
@@ -2718,6 +3190,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.33 Other energy sources and methodologies',
                 type: 'textBlock',
                 qname: 'mica:OtherEnergySourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.17 and S.18',
@@ -2728,6 +3202,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.34 Other GHG sources and methodologies',
                 type: 'textBlock',
                 qname: 'mica:OtherGHGSourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.19, S.20 and S.21',
@@ -2738,6 +3214,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.35 Waste sources and methodologies',
                 type: 'textBlock',
                 qname: 'mica:WasteSourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.22, S.23, S.24, S.25, S.26, S.27 and S.28',
@@ -2749,6 +3227,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:NaturalResourcesSourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.29, S.30, S.31 and S.32',
@@ -2791,13 +3271,14 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'I.00 Table of content',
                 type: 'booleanTrue',
                 qname: 'mica:TableOfContentForEmoneyTokenWhitePaper',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 hidden: true,
                 description: 'Table of contents',
                 requirement:
                   'The value of "I.00 Table of content" must be provided.',
                 fixedValue: 'true',
-                unitRef: 'true',
               },
               {
                 id: 'emt.8',
@@ -2805,6 +3286,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'I.01 Date of notification',
                 type: 'date',
                 qname: 'mica:DateOfNotificationForEmoneyTokenWhitePaper',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: true,
                 description: 'Date of notification',
                 requirement:
@@ -2818,6 +3301,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'booleanTrue',
                 qname:
                   'mica:StatementOnIssuerResponsibilityForWhitePaperContent',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   '‘This crypto-asset white paper has not been approved by any competent authority in any Member State of the European Union. The issuer of the crypto-asset is solely responsible for the content of this crypto-asset white paper.’',
@@ -2825,7 +3310,6 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'The value of "I.02 Statement in accordance with Article 51(3) of Regulation (EU) 2023/1114" must be provided.',
                 fixedValue:
                   'This crypto-asset white paper has not been approved by any competent authority in any Member State of the European Union. The issuer of the crypto-asset is solely responsible for the content of this crypto-asset white paper.',
-                unitRef: 'true',
               },
               {
                 id: 'emt.10',
@@ -2834,6 +3318,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'I.03 Compliance statement in accordance with Article 51(5) of Regulation (EU) 2023/1114',
                 type: 'booleanTrue',
                 qname: 'mica:ComplianceStatementOnInformationAccuracy',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   '‘This crypto-asset white paper complies with Title IV of Regulation (EU) 2023/1114 of the European Parliament and of the Council and to the best of the knowledge of the management body, the information presented in this crypto-asset white paper is fair, clear and not misleading and the crypto-asset white paper makes no omission likely to affect its import.’',
@@ -2841,7 +3327,6 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'The value of "I.03 Compliance statement in accordance with Article 51(5) of Regulation (EU) 2023/1114" must be provided.',
                 fixedValue:
                   'This crypto-asset white paper complies with Title IV of Regulation (EU) 2023/1114 of the European Parliament and of the Council and to the best of the knowledge of the management body, the information presented in this crypto-asset white paper is fair, clear and not misleading and the crypto-asset white paper makes no omission likely to affect its import.',
-                unitRef: 'true',
               },
               {
                 id: 'emt.11',
@@ -2851,6 +3336,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'booleanTrue',
                 qname:
                   'mica:WarningOnSummaryLimitationsAndOfferConditionsForEmoneyTokenWhitePaper',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   '‘This e-money token is not covered by the investor compensation schemes under Directive 97/9/EC of the European Parliament and of the Council or the deposit guarantee schemes under Directive 2014/49/EU of the European Parliament and of the Council.’',
@@ -2858,7 +3345,6 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'The value of "I.04 Warning in accordance with Article 51(4), points (a) and (b), of Regulation (EU) 2023/1114" must be provided.',
                 fixedValue:
                   'This e-money token is not covered by the investor compensation schemes under Directive 97/9/EC of the European Parliament and of the Council or the deposit guarantee schemes under Directive 2014/49/EU of the European Parliament and of the Council.',
-                unitRef: 'true',
               },
             ],
           },
@@ -2880,6 +3366,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'I.05 Warning in accordance with Article 51(6), second subparagraph of Regulation (EU) 2023/1114',
                 type: 'booleanTrue',
                 qname: 'mica:ClarificationRegardingEmoneyTokenOfferTerms',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   '‘Warning\nThis summary should be read as an introduction to the crypto-asset white paper.\nThe prospective holder should base any decision to purchase this e-money token on the content of the crypto-asset white paper as a whole and not on the summary alone.\nThe offer to the public of this crypto-asset does not constitute an offer or solicitation to purchase financial instruments and that any such offer or solicitation can be made only by means of a prospectus or other offer documents pursuant to the applicable national law.\nThis crypto-asset white paper does not constitute a prospectus as referred to in Regulation (EU) 2017/1129 of the European Parliament and of the Council or any other offer document pursuant to Union or national law.’',
@@ -2887,7 +3375,6 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'The value of "I.05 Warning in accordance with Article 51(6), second subparagraph of Regulation (EU) 2023/1114" must be provided.',
                 fixedValue:
                   'Warning\n\nThis summary should be read as an introduction to the crypto-asset white paper.\n\nThe prospective holder should base any decision to purchase this e-money token on the content of the crypto-asset white paper as a whole and not on the summary alone.\n\nThe offer to the public of this crypto-asset does not constitute an offer or solicitation to purchase financial instruments and that any such offer or solicitation can be made only by means of a prospectus or other offer documents pursuant to the applicable national law.\n\nThis crypto-asset white paper does not constitute a prospectus as referred to in Regulation (EU) 2017/1129 of the European Parliament and of the Council or any other offer document pursuant to Union or national law.',
-                unitRef: 'true',
               },
               {
                 id: 'emt.14',
@@ -2895,6 +3382,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'I.06 Characteristics of the crypto-asset',
                 type: 'textBlock',
                 qname: 'mica:CharacteristicsOfEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A brief, clear and non-technical description of the characteristics of the crypto-assets concerned in order to help prospective holders of the crypto-asset make an informed decision',
@@ -2908,6 +3397,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:RightOfRedemptionForEmoneyTokenWhitePaperExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   '‘The holders of this e-money token have a right of redemption at any time and at par value.’\nDescription of the conditions for such redemption.',
@@ -2922,6 +3413,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:KeyInformationAboutOfferToPublicAndOrAdmissionToTradingForEmoneyTokenWhitePaperExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Key information about the offer to the public of the e-money token or the intended admission to trading of such e-money token.',
@@ -2946,6 +3439,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.1 Statutory name',
                 type: 'text',
                 qname: 'mica:EmoneyTokenIssuersStatutoryName',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Statutory Name',
                 requirement:
@@ -2957,6 +3452,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.2 Trading name',
                 type: 'text',
                 qname: 'mica:EmoneyTokenIssuersTradingName',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Trading Name',
                 requirement:
@@ -2968,6 +3465,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.3 Legal form',
                 type: 'text',
                 qname: 'mica:EmoneyTokenIssuersLegalForm',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Fill in the field only if LEI is not provided in field A.7. Legal form',
@@ -2982,9 +3481,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
               {
                 id: 'emt.22',
                 row: 22,
-                label: 'Registered addess',
+                label: 'Registered address',
                 type: 'text',
                 qname: 'mica:EmoneyTokenIssuersRegisteredAddress',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
               },
               {
@@ -2993,6 +3494,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Country',
                 type: 'enumeration',
                 qname: 'mica:EmoneyTokenIssuersRegisteredCountry',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: false,
                 optionSet: 'Country',
               },
@@ -3002,6 +3505,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Sub-division',
                 type: 'text',
                 qname: 'mica:EmoneyTokenIssuersRegisteredCountrySubdivision',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
               },
             ],
@@ -3015,6 +3520,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Head office',
                 type: 'text',
                 qname: 'mica:EmoneyTokenIssuersHeadOffice',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
               },
               {
@@ -3023,6 +3530,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Country',
                 type: 'enumeration',
                 qname: 'mica:EmoneyTokenIssuersHeadOfficeCountry',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: false,
                 optionSet: 'Country',
               },
@@ -3032,14 +3541,22 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Sub-division',
                 type: 'text',
                 qname: 'mica:EmoneyTokenIssuersHeadOfficeCountrySubdivision',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
               },
+            ],
+          },
+          {
+            fields: [
               {
                 id: 'emt.29',
                 row: 29,
                 label: 'A.6 Registration date',
                 type: 'date',
                 qname: 'mica:EmoneyTokenIssuersRegistrationDate',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Date of the registration',
                 requirement:
@@ -3051,6 +3568,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.7 Legal entity identifier',
                 type: 'lei',
                 qname: 'mica:EmoneyTokenIssuersLegalEntityIdentifier',
+                dataType: 'lei:leiItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Legal entity identifier of the issuer, where available',
@@ -3065,6 +3584,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:EmoneyTokenIssuersAnotherIdentifierRequiredPursuantToApplicableLaw',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'National identifier based on the nationality of the issuer, if required under the applicable national law.\nThis field only applies to entities for which a national identifier is required under applicable national law.',
@@ -3077,6 +3598,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.9 Contact telephone number',
                 type: 'text',
                 qname: 'mica:EmoneyTokenIssuersContactNumber',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description: 'Contact telephone number of the issuer',
                 requirement:
@@ -3088,6 +3611,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.10 E-mail address',
                 type: 'text',
                 qname: 'mica:EmoneyTokenIssuersEmailAddress',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description: 'E-mail address of the issuer',
                 requirement:
@@ -3099,14 +3624,15 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.11 Response time (days)',
                 type: 'integer',
                 qname: 'mica:EmoneyTokenIssuersResponseTimeDays',
+                dataType: 'xbrli:integerItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Period of days within which an investor via that telephone number or email address will receive an answer',
                 requirement:
                   'The value of "A.11 Response time (days)" must be provided.\nThe fact value of "A.11 Response time (days)" must be an integer number bewteen 0 and 999.',
                 unitRef: 'xbrli:pure',
-                decimals: '0',
-                scale: '0',
+                scale: 0,
               },
               {
                 id: 'emt.35',
@@ -3114,6 +3640,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.12 Parent company',
                 type: 'text',
                 qname: 'mica:IdentificationOfEmoneyTokenIssuersParentCompany',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Fill in the field only if an LEI is not provided in field A.7. Where applicable, the name of the parent company',
@@ -3132,6 +3660,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:IdentityOfIssuersManagementBodyMemberForEmoneyToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 dimensions: [
                   {
@@ -3149,6 +3679,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:BusinessAddressOfIssuersManagementBodyMemberForEmoneyToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 dimensions: [
                   {
@@ -3166,6 +3698,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:FunctionOfIssuersManagementBodyMemberForEmoneyToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 dimensions: [
                   {
@@ -3192,6 +3726,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.14 Business activity',
                 type: 'textBlock',
                 qname: 'mica:EmoneyTokenIssuersBusinessActivityExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Business or professional activity of the issuer, including principal activities and principal markets',
@@ -3205,6 +3741,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:ParentCompanyBusinessActivityOfEmoneyTokenIssuerSideExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Business or professional activity of the parent company (if applicable), including principal activities and principal markets',
@@ -3213,9 +3751,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'emt.47',
                 row: 47,
                 label: 'A.16 Conflicts of interest',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:InformationAboutPotentialConflictsOfInterestForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Potential conflicts of interest',
                 requirement:
@@ -3227,12 +3767,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.17 Issuance of other crypto-assets',
                 type: 'boolean',
                 qname: 'mica:IssuanceOfOtherTokenForEmoneyTokenIssuerIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication of whether the issuer of the e-money token also issues other crypto-assets',
                 requirement:
                   'The value of "A.17 Issuance of other crypto-assets" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'emt.49',
@@ -3241,12 +3782,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:ActivitiesRelatedToOtherCryptoassetsIndicatorForEmoneyTokenIssuer',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication of whether the issuer of the e-money token also has activities related to other crypto-assets.',
                 requirement:
                   'The value of "A.18 Activities related to other crypto-assets" must be provided.',
-                optionSet: 'Boolean',
               },
             ],
           },
@@ -3261,12 +3803,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:ConnectionBetweenEmoneyTokenIssuerAndEntityRunningDLTIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication of whether there is any connection between the issuer and the entity running the distributed ledger technology used to issue the crypto-asset, including if the protocols are run or controlled by a person closely connected to the project participants',
                 requirement:
                   'The value of "A.19 Connection between the issuer and entity running DLT" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'emt.52',
@@ -3276,6 +3819,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfConnectionBetweenEmoneyTokenIssuerAndEntityRunningDLTExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of the connection between the issuer and entity running the distributed ledger technology used to issue the crypto-asset, including if the protocols are run or controlled by a person closely connected to the project participants',
@@ -3288,12 +3833,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.21 Newly established',
                 type: 'boolean',
                 qname: 'mica:NewlyEstablishedEmoneyTokenIssuersIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the issuer has been established for the past three years',
                 requirement:
                   'The value of "A.21 Newly established" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'emt.54',
@@ -3302,6 +3848,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutEmoneyTokenIssuersFinancialConditionForPastThreeYearsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Financial condition of the issuer over the past three years.\nThis shall be assessed based on a fair review of the development and performance of the business of the issuer and of its position for each year and interim period for which historical financial information is required, including the causes of material changes.\nThe review shall be a balanced and comprehensive analysis of the development and performance of the business of the issuer and of its position, consistent with the size and complexity of the business.\nThe analysis shall include both financial and, where appropriate, non-financial Key Performance Indicators relevant to the particular business.\nThe analysis shall, where appropriate, include references to, and additional explanations of, amounts reported in the annual financial statements (when available), information regarding unusual or infrequent events or new developments, materially affecting the income from operations and indicate the extent to which income was so affected, information concerning capital resources (both short term and long term) and an explanation of the sources and amounts of and a narrative description of the cash flows.',
@@ -3315,6 +3863,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutEmoneyTokenIssuersFinancialConditionSinceRegistrationExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where the issuer has not been established for the past three years, its financial condition since the date of its registration.\nThis shall be assessed based on a fair review of the development and performance of the business of the issuer and of its position for each year and interim period for which historical financial information is required, including the causes of material changes.\nThe review shall be a balanced and comprehensive analysis of the development and performance of the business of the issuer and of its position, consistent with the size and complexity of the business.\nThe analysis shall include both financial and, where appropriate, non-financial Key Performance Indicators relevant to the particular business.\nThe analysis shall, where appropriate, include references to, and additional explanations of, amounts reported in the annual financial statements (when available), information regarding unusual or infrequent events or new developments, materially affecting the income from operations and indicate the extent to which income was so affected, information concerning capital resources (both short term and long term) and an explanation of the sources and amounts of and a narrative description of the cash flows.',
@@ -3328,19 +3878,22 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:ExemptionFromAuthorisationIndicatorForEmoneyTokenIssuer',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication of whether the issuer of e-money token is exempted from authorisation in accordance with Article 48(4) and (5) of Regulation (EU) 2023/1114',
                 requirement:
                   'The value of "A.24 Exemption from authorisation" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'emt.57',
                 row: 57,
                 label: 'A.25 E-money token authorisation',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:EmoneyTokenAuthorisationExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'If not exempted from authorisation in accordance with Article 48(4) and (5) of Regulation (EU) 2023/1114, details about the authorisation as an issuer of an e-money token',
@@ -3353,6 +3906,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'A.26 Authorisation authority',
                 type: 'enumeration',
                 qname: 'mica:AuthorisationAuthorityForEmoneyTokenIssuer',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Name of the competent authority that granted the authorisation',
@@ -3374,6 +3929,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'lei',
                 qname:
                   'mica:InformationAboutPersonsOtherThanEmoneyTokenIssuerOfferingToPublicOrSeekingAdmissionToTradingOfEmoneyToken',
+                dataType: 'lei:leiItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where different from the issuer, indication of the identity of the person offering to the public or seeking admission to trading of the e-money token',
@@ -3388,6 +3945,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:InformationAboutPersonsOtherThanEmoneyTokenIssuerOfferingToPublicOrSeekingAdmissionToTradingOfEmoneyTokenAnotherIdentifier',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Field to be filled in only if a legal entity identifier is not provided in field A.27\nNational identifier based on the nationality of the person other than the issuer offering to the public or seeking admission to trading of the e-money token, if required under the applicable national law.\nThis field only applies to entities for which a national identifier is required in accordance with applicable national law.',
@@ -3401,6 +3960,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'A.29 Reason for offering to the public or seeking admission to trading of the e-money token',
                 type: 'textBlock',
                 qname: 'mica:ReasonForOfferingEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where the offeror or the person seeking admission to trading is different from the issuer, reason for offering to the public or seeking admission to trading of the e-money token',
@@ -3426,6 +3987,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.1 Name',
                 type: 'text',
                 qname: 'mica:EmoneyTokensName',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Field to be filled in only if a DTI is not provided in field B.12\ne-money token name',
@@ -3438,6 +4001,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.2 Abbreviation',
                 type: 'text',
                 qname: 'mica:EmoneyTokensAbbreviation',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Field to be filled in only if a DTI is not provided in field B.12\ne-token abbreviation',
@@ -3456,6 +4021,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Type of person',
                 type: 'enumeration',
                 qname: 'mica:TypeOfPersonInvolvedInImplementationOfEmoneyToken',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 optionSet: 'TypeOfperson',
                 dimensions: [
@@ -3473,6 +4040,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Name of person',
                 type: 'text',
                 qname: 'mica:NameOfPersonInvolvedInImplementationOfEmoneyToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 dimensions: [
                   {
@@ -3490,6 +4059,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:BusinessAddressOfPersonInvolvedInImplementationOfEmoneyToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 dimensions: [
                   {
@@ -3507,6 +4078,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'enumeration',
                 qname:
                   'mica:DomicileOfCompanyOfPersonInvolvedInImplementationOfEmoneyToken',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 optionSet: 'Country',
                 dimensions: [
@@ -3536,6 +4109,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.4 Type of white paper',
                 type: 'enumeration',
                 qname: 'mica:EmoneyTokenTypeOfWhitePaper',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'The type of white paper notified.',
                 requirement:
@@ -3548,6 +4123,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.5 Type of submission',
                 type: 'enumeration',
                 qname: 'mica:EmoneyTokenTypeOfSubmission',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Type of submission',
                 requirement:
@@ -3561,6 +4138,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfEmoneyTokenCharacteristicsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the characteristics of the e-money token',
@@ -3573,6 +4152,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.7 Website of the issuer',
                 type: 'text',
                 qname: 'mica:EmoneyTokenIssuersWebsite',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Website of the issuer',
                 requirement:
@@ -3585,6 +4166,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'B.8 Starting date of offer to the public or admission to trading',
                 type: 'date',
                 qname: 'mica:EmoneyTokenOfferStartingDate',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: true,
                 description:
                   'Starting date or, if not available at the time of the notification by the competent authority, the intended starting date of offer to the public or admission to trading.',
@@ -3597,6 +4180,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.9 Publication date',
                 type: 'date',
                 qname: 'mica:EmoneyTokenWhitePaperPublicationDate',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: true,
                 description:
                   'Effective or intended publication date of the white paper or of the modified white paper',
@@ -3610,6 +4195,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutOtherServicesProvidedByEmoneyTokenIssuerExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Any other services provided by the issuer not covered by Regulation (EU) 2023/1114, with a reference to the applicable Union or national legal acts regulating those services',
@@ -3623,9 +4210,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:InformationAboutLanguagesUsedInEmoneyTokenWhitePaper',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description:
-                  'Language or languages in which the crypto-asset white paper is drafted\nWhen multiple languages have been used, this field shall be reported as many times as necessary',
+                  'Language or languages in which the crypto-asset white paper is drafted\nWhen multiple languages have been used, this field shall be reported as many times as necessary\nThis tool exports white papers in English only and declares English as the document language, so enter English.',
+                placeholder: 'English',
                 requirement:
                   'The value of "B.11 Language or languages of white papers" must be provided.',
               },
@@ -3636,11 +4226,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'B.12 Digital token identifier code used to uniquely identify the crypto-asset or each of the several crypto assets to which the white paper relates, where available',
                 type: 'text',
                 qname: 'mica:EmoneyTokenDigitalTokenIdentifierCode',
-                required: true,
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
+                required: false,
                 description:
                   'Code used to uniquely identify the crypto-asset or each of the several crypto assets to which the white paper relates, where available',
                 requirement:
-                  'The value of "B.12 Digital token identifier code used to uniquely identify the crypto-asset or each of the several crypto assets to which the white paper relates, where available" must be provided.',
+                  'The ITS asks for this only where a DTI is available, so the form does not require it. ESMA validation rule B12PresenceRule nevertheless expects it in every Table 4 white paper: if it is empty, the export dialog warns you that the file will fail that rule. Without it, B.1, B.2 and E.1 are required.',
               },
               {
                 id: 'emt.87',
@@ -3650,11 +4242,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:EmoneyTokenFunctionallyFungibleGroupDigitalTokenIdentifier',
-                required: true,
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
+                required: false,
                 description:
                   'Code used to uniquely identify the functionally fungible group to which the digital asset belongs (i.e., common to each of the several assets to which the white paper relates, i.e. Code used to identify the white paper ISO 24165 DTI of type = 3 (i.e., functionally fungible group), where available',
                 requirement:
-                  'The value of "B.13 Functionally fungible group digital token identifier, where applicable" must be provided.',
+                  'The ITS asks for this only where a functionally fungible group DTI is available, so the form does not require it. ESMA validation rule B13PresenceRule nevertheless expects it in every Table 4 white paper: if it is empty, the export dialog warns you that the file will fail that rule.',
               },
               {
                 id: 'emt.88',
@@ -3662,12 +4256,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.14 Personal data flag',
                 type: 'boolean',
                 qname: 'mica:EmoneyTokenPersonalDataFlagIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Flag indicating if the submitted white paper contains personal data',
                 requirement:
                   'The value of "B.14 Personal data flag" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'emt.89',
@@ -3675,12 +4270,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.15 LEI eligibility',
                 type: 'boolean',
                 qname: 'mica:LEIEligibilityIndicatorForEmoneyToken',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication that the issuer is eligible for a Legal Entity Identifier',
                 requirement:
                   'The value of "B.15 LEI eligibility" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'emt.90',
@@ -3688,6 +4284,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'B.16 Home member state',
                 type: 'enumeration',
                 qname: 'mica:EmoneyTokenHomeMemberState',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Home Member State as defined in Article 3(1), point 33, of Regulation (EU) 2023/1114',
@@ -3698,9 +4296,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
               {
                 id: 'emt.91',
                 row: 91,
-                label: 'B.17 Host member states #1',
+                label: 'B.17 Host member states',
                 type: 'enumerationSet',
                 qname: 'mica:EmoneyTokenHostMemberStates',
+                dataType: 'enum2:enumerationSetItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Host Member State as defined in Article 3(1), point (34), of Regulation (EU) 2023/1114',
@@ -3725,6 +4325,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.1 Public offering or trading',
                 type: 'enumeration',
                 qname: 'mica:PublicOfferingOrAdmissionToTradingForEmoneyToken',
+                dataType: 'enum2:enumerationItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the crypto-asset white paper concerns an offer to the public of the e-money token or an admission to its trading',
@@ -3738,12 +4340,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.2 Number of units',
                 type: 'integer',
                 qname: 'mica:NumberOfUnits',
+                dataType: 'xbrli:integerItemType',
+                periodType: 'instant',
                 required: false,
                 description:
                   'Where applicable, the total number of units of the e-money token to be offered to the public or admitted to trading',
                 unitRef: 'xbrli:pure',
-                decimals: '0',
-                scale: '0',
+                scale: 0,
               },
             ],
           },
@@ -3756,6 +4359,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.3 Trading platforms name',
                 type: 'text',
                 qname: 'mica:TradingplatformsNameForEmoneyToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where applicable, the name of the trading platforms for crypto-assets where admission to trading is sought',
@@ -3769,6 +4374,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'text',
                 qname:
                   'mica:TradingPlatformsMarketIdentifierCodeForEmoneyToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Segment MIC for the trading platform operated by the CASP, where available, otherwise operating MIC',
@@ -3781,6 +4388,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.5 Applicable law',
                 type: 'textBlock',
                 qname: 'mica:ApplicableLawForEmoneyTokenOfferExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'The law applicable to the offer to the public of the e-money token',
@@ -3793,6 +4402,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'C.6 Competent court',
                 type: 'textBlock',
                 qname: 'mica:CompetentCourtForEmoneyTokenOfferExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description: 'Competent court',
                 requirement:
@@ -3816,9 +4427,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'emt.102',
                 row: 102,
                 label: 'D.1 Holder’s rights and obligations',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:InformationAboutHoldersRightsAndObligationsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A detailed description of the rights and obligations, if any, that the holder of the e-money token has, including the right of redemption at par value as well as the procedure and conditions for the exercise of those rights',
@@ -3830,9 +4443,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 row: 103,
                 label:
                   'D.2 Conditions of modifications of rights and obligations',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:InformationAboutConditionsOfModificationsOfRightsAndObligationsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of the conditions under which the rights and obligations may be modified',
@@ -3845,6 +4460,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.3 Description of the rights of the holders',
                 type: 'textBlock',
                 qname: 'mica:DescriptionOfRightsOfHoldersExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of the rights of the holders when the issuer is not able to fulfil its obligations, including in insolvency',
@@ -3857,6 +4474,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.4 Rights in implementation of recovery plan',
                 type: 'textBlock',
                 qname: 'mica:RightsInImplementationOfRecoveryPlanExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of rights in the context of the implementation of the recovery plan',
@@ -3869,6 +4488,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.5 Rights in implementation of redemption plan',
                 type: 'textBlock',
                 qname: 'mica:RightsInImplementationOfRedemptionPlanExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of the rights in the context of the implementation of the redemption plan',
@@ -3881,6 +4502,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.6 Complaint submission contact',
                 type: 'text',
                 qname: 'mica:ComplaintSubmissionContactForEmoneyToken',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Contact details for submitting complaints',
                 requirement:
@@ -3893,6 +4516,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutComplaintsHandlingProceduresForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of the complaints-handling procedures',
@@ -3906,6 +4531,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutDisputeResolutionMechanismForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of any dispute resolution mechanism or redress procedure established by the issuer of the e-money token',
@@ -3923,12 +4550,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.9 Token value protection schemes',
                 type: 'boolean',
                 qname: 'mica:TokenValueProtectionSchemesIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the crypto-asset has a protection scheme protecting the value of the crypto-asset',
                 requirement:
                   'The value of "D.9 Token value protection schemes" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'emt.112',
@@ -3937,6 +4565,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfTokenValuesProtectionSchemesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where field D.9 is true, a description of protection schemes protecting the value of the crypto-asset and of compensation schemes',
@@ -3949,12 +4579,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.11 Compensation schemes',
                 type: 'boolean',
                 qname: 'mica:CompensationSchemesIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the crypto-asset has a compensation scheme',
                 requirement:
                   'The value of "D.11 Compensation schemes" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'emt.114',
@@ -3962,6 +4593,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.12 Compensation schemes description',
                 type: 'textBlock',
                 qname: 'mica:DescriptionOfCompensationSchemesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Where field D.11 is true, a description of compensation schemes',
@@ -3974,6 +4607,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.13 Applicable law',
                 type: 'textBlock',
                 qname: 'mica:ApplicableLawForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'The law applicable to the e-money token',
                 requirement:
@@ -3985,6 +4620,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'D.14 Competent court',
                 type: 'textBlock',
                 qname: 'mica:CompetentCourtForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description: 'Competent court',
                 requirement:
@@ -4006,9 +4643,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'emt.118',
                 row: 118,
                 label: 'E.1 Distributed ledger technology',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:DistributedLedgerTechnologyForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Field to be filled in only if a DTI is not provided in field B.13\nInformation on the distributed ledger technology',
@@ -4022,6 +4661,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:ProtocolsAndTechnicalStandardsForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Information on the protocols and technical standards used, allowing for the holding, storing and transfer of e-money token',
@@ -4035,6 +4676,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutTechnologyUsedForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Other information on the technology used allowing for the holding, storing and transfer of e-money tokens, if relevant',
@@ -4048,6 +4691,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutPurchasersTechnicalRequirementsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Information about the technical requirements that the purchaser has to fulfil to gain control over the e-money token',
@@ -4058,8 +4703,10 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'emt.122',
                 row: 122,
                 label: 'E.5 Consensus mechanism',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:ConsensusMechanismForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description: 'The consensus mechanism, where applicable',
               },
@@ -4067,9 +4714,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'emt.123',
                 row: 123,
                 label: 'E.6 Incentive mechanisms and applicable fees',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:IncentiveMechanismsAndApplicableFeesForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Incentive mechanisms to secure transactions and any fees applicable',
@@ -4083,12 +4732,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'boolean',
                 qname:
                   'mica:UseOfDistributedLedgerTechnologyForEmoneyTokenIndicator',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether the e-money tokens are issued, transferred and stored using distributed ledger technology that is operated by the issuer or a third-party acting on the issuer’s behalf',
                 requirement:
                   'The value of "E.7 Use of distributed ledger technology" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'emt.125',
@@ -4097,6 +4747,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfDLTFunctionalityForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'If the DLT is operated by the issuer or a third party acting on the issuer’s behalf, a detailed description of the functioning of such distributed ledger technology',
@@ -4114,11 +4766,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'E.9 Audit',
                 type: 'boolean',
                 qname: 'mica:AuditIndicatorForEmoneyToken',
+                dataType: 'xbrli:booleanItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Indication as to whether an audit of the technology used was conducted',
                 requirement: 'The value of "E.9 Audit" must be provided.',
-                optionSet: 'Boolean',
               },
               {
                 id: 'emt.128',
@@ -4126,6 +4779,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'E.10 Audit outcome',
                 type: 'textBlock',
                 qname: 'mica:AuditOutcomeForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'If an audit was conducted, information on the outcome of the audit of the technology used',
@@ -4150,6 +4805,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'F.1 Issuer-related risks',
                 type: 'textBlock',
                 qname: 'mica:InformationAboutIssuerrelatedRisksExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the risks associated with the issuer of the e-money token',
@@ -4162,6 +4819,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'F.2 Token-related risks',
                 type: 'textBlock',
                 qname: 'mica:InformationAboutTokenrelatedRisksExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'A description of the risks associated with the e-money token',
@@ -4174,6 +4833,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'F.3 Technology-related risks',
                 type: 'textBlock',
                 qname: 'mica:InformationAboutTechnologyrelatedRisksExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Description of the risks associated with the technology used',
@@ -4187,6 +4848,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:InformationAboutMitigationMeasuresForTechnologyRiskForEmoneyTokenExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Mitigation measures of the risks associated with the technology used, if any',
@@ -4201,6 +4864,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
           'Part G - Information on the sustainability indicators in relation to adverse impact on the climate and other environment-related adverse impacts',
         shortLabel: 'Part G',
         description: 'Environmental and sustainability indicators',
+        blockTag: {
+          qname:
+            'mica:InformationOnAdverseImpactsOnClimateAndOtherEnvironmentrelatedAdverseImpactsForEmoneyTokenExplanatory',
+          label:
+            'G.1 Adverse impacts on climate and other environment-related adverse impacts',
+        },
         groups: [
           {
             // Heading only: the S.1 et seqq. fields are the input.
@@ -4214,9 +4883,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.1 Name',
                 type: 'text',
                 qname: 'mica:Name',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description:
-                  'Name reported in Annex II to Commission Implementing Regulation (EU) 2024/2984 (1), Table 2, fields A.1, B.2 or C.1, Table 3, field A.1, or Table 4, or name of the crypto-asset service provider',
+                  'Name reported in Annex II to Commission Implementing Regulation (EU) 2024/2984, Table 2, fields A.1, B.2 or C.1, Table 3, field A.1, or Table 4, or name of the crypto-asset service provider',
                 requirement: 'The value of "S.1 Name" must be provided.',
               },
               {
@@ -4225,9 +4896,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.2 Relevant legal entity identifier',
                 type: 'text',
                 qname: 'mica:RelevantLegalEntityIdentifier',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description:
-                  'Identifier referred to in Annex II to Implementing Regulation (EU) 2024/2984, Table 2, fields A.6 or A.7, B.7 or B.8 or C.6 or C.7, Table 3, fields A.7 and A.8 or Table 4, fields A.7 and A.8 or identifier of the crypto-asset service provider referred to in Article 1 of Commission Delegated Regulation (EU) 2025/305 (2)',
+                  'Identifier referred to in Annex II to Implementing Regulation (EU) 2024/2984, Table 2, fields A.6 or A.7, B.7 or B.8 or C.6 or C.7, Table 3, fields A.7 and A.8 or Table 4, fields A.7 and A.8 or identifier of the crypto-asset service provider referred to in Article 1 of Commission Delegated Regulation (EU) 2025/305',
                 requirement:
                   'The value of "S.2 Relevant legal entity identifier" must be provided.',
               },
@@ -4237,6 +4910,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.3 Name of the crypto-asset',
                 type: 'text',
                 qname: 'mica:NameOfCryptoAssetSustainability',
+                dataType: 'xbrli:stringItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Name of the crypto-asset, as reported in Annex II to Implementing Regulation (EU) 2024/2984, Table 2, field D.2, Table 3, field B.1, or Table 4, field B.1 where relevant',
@@ -4247,8 +4922,10 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'emt.141',
                 row: 141,
                 label: 'S.4 Consensus mechanism',
-                type: 'text',
+                type: 'textBlock',
                 qname: 'mica:ConsensusMechanismSustainabilityExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'The consensus mechanism, as reported in Annex II to Implementing Regulation (EU) 2024/2984, Table 2, field H.4, Table 3, field E.4, or Table 4, field E.5, where relevant, including the information referred to in Article 6(1), point (b), of this Regulation.',
@@ -4259,9 +4936,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 id: 'emt.142',
                 row: 142,
                 label: 'S.5 Incentive mechanisms and applicable fees',
-                type: 'text',
+                type: 'textBlock',
                 qname:
                   'mica:IncentiveMechanismsAndApplicableFeesSustainabilityExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Incentive mechanisms to secure transactions and any fees applicable, as reported in Annex II to Implementing Regulation (EU) 2024/2984, Table 2, field H.5, Table 3, field E.5 or Table 4, field E.6, where relevant.\nFor persons drawing up a crypto-asset white paper pursuant to Articles 6, 19 or 51 of Regulation (EU) 2023/1114, the information may be provided by including a cross-reference to the aforementioned fields.',
@@ -4276,6 +4955,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'date',
                 qname:
                   'mica:BeginningOfPeriodToWhichDisclosedInformationRelates',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: true,
                 description:
                   'Start date of the period covered by the disclosed information',
@@ -4289,6 +4970,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                   'S.7 End of period to which disclosed information relates',
                 type: 'date',
                 qname: 'mica:EndOfPeriodToWhichDisclosedInformationRelates',
+                dataType: 'xbrli:dateItemType',
+                periodType: 'instant',
                 required: true,
                 description:
                   'End date of the period covered by the disclosed information',
@@ -4306,14 +4989,15 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.8 Energy consumption',
                 type: 'energy',
                 qname: 'mica:EnergyConsumption',
+                dataType: 'dtr-types:energyItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Total amount of energy used for the validation of transactions and the maintenance of the integrity of the distributed ledger, expressed in kilowatt-hours per calendar year',
                 requirement:
                   'The value of "S.8 Energy consumption" must be provided.',
                 unitRef: 'utr:kWh',
-                decimals: 2,
-                scale: 3,
+                scale: 0,
               },
             ],
           },
@@ -4327,6 +5011,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfEnergyConsumptionSourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: true,
                 description:
                   'Sources and methodologies used in relation to the information reported in field S.8',
@@ -4344,11 +5030,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.10 Renewable energy consumption',
                 type: 'percent',
                 qname: 'mica:RenewableEnergyConsumptionPercentage',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Share of energy from renewable sources, used for the validation of transactions and the maintenance of the integrity of the distributed ledger, expressed as a percentage of the total amount of energy used per calendar year',
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
               {
@@ -4357,12 +5044,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.11 Energy intensity',
                 type: 'energy',
                 qname: 'mica:EnergyIntensity',
+                dataType: 'dtr-types:energyItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Average amount of energy used per validated transaction',
                 unitRef: 'utr:kWh',
-                decimals: 2,
-                scale: 3,
+                scale: 0,
               },
               {
                 id: 'emt.153',
@@ -4370,11 +5058,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.12 Scope 1 DLT GHG emissions - controlled',
                 type: 'ghgEmissions',
                 qname: 'mica:Scope1DLTGHGEmissionsControlled',
+                dataType: 'dtr-types:ghgEmissionsItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Scope 1 GHG emissions per calendar year for the validation of transactions and the maintenance of the integrity of the distributed ledger',
                 unitRef: 'utr:tCO2e',
-                decimals: 0,
                 scale: 0,
               },
               {
@@ -4383,11 +5072,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.13 Scope 2 DLT GHG emissions - purchased',
                 type: 'ghgEmissions',
                 qname: 'mica:Scope2DLTGHGEmissionsPurchased',
+                dataType: 'dtr-types:ghgEmissionsItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Scope 2 GHG emissions, expressed in tCO2e per calendar year for the validation of transactions and the maintenance of the integrity of the distributed ledger',
                 unitRef: 'utr:tCO2e',
-                decimals: 0,
                 scale: 0,
               },
               {
@@ -4396,12 +5086,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.14 GHG intensity',
                 type: 'ghgEmissions',
                 qname: 'mica:GHGIntensity',
+                dataType: 'dtr-types:ghgEmissionsItemType',
+                periodType: 'duration',
                 required: false,
                 description:
-                  'Average GHG emissions (scope 1 and scope 2) per validated transaction',
+                  'Average GHG emissions (scope 1 and scope 2) per validated transaction, in kilograms of CO2 equivalent (kgCO2e) per transaction',
                 unitRef: 'utr:tCO2e',
-                decimals: 0,
-                scale: 0,
+                scale: -3,
               },
             ],
           },
@@ -4415,6 +5106,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfKeyEnergySourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.10 and S.11',
@@ -4426,6 +5119,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:DescriptionOfKeyGHGSourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.12, S.13 and S.14',
@@ -4438,14 +5133,15 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
               {
                 id: 'emt.161',
                 row: 161,
-                label: 'S. 17 Energy mix',
+                label: 'S.17 Energy mix',
                 type: 'percent',
                 qname: 'mica:EnergyMixPercentage',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Description of the relative contributions of each different primary energy source used for the validation of transactions and the maintenance of the integrity of the distributed ledger, expressed as percentages',
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
             ],
@@ -4459,10 +5155,11 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Energy use reduction target (absolute value)',
                 type: 'energy',
                 qname: 'mica:EnergyUseReductionTargetAbsoluteValue',
+                dataType: 'dtr-types:energyItemType',
+                periodType: 'duration',
                 required: false,
                 unitRef: 'utr:kWh',
-                decimals: 2,
-                scale: 3,
+                scale: 0,
               },
               {
                 id: 'emt.164',
@@ -4470,22 +5167,28 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'Energy use reduction target (percentage)',
                 type: 'percent',
                 qname: 'mica:EnergyUseReductionTargetPercentage',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
+            ],
+          },
+          {
+            fields: [
               {
                 id: 'emt.165',
                 row: 165,
                 label: 'S.19 Carbon intensity (kgCO2e/kWh)',
                 type: 'decimal',
                 qname: 'mica:CarbonIntensity',
+                dataType: 'xbrli:decimalItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Carbon intensity of the energy used for the validation of transactions and the maintenance of the integrity of the distributed ledger',
                 unitRef: 'xbrli:pure',
-                decimals: 'INF',
                 scale: 0,
               },
               {
@@ -4494,11 +5197,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.20 Scope 3 DLT GHG emissions - value chain',
                 type: 'ghgEmissions',
                 qname: 'mica:Scope3DLTGHGEmissionsValueChain',
+                dataType: 'dtr-types:ghgEmissionsItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Scope 3 GHG emissions for the validation of transactions and the maintenance of the integrity of the distributed ledger per calendar year',
                 unitRef: 'utr:tCO2e',
-                decimals: 0,
                 scale: 0,
               },
               {
@@ -4508,6 +5212,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:GHGEmissionsReductionTargetsOrCommitmentsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'GHG emissions reduction targets or commitments, expressed in terms of absolute or relative reduction in GHG emissions over one calendar year',
@@ -4520,11 +5226,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'mass',
                 qname:
                   'mica:GenerationOfWasteElectricalAndElectronicEquipmentWEEE',
+                dataType: 'dtr-types:massItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Total amount of WEEE generated for the validation of transactions and the maintenance of the integrity of the distributed ledger per calendar year',
                 unitRef: 'utr:t',
-                decimals: 2,
                 scale: 0,
               },
               {
@@ -4533,11 +5240,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.23 Non-recycled WEEE ratio',
                 type: 'percent',
                 qname: 'mica:NonrecycledWEEEratio',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Share of the total amount of WEEE generated for the validation of transactions and the maintenance of the integrity of the distributed ledger, not recycled per calendar year',
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
               {
@@ -4546,11 +5254,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.24 Generation of hazardous waste',
                 type: 'mass',
                 qname: 'mica:GenerationOfHazardousWaste',
+                dataType: 'dtr-types:massItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Total amount of hazardous waste generated for the validation of transactions and the maintenance of the integrity of the distributed ledger per calendar year',
                 unitRef: 'utr:t',
-                decimals: 2,
                 scale: 0,
               },
               {
@@ -4559,11 +5268,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.25 Generation of waste (all types)',
                 type: 'mass',
                 qname: 'mica:GenerationOfWasteAllTypes',
+                dataType: 'dtr-types:massItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Total amount of waste generated by the validation of transactions and the maintenance of the integrity of the distributed ledger',
                 unitRef: 'utr:t',
-                decimals: 2,
                 scale: 0,
               },
               {
@@ -4572,11 +5282,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.26 Non-recycled waste ratio (all types)',
                 type: 'percent',
                 qname: 'mica:NonrecycledWasteRatioAllTypes',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Share of the total amount of waste generated for the validation of transactions and the maintenance of the integrity of the distributed ledger not recycled per calendar year',
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
               {
@@ -4585,12 +5296,13 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.27 Waste intensity (all types)',
                 type: 'mass',
                 qname: 'mica:WasteIntensityAllTypes',
+                dataType: 'dtr-types:massItemType',
+                periodType: 'duration',
                 required: false,
                 description:
-                  'Total amount of waste generated per transaction validated',
+                  'Total amount of waste generated per transaction validated, in grams (g) per transaction',
                 unitRef: 'utr:t',
-                decimals: 2,
-                scale: 0,
+                scale: -6,
               },
               {
                 id: 'emt.174',
@@ -4600,6 +5312,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:WasteReductionTargetsOrCommitmentsAllTypesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Waste reduction targets or commitments, expressed in absolute or relative reduction in waste generation over one calendar year',
@@ -4611,6 +5325,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:ImpactOfUseOfEquipmentOnNaturalResourcesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Description of the impact on natural resources of the production, the use and the disposal of the devices of the DLT network nodes',
@@ -4623,6 +5339,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:NaturalResourcesUseReductionTargetsOrCommitmentsExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Natural resources use reduction targets or commitments, expressed in absolute or relative reduction in use of natural resources over one calendar year',
@@ -4633,11 +5351,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.31 Water use',
                 type: 'volume',
                 qname: 'mica:WaterUse',
+                dataType: 'dtr-types:volumeItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Total water consumption linked to the validation of transactions and the maintenance of the integrity of the distributed ledger, expressed in cubic meters',
                 unitRef: 'utr:m3',
-                decimals: 4,
                 scale: 0,
               },
               {
@@ -4646,11 +5365,12 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.32 Non recycled water ratio',
                 type: 'percent',
                 qname: 'mica:NonRecycledWaterRatio',
+                dataType: 'dtr-types:percentItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Share of the total water consumed not recycled and not reused linked to the validation of transactions and the maintenance of the integrity of the distributed ledger per calendar year, expressed as a percentage',
                 unitRef: 'xbrli:pure',
-                decimals: 4,
                 scale: -2,
               },
             ],
@@ -4664,6 +5384,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.33 Other energy sources and methodologies',
                 type: 'textBlock',
                 qname: 'mica:OtherEnergySourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.17 and S.18',
@@ -4674,6 +5396,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.34 Other GHG sources and methodologies',
                 type: 'textBlock',
                 qname: 'mica:OtherGHGSourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.19, S.20 and S.21',
@@ -4684,6 +5408,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 label: 'S.35 Waste sources and methodologies',
                 type: 'textBlock',
                 qname: 'mica:WasteSourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.22, S.23, S.24, S.25, S.26, S.27 and S.28',
@@ -4695,6 +5421,8 @@ export const TOKEN_SCHEMAS: Record<'ART' | 'EMT', TokenSchema> = {
                 type: 'textBlock',
                 qname:
                   'mica:NaturalResourcesSourcesAndMethodologiesExplanatory',
+                dataType: 'dtr-types:textBlockItemType',
+                periodType: 'duration',
                 required: false,
                 description:
                   'Sources and methodologies used in relation to the information reported in fields S.29, S.30, S.31 and S.32',
@@ -5214,7 +5942,7 @@ export const TOKEN_ENUM_OPTIONS: Record<string, TokenOption[]> = {
     },
     {
       code: 'http://www.xbrl.org/2003/iso4217#ANG',
-      name: 'Netherlands Antillean Guilder',
+      name: 'Netherlands Antillean Guilder (before 2025-03)',
     },
     {
       code: 'http://www.xbrl.org/2003/iso4217#AOA',
@@ -5314,7 +6042,7 @@ export const TOKEN_ENUM_OPTIONS: Record<string, TokenOption[]> = {
     },
     {
       code: 'http://www.xbrl.org/2003/iso4217#BGN',
-      name: 'Bulgarian Lev',
+      name: 'Bulgarian Lev (before 2026-01)',
     },
     {
       code: 'http://www.xbrl.org/2003/iso4217#BHD',
@@ -5442,7 +6170,7 @@ export const TOKEN_ENUM_OPTIONS: Record<string, TokenOption[]> = {
     },
     {
       code: 'http://www.xbrl.org/2003/iso4217#CUC',
-      name: 'Peso Convertible',
+      name: 'Peso Convertible (before 2021-06)',
     },
     {
       code: 'http://www.xbrl.org/2003/iso4217#CUP',
@@ -6221,12 +6949,20 @@ export const TOKEN_ENUM_OPTIONS: Record<string, TokenOption[]> = {
       name: 'Tala',
     },
     {
+      code: 'http://www.xbrl.org/2003/iso4217#XAD',
+      name: 'Arab Accounting Dinar',
+    },
+    {
       code: 'http://www.xbrl.org/2003/iso4217#XAF',
       name: 'CFA Franc BEAC',
     },
     {
       code: 'http://www.xbrl.org/2003/iso4217#XCD',
       name: 'East Caribbean Dollar',
+    },
+    {
+      code: 'http://www.xbrl.org/2003/iso4217#XCG',
+      name: 'Caribbean Guilder',
     },
     {
       code: 'http://www.xbrl.org/2003/iso4217#XEU',
@@ -6297,8 +7033,12 @@ export const TOKEN_ENUM_OPTIONS: Record<string, TokenOption[]> = {
       name: 'Zimbabwe Dollar (before 2008-08)',
     },
     {
+      code: 'http://www.xbrl.org/2003/iso4217#ZWG',
+      name: 'Zimbabwe Gold',
+    },
+    {
       code: 'http://www.xbrl.org/2003/iso4217#ZWL',
-      name: 'Zimbabwe Dollar',
+      name: 'Zimbabwe Dollar (before 2024-09)',
     },
     {
       code: 'http://www.xbrl.org/2003/iso4217#ZWN',
@@ -7412,721 +8152,623 @@ export const TOKEN_ENUM_OPTIONS: Record<string, TokenOption[]> = {
   CurrencyCode: [
     {
       code: 'AED',
-      name: 'AED',
+      name: 'AED – UAE Dirham',
     },
     {
       code: 'AFN',
-      name: 'AFN',
+      name: 'AFN – Afghani',
     },
     {
       code: 'ALL',
-      name: 'ALL',
+      name: 'ALL – Lek',
     },
     {
       code: 'AMD',
-      name: 'AMD',
-    },
-    {
-      code: 'ANG',
-      name: 'ANG',
+      name: 'AMD – Armenian Dram',
     },
     {
       code: 'AOA',
-      name: 'AOA',
+      name: 'AOA – Kwanza',
     },
     {
       code: 'ARS',
-      name: 'ARS',
+      name: 'ARS – Argentine Peso',
     },
     {
       code: 'AUD',
-      name: 'AUD',
+      name: 'AUD – Australian Dollar',
     },
     {
       code: 'AWG',
-      name: 'AWG',
+      name: 'AWG – Aruban Florin',
     },
     {
       code: 'AZN',
-      name: 'AZN',
+      name: 'AZN – Azerbaijan Manat',
     },
     {
       code: 'BAM',
-      name: 'BAM',
+      name: 'BAM – Convertible Mark',
     },
     {
       code: 'BBD',
-      name: 'BBD',
+      name: 'BBD – Barbados Dollar',
     },
     {
       code: 'BDT',
-      name: 'BDT',
-    },
-    {
-      code: 'BGN',
-      name: 'BGN',
+      name: 'BDT – Taka',
     },
     {
       code: 'BHD',
-      name: 'BHD',
+      name: 'BHD – Bahraini Dinar',
     },
     {
       code: 'BIF',
-      name: 'BIF',
+      name: 'BIF – Burundi Franc',
     },
     {
       code: 'BMD',
-      name: 'BMD',
+      name: 'BMD – Bermudian Dollar',
     },
     {
       code: 'BND',
-      name: 'BND',
+      name: 'BND – Brunei Dollar',
     },
     {
       code: 'BOB',
-      name: 'BOB',
-    },
-    {
-      code: 'BOV',
-      name: 'BOV',
+      name: 'BOB – Boliviano',
     },
     {
       code: 'BRL',
-      name: 'BRL',
+      name: 'BRL – Brazilian Real',
     },
     {
       code: 'BSD',
-      name: 'BSD',
+      name: 'BSD – Bahamian Dollar',
     },
     {
       code: 'BTN',
-      name: 'BTN',
+      name: 'BTN – Ngultrum',
     },
     {
       code: 'BWP',
-      name: 'BWP',
+      name: 'BWP – Pula',
     },
     {
       code: 'BYN',
-      name: 'BYN',
+      name: 'BYN – Belarusian Ruble',
     },
     {
       code: 'BZD',
-      name: 'BZD',
+      name: 'BZD – Belize Dollar',
     },
     {
       code: 'CAD',
-      name: 'CAD',
+      name: 'CAD – Canadian Dollar',
     },
     {
       code: 'CDF',
-      name: 'CDF',
-    },
-    {
-      code: 'CHE',
-      name: 'CHE',
+      name: 'CDF – Congolese Franc',
     },
     {
       code: 'CHF',
-      name: 'CHF',
-    },
-    {
-      code: 'CHW',
-      name: 'CHW',
-    },
-    {
-      code: 'CLF',
-      name: 'CLF',
+      name: 'CHF – Swiss Franc',
     },
     {
       code: 'CLP',
-      name: 'CLP',
+      name: 'CLP – Chilean Peso',
     },
     {
       code: 'CNY',
-      name: 'CNY',
+      name: 'CNY – Yuan Renminbi',
     },
     {
       code: 'COP',
-      name: 'COP',
-    },
-    {
-      code: 'COU',
-      name: 'COU',
+      name: 'COP – Colombian Peso',
     },
     {
       code: 'CRC',
-      name: 'CRC',
+      name: 'CRC – Costa Rican Colon',
     },
     {
       code: 'CUP',
-      name: 'CUP',
+      name: 'CUP – Cuban Peso',
     },
     {
       code: 'CVE',
-      name: 'CVE',
+      name: 'CVE – Cabo Verde Escudo',
     },
     {
       code: 'CZK',
-      name: 'CZK',
+      name: 'CZK – Czech Koruna',
     },
     {
       code: 'DJF',
-      name: 'DJF',
+      name: 'DJF – Djibouti Franc',
     },
     {
       code: 'DKK',
-      name: 'DKK',
+      name: 'DKK – Danish Krone',
     },
     {
       code: 'DOP',
-      name: 'DOP',
+      name: 'DOP – Dominican Peso',
     },
     {
       code: 'DZD',
-      name: 'DZD',
+      name: 'DZD – Algerian Dinar',
     },
     {
       code: 'EGP',
-      name: 'EGP',
+      name: 'EGP – Egyptian Pound',
     },
     {
       code: 'ERN',
-      name: 'ERN',
+      name: 'ERN – Nakfa',
     },
     {
       code: 'ETB',
-      name: 'ETB',
+      name: 'ETB – Ethiopian Birr',
     },
     {
       code: 'EUR',
-      name: 'EUR',
+      name: 'EUR – Euro',
     },
     {
       code: 'FJD',
-      name: 'FJD',
+      name: 'FJD – Fiji Dollar',
     },
     {
       code: 'FKP',
-      name: 'FKP',
+      name: 'FKP – Falkland Islands Pound',
     },
     {
       code: 'GBP',
-      name: 'GBP',
+      name: 'GBP – Pound Sterling',
     },
     {
       code: 'GEL',
-      name: 'GEL',
+      name: 'GEL – Lari',
     },
     {
       code: 'GHS',
-      name: 'GHS',
+      name: 'GHS – Ghana Cedi',
     },
     {
       code: 'GIP',
-      name: 'GIP',
+      name: 'GIP – Gibraltar Pound',
     },
     {
       code: 'GMD',
-      name: 'GMD',
+      name: 'GMD – Dalasi',
     },
     {
       code: 'GNF',
-      name: 'GNF',
+      name: 'GNF – Guinean Franc',
     },
     {
       code: 'GTQ',
-      name: 'GTQ',
+      name: 'GTQ – Quetzal',
     },
     {
       code: 'GYD',
-      name: 'GYD',
+      name: 'GYD – Guyana Dollar',
     },
     {
       code: 'HKD',
-      name: 'HKD',
+      name: 'HKD – Hong Kong Dollar',
     },
     {
       code: 'HNL',
-      name: 'HNL',
+      name: 'HNL – Lempira',
     },
     {
       code: 'HTG',
-      name: 'HTG',
+      name: 'HTG – Gourde',
     },
     {
       code: 'HUF',
-      name: 'HUF',
+      name: 'HUF – Forint',
     },
     {
       code: 'IDR',
-      name: 'IDR',
+      name: 'IDR – Rupiah',
     },
     {
       code: 'ILS',
-      name: 'ILS',
+      name: 'ILS – New Israeli Sheqel',
     },
     {
       code: 'INR',
-      name: 'INR',
+      name: 'INR – Indian Rupee',
     },
     {
       code: 'IQD',
-      name: 'IQD',
+      name: 'IQD – Iraqi Dinar',
     },
     {
       code: 'IRR',
-      name: 'IRR',
+      name: 'IRR – Iranian Rial',
     },
     {
       code: 'ISK',
-      name: 'ISK',
+      name: 'ISK – Iceland Krona',
     },
     {
       code: 'JMD',
-      name: 'JMD',
+      name: 'JMD – Jamaican Dollar',
     },
     {
       code: 'JOD',
-      name: 'JOD',
+      name: 'JOD – Jordanian Dinar',
     },
     {
       code: 'JPY',
-      name: 'JPY',
+      name: 'JPY – Yen',
     },
     {
       code: 'KES',
-      name: 'KES',
+      name: 'KES – Kenyan Shilling',
     },
     {
       code: 'KGS',
-      name: 'KGS',
+      name: 'KGS – Som',
     },
     {
       code: 'KHR',
-      name: 'KHR',
+      name: 'KHR – Riel',
     },
     {
       code: 'KMF',
-      name: 'KMF',
+      name: 'KMF – Comorian Franc',
     },
     {
       code: 'KPW',
-      name: 'KPW',
+      name: 'KPW – North Korean Won',
     },
     {
       code: 'KRW',
-      name: 'KRW',
+      name: 'KRW – Won',
     },
     {
       code: 'KWD',
-      name: 'KWD',
+      name: 'KWD – Kuwaiti Dinar',
     },
     {
       code: 'KYD',
-      name: 'KYD',
+      name: 'KYD – Cayman Islands Dollar',
     },
     {
       code: 'KZT',
-      name: 'KZT',
+      name: 'KZT – Tenge',
     },
     {
       code: 'LAK',
-      name: 'LAK',
+      name: 'LAK – Lao Kip',
     },
     {
       code: 'LBP',
-      name: 'LBP',
+      name: 'LBP – Lebanese Pound',
     },
     {
       code: 'LKR',
-      name: 'LKR',
+      name: 'LKR – Sri Lanka Rupee',
     },
     {
       code: 'LRD',
-      name: 'LRD',
+      name: 'LRD – Liberian Dollar',
     },
     {
       code: 'LSL',
-      name: 'LSL',
+      name: 'LSL – Loti',
     },
     {
       code: 'LYD',
-      name: 'LYD',
+      name: 'LYD – Libyan Dinar',
     },
     {
       code: 'MAD',
-      name: 'MAD',
+      name: 'MAD – Moroccan Dirham',
     },
     {
       code: 'MDL',
-      name: 'MDL',
+      name: 'MDL – Moldovan Leu',
     },
     {
       code: 'MGA',
-      name: 'MGA',
+      name: 'MGA – Malagasy Ariary',
     },
     {
       code: 'MKD',
-      name: 'MKD',
+      name: 'MKD – Denar',
     },
     {
       code: 'MMK',
-      name: 'MMK',
+      name: 'MMK – Kyat',
     },
     {
       code: 'MNT',
-      name: 'MNT',
+      name: 'MNT – Tugrik',
     },
     {
       code: 'MOP',
-      name: 'MOP',
+      name: 'MOP – Pataca',
     },
     {
       code: 'MRU',
-      name: 'MRU',
+      name: 'MRU – Ouguiya',
     },
     {
       code: 'MUR',
-      name: 'MUR',
+      name: 'MUR – Mauritius Rupee',
     },
     {
       code: 'MVR',
-      name: 'MVR',
+      name: 'MVR – Rufiyaa',
     },
     {
       code: 'MWK',
-      name: 'MWK',
+      name: 'MWK – Malawi Kwacha',
     },
     {
       code: 'MXN',
-      name: 'MXN',
-    },
-    {
-      code: 'MXV',
-      name: 'MXV',
+      name: 'MXN – Mexican Peso',
     },
     {
       code: 'MYR',
-      name: 'MYR',
+      name: 'MYR – Malaysian Ringgit',
     },
     {
       code: 'MZN',
-      name: 'MZN',
+      name: 'MZN – Mozambique Metical',
     },
     {
       code: 'NAD',
-      name: 'NAD',
+      name: 'NAD – Namibia Dollar',
     },
     {
       code: 'NGN',
-      name: 'NGN',
+      name: 'NGN – Naira',
     },
     {
       code: 'NIO',
-      name: 'NIO',
+      name: 'NIO – Cordoba Oro',
     },
     {
       code: 'NOK',
-      name: 'NOK',
+      name: 'NOK – Norwegian Krone',
     },
     {
       code: 'NPR',
-      name: 'NPR',
+      name: 'NPR – Nepalese Rupee',
     },
     {
       code: 'NZD',
-      name: 'NZD',
+      name: 'NZD – New Zealand Dollar',
     },
     {
       code: 'OMR',
-      name: 'OMR',
+      name: 'OMR – Rial Omani',
     },
     {
       code: 'PAB',
-      name: 'PAB',
+      name: 'PAB – Balboa',
     },
     {
       code: 'PEN',
-      name: 'PEN',
+      name: 'PEN – Sol',
     },
     {
       code: 'PGK',
-      name: 'PGK',
+      name: 'PGK – Kina',
     },
     {
       code: 'PHP',
-      name: 'PHP',
+      name: 'PHP – Philippine Peso',
     },
     {
       code: 'PKR',
-      name: 'PKR',
+      name: 'PKR – Pakistan Rupee',
     },
     {
       code: 'PLN',
-      name: 'PLN',
+      name: 'PLN – Zloty',
     },
     {
       code: 'PYG',
-      name: 'PYG',
+      name: 'PYG – Guarani',
     },
     {
       code: 'QAR',
-      name: 'QAR',
+      name: 'QAR – Qatari Rial',
     },
     {
       code: 'RON',
-      name: 'RON',
+      name: 'RON – Romanian Leu',
     },
     {
       code: 'RSD',
-      name: 'RSD',
+      name: 'RSD – Serbian Dinar',
     },
     {
       code: 'RUB',
-      name: 'RUB',
+      name: 'RUB – Russian Ruble',
     },
     {
       code: 'RWF',
-      name: 'RWF',
+      name: 'RWF – Rwanda Franc',
     },
     {
       code: 'SAR',
-      name: 'SAR',
+      name: 'SAR – Saudi Riyal',
     },
     {
       code: 'SBD',
-      name: 'SBD',
+      name: 'SBD – Solomon Islands Dollar',
     },
     {
       code: 'SCR',
-      name: 'SCR',
+      name: 'SCR – Seychelles Rupee',
     },
     {
       code: 'SDG',
-      name: 'SDG',
+      name: 'SDG – Sudanese Pound',
     },
     {
       code: 'SEK',
-      name: 'SEK',
+      name: 'SEK – Swedish Krona',
     },
     {
       code: 'SGD',
-      name: 'SGD',
+      name: 'SGD – Singapore Dollar',
     },
     {
       code: 'SHP',
-      name: 'SHP',
+      name: 'SHP – Saint Helena Pound',
     },
     {
       code: 'SLE',
-      name: 'SLE',
+      name: 'SLE – Leone',
     },
     {
       code: 'SOS',
-      name: 'SOS',
+      name: 'SOS – Somali Shilling',
     },
     {
       code: 'SRD',
-      name: 'SRD',
+      name: 'SRD – Surinam Dollar',
     },
     {
       code: 'SSP',
-      name: 'SSP',
+      name: 'SSP – South Sudanese Pound',
     },
     {
       code: 'STN',
-      name: 'STN',
+      name: 'STN – Dobra',
     },
     {
       code: 'SVC',
-      name: 'SVC',
+      name: 'SVC – El Salvador Colon',
     },
     {
       code: 'SYP',
-      name: 'SYP',
+      name: 'SYP – Syrian Pound',
     },
     {
       code: 'SZL',
-      name: 'SZL',
+      name: 'SZL – Lilangeni',
     },
     {
       code: 'THB',
-      name: 'THB',
+      name: 'THB – Baht',
     },
     {
       code: 'TJS',
-      name: 'TJS',
+      name: 'TJS – Somoni',
     },
     {
       code: 'TMT',
-      name: 'TMT',
+      name: 'TMT – Turkmenistan New Manat',
     },
     {
       code: 'TND',
-      name: 'TND',
+      name: 'TND – Tunisian Dinar',
     },
     {
       code: 'TOP',
-      name: 'TOP',
+      name: 'TOP – Pa’anga',
     },
     {
       code: 'TRY',
-      name: 'TRY',
+      name: 'TRY – Turkish Lira',
     },
     {
       code: 'TTD',
-      name: 'TTD',
+      name: 'TTD – Trinidad and Tobago Dollar',
     },
     {
       code: 'TWD',
-      name: 'TWD',
+      name: 'TWD – New Taiwan Dollar',
     },
     {
       code: 'TZS',
-      name: 'TZS',
+      name: 'TZS – Tanzanian Shilling',
     },
     {
       code: 'UAH',
-      name: 'UAH',
+      name: 'UAH – Hryvnia',
     },
     {
       code: 'UGX',
-      name: 'UGX',
+      name: 'UGX – Uganda Shilling',
     },
     {
       code: 'USD',
-      name: 'USD',
-    },
-    {
-      code: 'USN',
-      name: 'USN',
-    },
-    {
-      code: 'UYI',
-      name: 'UYI',
+      name: 'USD – US Dollar',
     },
     {
       code: 'UYU',
-      name: 'UYU',
-    },
-    {
-      code: 'UYW',
-      name: 'UYW',
+      name: 'UYU – Peso Uruguayo',
     },
     {
       code: 'UZS',
-      name: 'UZS',
+      name: 'UZS – Uzbekistan Sum',
     },
     {
       code: 'VED',
-      name: 'VED',
+      name: 'VED – Bolívar Soberano (VED)',
+    },
+    {
+      code: 'VES',
+      name: 'VES – Bolívar Soberano (VES)',
     },
     {
       code: 'VND',
-      name: 'VND',
+      name: 'VND – Dong',
     },
     {
       code: 'VUV',
-      name: 'VUV',
+      name: 'VUV – Vatu',
     },
     {
       code: 'WST',
-      name: 'WST',
+      name: 'WST – Tala',
     },
     {
       code: 'XAF',
-      name: 'XAF',
-    },
-    {
-      code: 'XAG',
-      name: 'XAG',
-    },
-    {
-      code: 'XAU',
-      name: 'XAU',
-    },
-    {
-      code: 'XBA',
-      name: 'XBA',
-    },
-    {
-      code: 'XBB',
-      name: 'XBB',
-    },
-    {
-      code: 'XBC',
-      name: 'XBC',
-    },
-    {
-      code: 'XBD',
-      name: 'XBD',
+      name: 'XAF – CFA Franc BEAC',
     },
     {
       code: 'XCD',
-      name: 'XCD',
+      name: 'XCD – East Caribbean Dollar',
     },
     {
-      code: 'XDR',
-      name: 'XDR',
+      code: 'XCG',
+      name: 'XCG – Caribbean Guilder',
     },
     {
       code: 'XOF',
-      name: 'XOF',
-    },
-    {
-      code: 'XPD',
-      name: 'XPD',
+      name: 'XOF – CFA Franc BCEAO',
     },
     {
       code: 'XPF',
-      name: 'XPF',
-    },
-    {
-      code: 'XPT',
-      name: 'XPT',
-    },
-    {
-      code: 'XSU',
-      name: 'XSU',
-    },
-    {
-      code: 'XTS',
-      name: 'XTS',
-    },
-    {
-      code: 'XUA',
-      name: 'XUA',
-    },
-    {
-      code: 'XXX',
-      name: 'XXX',
+      name: 'XPF – CFP Franc',
     },
     {
       code: 'YER',
-      name: 'YER',
+      name: 'YER – Yemeni Rial',
     },
     {
       code: 'ZAR',
-      name: 'ZAR',
+      name: 'ZAR – Rand',
     },
     {
       code: 'ZMW',
-      name: 'ZMW',
+      name: 'ZMW – Zambian Kwacha',
     },
     {
       code: 'ZWG',
-      name: 'ZWG',
-    },
-  ],
-  Boolean: [
-    {
-      code: 'true',
-      name: 'true',
-    },
-    {
-      code: 'false',
-      name: 'false',
+      name: 'ZWG – Zimbabwe Gold',
     },
   ],
 }

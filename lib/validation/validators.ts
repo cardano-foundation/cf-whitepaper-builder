@@ -1,424 +1,362 @@
-// Validation utilities for MICA whitepaper fields
+// Validation utilities for MiCA white paper fields.
+// Each validator returns { valid, error? }. Empty values are reported as
+// missing ("... is required"); callers that treat a field as optional check
+// for emptiness first.
 
 export interface ValidationResult {
   valid: boolean
   error?: string
 }
 
-// LEI (Legal Entity Identifier) validation
-// Format: 20 alphanumeric characters
-// Characters 1-4: Prefix (letters only for the LOU)
-// Characters 5-6: Reserved (00)
-// Characters 7-18: Entity-specific part
-// Characters 19-20: Checksum
-export function validateLEI(value: string): ValidationResult {
-  if (!value) {
-    return { valid: false, error: 'LEI is required' }
-  }
+const VALID: ValidationResult = { valid: true }
 
-  const trimmed = value.trim().toUpperCase()
-
-  if (trimmed.length !== 20) {
-    return {
-      valid: false,
-      error: `LEI must be exactly 20 characters (currently ${trimmed.length})`,
-    }
-  }
-
-  // Must be alphanumeric
-  if (!/^[A-Z0-9]+$/.test(trimmed)) {
-    return {
-      valid: false,
-      error: 'LEI must contain only letters and numbers',
-    }
-  }
-
-  // First 4 characters should be the LOU prefix (letters or numbers)
-  // Characters 5-6 should be 00 (reserved)
-  // However, some implementations are more flexible, so we just check format
-
-  // Validate checksum using ISO 17442 algorithm (MOD 97-10)
-  if (!validateLEIChecksum(trimmed)) {
-    return {
-      valid: false,
-      error: 'Invalid LEI checksum',
-    }
-  }
-
-  return { valid: true }
+function invalid(error: string): ValidationResult {
+  return { valid: false, error }
 }
 
-// MOD 97-10 checksum validation (ISO 7064)
-function validateLEIChecksum(lei: string): boolean {
-  // Convert letters to numbers (A=10, B=11, etc.)
-  let numericLEI = ''
-  for (const char of lei) {
-    if (/[A-Z]/.test(char)) {
-      numericLEI += (char.charCodeAt(0) - 55).toString()
-    } else {
-      numericLEI += char
+// ---------------------------------------------------------------------------
+// LEI (ISO 17442)
+// ---------------------------------------------------------------------------
+
+/**
+ * Legal Entity Identifier, ISO 17442: 18 alphanumeric characters followed by
+ * two numeric check digits, verified with ISO 7064 MOD 97-10 (the whole code,
+ * read as a number with A=10 ... Z=35, leaves remainder 1 when divided by 97).
+ * Lower-case input is accepted and checked as upper case.
+ */
+export function validateLEI(value: string): ValidationResult {
+  if (!value || value.trim() === '') return invalid('LEI is required')
+
+  const lei = value.trim().toUpperCase()
+
+  if (lei.length !== 20) {
+    return invalid(
+      `LEI must be exactly 20 characters (currently ${lei.length})`
+    )
+  }
+  if (!/^[A-Z0-9]+$/.test(lei)) {
+    return invalid('LEI must contain only letters and numbers')
+  }
+  if (!/^[0-9]{2}$/.test(lei.slice(18))) {
+    return invalid('The last two characters of an LEI are check digits')
+  }
+  if (!hasValidMod97Checksum(lei)) {
+    return invalid('Invalid LEI check digits')
+  }
+  return VALID
+}
+
+/** ISO 7064 MOD 97-10 over an alphanumeric string (A=10 ... Z=35). */
+function hasValidMod97Checksum(code: string): boolean {
+  let remainder = 0
+  for (const char of code) {
+    const digits = /[A-Z]/.test(char) ? String(char.charCodeAt(0) - 55) : char
+    for (const digit of digits) {
+      remainder = (remainder * 10 + Number(digit)) % 97
     }
   }
-
-  // Calculate mod 97
-  let remainder = 0
-  for (const digit of numericLEI) {
-    remainder = (remainder * 10 + parseInt(digit, 10)) % 97
-  }
-
   return remainder === 1
 }
 
-// Date validation (YYYY-MM-DD format)
-export function validateDate(value: string): ValidationResult {
-  if (!value) {
-    return { valid: false, error: 'Date is required' }
-  }
+// ---------------------------------------------------------------------------
+// Dates (ISO 8601 calendar dates, YYYY-MM-DD)
+// ---------------------------------------------------------------------------
 
-  const dateRegex = /^\d{4}-\d{2}-\d{2}$/
-  if (!dateRegex.test(value)) {
-    return {
-      valid: false,
-      error: 'Date must be in YYYY-MM-DD format',
-    }
-  }
-
-  const date = new Date(value)
-  if (isNaN(date.getTime())) {
-    return {
-      valid: false,
-      error: 'Invalid date',
-    }
-  }
-
-  return { valid: true }
+/** True for real calendar dates in YYYY-MM-DD form (no 2025-02-30, no year 0). */
+export function isValidIsoDateString(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
+  if (!match) return false
+  const year = Number(match[1])
+  const month = Number(match[2])
+  const day = Number(match[3])
+  if (year < 1 || month < 1 || month > 12 || day < 1) return false
+  const date = new Date(Date.UTC(2000, month - 1, day))
+  date.setUTCFullYear(year)
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  )
 }
 
-// Email validation with comprehensive checks
+export function validateDate(value: string): ValidationResult {
+  if (!value) return invalid('Date is required')
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return invalid('Date must be in YYYY-MM-DD format')
+  }
+  if (!isValidIsoDateString(value)) {
+    return invalid('This date does not exist')
+  }
+  return VALID
+}
+
+// ---------------------------------------------------------------------------
+// E-mail (RFC 5321 limits, ASCII addresses)
+// ---------------------------------------------------------------------------
+
 export function validateEmail(
   value: string,
   required = true
 ): ValidationResult {
   if (!value || value.trim() === '') {
-    if (required) {
-      return { valid: false, error: 'Email address is required' }
-    }
-    return { valid: true }
+    return required ? invalid('Email address is required') : VALID
   }
 
   const trimmed = value.trim().toLowerCase()
 
-  // Check for basic format first
+  if (trimmed.length > 254) {
+    return invalid('Email address cannot exceed 254 characters')
+  }
   if (!trimmed.includes('@')) {
-    return {
-      valid: false,
-      error: 'Email must contain an @ symbol',
-    }
+    return invalid('Email must contain an @ symbol')
   }
 
   const parts = trimmed.split('@')
   if (parts.length !== 2) {
-    return {
-      valid: false,
-      error: 'Email must have exactly one @ symbol',
-    }
+    return invalid('Email must have exactly one @ symbol')
   }
 
   const [localPart, domain] = parts
 
-  // Validate local part (before @)
-  if (!localPart || localPart.length === 0) {
-    return {
-      valid: false,
-      error: 'Email local part (before @) cannot be empty',
-    }
+  if (!localPart) {
+    return invalid('Email local part (before @) cannot be empty')
   }
-
   if (localPart.length > 64) {
-    return {
-      valid: false,
-      error: 'Email local part cannot exceed 64 characters',
-    }
+    return invalid('Email local part cannot exceed 64 characters')
   }
-
-  // Check for invalid characters in local part
-  // RFC 5321 allows letters, numbers, and certain special chars
-  const localPartRegex = /^[a-z0-9!#$%&'*+/=?^_`{|}~.-]+$/
-  if (!localPartRegex.test(localPart)) {
-    return {
-      valid: false,
-      error: 'Email contains invalid characters before @',
-    }
+  if (!/^[a-z0-9!#$%&'*+/=?^_`{|}~.-]+$/.test(localPart)) {
+    return invalid('Email contains invalid characters before @')
   }
-
-  // Check for consecutive dots
   if (localPart.includes('..')) {
-    return {
-      valid: false,
-      error: 'Email cannot contain consecutive dots',
-    }
+    return invalid('Email cannot contain consecutive dots')
   }
-
-  // Check local part doesn't start or end with a dot
   if (localPart.startsWith('.') || localPart.endsWith('.')) {
-    return {
-      valid: false,
-      error: 'Email cannot start or end with a dot',
-    }
+    return invalid('Email cannot start or end with a dot')
   }
 
-  // Validate domain part (after @)
-  if (!domain || domain.length === 0) {
-    return {
-      valid: false,
-      error: 'Email domain (after @) cannot be empty',
-    }
+  if (!domain) {
+    return invalid('Email domain (after @) cannot be empty')
   }
-
   if (domain.length > 253) {
-    return {
-      valid: false,
-      error: 'Email domain cannot exceed 253 characters',
-    }
+    return invalid('Email domain cannot exceed 253 characters')
   }
-
-  // Domain must have at least one dot (e.g., example.com)
   if (!domain.includes('.')) {
-    return {
-      valid: false,
-      error: 'Email domain must include a top-level domain (e.g., .com)',
-    }
+    return invalid('Email domain must include a top-level domain (e.g., .com)')
   }
+  const domainError = checkDomainLabels(domain)
+  if (domainError) return invalid(`Email ${domainError}`)
 
-  // Split domain into labels
-  const domainLabels = domain.split('.')
-
-  // Check each domain label
-  for (const label of domainLabels) {
-    if (!label || label.length === 0) {
-      return {
-        valid: false,
-        error: 'Email domain cannot contain empty labels',
-      }
-    }
-
-    if (label.length > 63) {
-      return {
-        valid: false,
-        error: 'Email domain label cannot exceed 63 characters',
-      }
-    }
-
-    // Domain labels must start and end with alphanumeric
-    if (!/^[a-z0-9]/.test(label) || !/[a-z0-9]$/.test(label)) {
-      return {
-        valid: false,
-        error: 'Email domain labels must start and end with a letter or number',
-      }
-    }
-
-    // Domain labels can only contain alphanumeric and hyphens
-    if (!/^[a-z0-9-]+$/.test(label)) {
-      return {
-        valid: false,
-        error: 'Email domain contains invalid characters',
-      }
-    }
-  }
-
-  // Check TLD (last label) is at least 2 chars and all letters
-  const tld = domainLabels[domainLabels.length - 1]
-  if (tld.length < 2) {
-    return {
-      valid: false,
-      error: 'Email top-level domain must be at least 2 characters',
-    }
-  }
-
-  if (!/^[a-z]+$/.test(tld)) {
-    return {
-      valid: false,
-      error: 'Email top-level domain must contain only letters',
-    }
-  }
-
-  return { valid: true }
+  return VALID
 }
 
-// Phone validation with international format support
+/** Returns an error fragment ("domain ...") or undefined for a valid DNS name. */
+function checkDomainLabels(domain: string): string | undefined {
+  const labels = domain.split('.')
+  for (const label of labels) {
+    if (!label) return 'domain cannot contain empty labels'
+    if (label.length > 63) return 'domain label cannot exceed 63 characters'
+    if (!/^[a-z0-9]/.test(label) || !/[a-z0-9]$/.test(label)) {
+      return 'domain labels must start and end with a letter or number'
+    }
+    if (!/^[a-z0-9-]+$/.test(label)) return 'domain contains invalid characters'
+  }
+  const tld = labels[labels.length - 1]
+  if (tld.length < 2) return 'top-level domain must be at least 2 characters'
+  if (!/^[a-z]+$/.test(tld)) {
+    return 'top-level domain must contain only letters'
+  }
+  return undefined
+}
+
+// ---------------------------------------------------------------------------
+// Telephone (international format, E.164 digit limits)
+// ---------------------------------------------------------------------------
+
+/**
+ * International telephone number: an optional leading '+' and a country code
+ * that does not start with 0, then digits optionally grouped with spaces,
+ * dashes, dots or parentheses; 7 to 15 digits in total (E.164 maximum).
+ */
 export function validatePhone(
   value: string,
   required = true
 ): ValidationResult {
   if (!value || value.trim() === '') {
-    if (required) {
-      return { valid: false, error: 'Phone number is required' }
-    }
-    return { valid: true }
+    return required ? invalid('Phone number is required') : VALID
   }
 
   const trimmed = value.trim()
 
-  // Allow digits, spaces, dashes, plus sign, parentheses
-  const phoneRegex = /^[+\d\s\-()]+$/
-  if (!phoneRegex.test(trimmed)) {
-    return {
-      valid: false,
-      error: 'Phone number contains invalid characters',
-    }
+  if (!/^[+\d\s\-().]+$/.test(trimmed)) {
+    return invalid('Phone number contains invalid characters')
+  }
+  if (trimmed.indexOf('+', 1) !== -1) {
+    return invalid('The + sign may only appear at the start of the number')
+  }
+  if (!/^[+(\d]/.test(trimmed) || !/\d$/.test(trimmed)) {
+    return invalid(
+      'Phone number must start with + or a digit and end with a digit'
+    )
   }
 
-  // Extract only digits
   const digitsOnly = trimmed.replace(/\D/g, '')
-
-  // Must have at least 7 digits (minimum for a valid phone number)
   if (digitsOnly.length < 7) {
-    return {
-      valid: false,
-      error: 'Phone number must have at least 7 digits',
-    }
+    return invalid('Phone number must have at least 7 digits')
   }
-
-  // Maximum 15 digits (E.164 standard)
   if (digitsOnly.length > 15) {
-    return {
-      valid: false,
-      error: 'Phone number cannot exceed 15 digits',
-    }
+    return invalid('Phone number cannot exceed 15 digits')
   }
 
-  // If starts with +, it should be followed by a country code (1-3 digits)
   if (trimmed.startsWith('+')) {
-    // Ensure there are digits after the plus
-    const afterPlus = trimmed.substring(1).trim()
-    if (!afterPlus || !/^\d/.test(afterPlus.replace(/[\s\-()]/g, ''))) {
-      return {
-        valid: false,
-        error: 'Phone number must have digits after the country code (+)',
-      }
+    const afterPlus = trimmed.slice(1).replace(/[\s\-().]/g, '')
+    if (!/^[1-9]/.test(afterPlus)) {
+      return invalid('The country code after + cannot start with 0')
     }
   }
 
-  // Check for balanced parentheses if present
-  const openParens = (trimmed.match(/\(/g) || []).length
-  const closeParens = (trimmed.match(/\)/g) || []).length
-  if (openParens !== closeParens) {
-    return {
-      valid: false,
-      error: 'Phone number has unbalanced parentheses',
-    }
-  }
-
-  // Check that parentheses are properly nested
   let depth = 0
   for (const char of trimmed) {
     if (char === '(') depth++
     if (char === ')') depth--
     if (depth < 0) {
-      return {
-        valid: false,
-        error: 'Phone number has incorrectly nested parentheses',
-      }
+      return invalid('Phone number has incorrectly nested parentheses')
     }
   }
+  if (depth !== 0) {
+    return invalid('Phone number has unbalanced parentheses')
+  }
 
-  return { valid: true }
+  return VALID
 }
 
-// URL validation
+// ---------------------------------------------------------------------------
+// URL (http and https only)
+// ---------------------------------------------------------------------------
+
 export function validateURL(value: string): ValidationResult {
-  if (!value) {
-    return { valid: false, error: 'URL is required' }
+  if (!value || value.trim() === '') return invalid('URL is required')
+
+  const trimmed = value.trim()
+  if (!/^https?:\/\//i.test(trimmed)) {
+    return invalid('URL must start with http:// or https://')
   }
 
+  let url: URL
   try {
-    const url = new URL(value)
-    // Only allow http and https protocols
-    if (!['http:', 'https:'].includes(url.protocol)) {
-      return {
-        valid: false,
-        error: 'URL must use http or https protocol',
-      }
-    }
-    return { valid: true }
+    url = new URL(trimmed)
   } catch {
-    return {
-      valid: false,
-      error: 'Invalid URL format',
-    }
+    return invalid('Invalid URL format')
   }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+    return invalid('URL must use http or https protocol')
+  }
+  const host = url.hostname.toLowerCase()
+  if (!host.includes('.')) {
+    return invalid('URL must include a domain name, e.g. https://example.com')
+  }
+  if (checkDomainLabels(host)) {
+    return invalid('URL contains an invalid domain name')
+  }
+  return VALID
 }
 
-// Positive number validation
+// ---------------------------------------------------------------------------
+// Numbers
+// ---------------------------------------------------------------------------
+
+/** Number strictly greater than 0. */
 export function validatePositiveNumber(value: number | null): ValidationResult {
-  if (value === null) {
-    return { valid: false, error: 'Number is required' }
-  }
-
-  if (value < 0) {
-    return {
-      valid: false,
-      error: 'Value must be positive',
-    }
-  }
-
-  return { valid: true }
+  if (value === null) return invalid('Number is required')
+  if (!Number.isFinite(value)) return invalid('Value must be a number')
+  if (value <= 0) return invalid('Value must be greater than 0')
+  return VALID
 }
 
-// Percentage validation (0-100)
-export function validatePercentage(value: number | null): ValidationResult {
-  if (value === null) {
-    return { valid: false, error: 'Percentage is required' }
-  }
+/** Number greater than or equal to 0. */
+export function validateNonNegativeNumber(
+  value: number | null
+): ValidationResult {
+  if (value === null) return invalid('Number is required')
+  if (!Number.isFinite(value)) return invalid('Value must be a number')
+  if (value < 0) return invalid('Value cannot be negative')
+  return VALID
+}
 
-  if (value < 0 || value > 100) {
-    return {
-      valid: false,
-      error: 'Percentage must be between 0 and 100',
+/** Plain digits with thousands separators, never exponent notation. */
+function formatBound(value: number): string {
+  return value.toLocaleString('en-US', { maximumFractionDigits: 20 })
+}
+
+/**
+ * Whole number within [min, max]. There is no upper bound by default:
+ * xbrli:integerItemType is unbounded, and token supplies above 2^53 exist.
+ * Number inputs only accept values that a JavaScript number holds exactly
+ * (components/form/fields/number-input.ts), so a large stored integer is the
+ * number the user typed.
+ */
+export function validateInteger(
+  value: number | null,
+  min = 0,
+  max = Number.POSITIVE_INFINITY
+): ValidationResult {
+  if (value === null) return invalid('Number is required')
+  if (!Number.isFinite(value)) return invalid('Value must be a number')
+  if (!Number.isInteger(value)) return invalid('Value must be a whole number')
+  const hasMin = Number.isFinite(min)
+  const hasMax = Number.isFinite(max)
+  if (value < min || value > max) {
+    if (hasMin && hasMax) {
+      return invalid(
+        `Value must be between ${formatBound(min)} and ${formatBound(max)}`
+      )
     }
+    return invalid(
+      value < min
+        ? `Value must be at least ${formatBound(min)}`
+        : `Value must be at most ${formatBound(max)}`
+    )
   }
+  return VALID
+}
 
-  return { valid: true }
+/** Percentage in percentage points, 0 to 100. */
+export function validatePercentage(value: number | null): ValidationResult {
+  if (value === null) return invalid('Percentage is required')
+  if (!Number.isFinite(value)) return invalid('Percentage must be a number')
+  if (value < 0 || value > 100) {
+    return invalid('Percentage must be between 0 and 100')
+  }
+  return VALID
 }
 
 // Required text validation
 export function validateRequired(value: string): ValidationResult {
-  if (!value || value.trim() === '') {
-    return { valid: false, error: 'This field is required' }
-  }
-  return { valid: true }
+  if (!value || value.trim() === '') return invalid('This field is required')
+  return VALID
 }
 
-// Digital Token Identifier validation (basic format check)
+// ---------------------------------------------------------------------------
+// Identifiers
+// ---------------------------------------------------------------------------
+
+/** Digital Token Identifier, ISO 24165: 9 alphanumeric characters. */
 export function validateDTI(value: string): ValidationResult {
-  if (!value) {
-    return { valid: false, error: 'Digital Token Identifier is required' }
+  if (!value || value.trim() === '') {
+    return invalid('Digital Token Identifier is required')
   }
-
-  // DTI should be alphanumeric, typically 3-10 characters
-  if (!/^[A-Z0-9]{1,20}$/i.test(value)) {
-    return {
-      valid: false,
-      error: 'Invalid Digital Token Identifier format',
-    }
+  if (!/^[A-Z0-9]{9}$/.test(value.trim().toUpperCase())) {
+    return invalid(
+      'A Digital Token Identifier (ISO 24165) has exactly 9 letters or digits'
+    )
   }
-
-  return { valid: true }
+  return VALID
 }
 
-// MIC (Market Identifier Code) validation
-// Format: 4 uppercase letters
+/** Market Identifier Code, ISO 10383: 4 alphanumeric characters. */
 export function validateMIC(value: string): ValidationResult {
-  if (!value) {
-    return { valid: false, error: 'MIC is required' }
+  if (!value || value.trim() === '') return invalid('MIC is required')
+  if (!/^[A-Z0-9]{4}$/.test(value.trim().toUpperCase())) {
+    return invalid('A MIC (ISO 10383) has exactly 4 letters or digits')
   }
-
-  if (!/^[A-Z]{4}$/.test(value.toUpperCase())) {
-    return {
-      valid: false,
-      error: 'MIC must be exactly 4 letters',
-    }
-  }
-
-  return { valid: true }
+  return VALID
 }
