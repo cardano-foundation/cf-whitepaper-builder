@@ -1,8 +1,9 @@
 # Third-party notices
 
-This repository contains source code written by third parties. That code is
-**not** covered by the licence of the rest of this repository; it remains
-under the licence reproduced below.
+This repository is licensed under the Apache License 2.0 (see
+[LICENSE](LICENSE)). It also contains source code written by third parties.
+That code is **not** covered by the Apache License 2.0; it remains under the
+licence reproduced below.
 
 Dependencies installed from npm (see `package.json`) are not vendored here and
 are distributed under their own licences, which you can find in each package.

@@ -217,5 +217,8 @@ repository:
 
 Use of the hosted tool is governed by the Cardano Foundation Terms &
 Conditions and the [Specific Terms & Disclaimers](app/disclaimer/page.tsx).
-Third-party code vendored in this repository is listed in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The source code is licensed under the [Apache License 2.0](LICENSE), except
+for the third-party material listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): vendored code that keeps its
+own licence, the partner logos, and the schema generated from ESMA's taxonomy.
