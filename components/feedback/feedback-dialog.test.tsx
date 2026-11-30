@@ -63,18 +63,25 @@ describe('FeedbackDialog', () => {
 
   it('shows the privacy notice with a link to the privacy section', () => {
     const text = document.body.textContent ?? ''
+    expect(text).toContain('may be publicly visible')
+    expect(text).toContain('We do not ask for your name or email')
     expect(text).toContain(
-      'GitHub repository managed by the Cardano Foundation'
+      'Do not include personal data or confidential content'
     )
-    expect(text).toContain('Name and email are optional')
-    expect(text).toContain('Do not include confidential content')
     const link = document.querySelector('a[href="/disclaimer#privacy"]')
     expect(link).not.toBeNull()
   })
 
-  it('limits field lengths and hides the honeypot', () => {
-    expect(byLabel<HTMLInputElement>(/^Name/).maxLength).toBe(100)
-    expect(byLabel<HTMLInputElement>(/^Email/).maxLength).toBe(254)
+  it('asks only for a type and a message', () => {
+    const labels = Array.from(document.querySelectorAll('form label')).map(
+      (label) => (label.textContent ?? '').replace(/\s*\*$/, '').trim()
+    )
+    expect(labels).toEqual(['Type', 'Message', 'Leave this field empty'])
+    expect(document.querySelector('input[name="name"]')).toBeNull()
+    expect(document.querySelector('input[type="email"]')).toBeNull()
+  })
+
+  it('limits the message length and hides the honeypot', () => {
     expect(byLabel<HTMLTextAreaElement>(/^Message/).maxLength).toBe(4000)
     const honeypot = document.querySelector<HTMLInputElement>(
       'input[name="website"]'
@@ -110,7 +117,6 @@ describe('FeedbackDialog', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     await act(async () => {
-      setValue(byLabel(/^Name/), 'Ada')
       setValue(byLabel(/^Message/), 'The export button does nothing.')
     })
     await submit()
@@ -120,7 +126,6 @@ describe('FeedbackDialog', () => {
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
     expect(JSON.parse(String(init.body))).toEqual({
       type: 'general',
-      name: 'Ada',
       message: 'The export button does nothing.',
       website: '',
     })
@@ -152,38 +157,30 @@ describe('FeedbackDialog', () => {
     )
   })
 
-  it('shows every field problem at once and links each to its input', async () => {
+  it('links the message problem to the message field and clears it on edit', async () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
     await act(async () => {
-      setValue(byLabel(/^Email/), 'not-an-email')
       setValue(byLabel(/^Message/), 'short')
     })
     await submit()
     expect(fetchMock).not.toHaveBeenCalled()
-    const alert = document.querySelector('[role="alert"]')?.textContent ?? ''
-    expect(alert).toMatch(/valid email address/)
-    expect(alert).toMatch(/at least 10 characters/)
 
-    const emailInput = byLabel<HTMLInputElement>(/^Email/)
     const messageInput = byLabel<HTMLTextAreaElement>(/^Message/)
-    expect(emailInput.getAttribute('aria-invalid')).toBe('true')
     expect(messageInput.getAttribute('aria-invalid')).toBe('true')
-    const emailError = document.getElementById(
-      emailInput.getAttribute('aria-describedby') ?? ''
-    )
-    expect(emailError?.textContent).toMatch(/valid email address/)
-    expect(messageInput.getAttribute('aria-describedby')).toMatch(
-      /message-error/
-    )
-
-    // Fixing one field keeps the other field's error.
-    await act(async () => {
-      setValue(emailInput, 'ada@example.org')
-    })
-    expect(emailInput.getAttribute('aria-invalid')).toBeNull()
-    expect(document.querySelector('[role="alert"]')?.textContent).toMatch(
+    const describedBy = messageInput.getAttribute('aria-describedby') ?? ''
+    expect(describedBy).toMatch(/message-error/)
+    const errorId = describedBy
+      .split(' ')
+      .find((id) => /message-error/.test(id))
+    expect(document.getElementById(errorId ?? '')?.textContent).toMatch(
       /at least 10 characters/
     )
+
+    await act(async () => {
+      setValue(messageInput, 'The export button does nothing.')
+    })
+    expect(messageInput.getAttribute('aria-invalid')).toBeNull()
+    expect(document.querySelector('[role="alert"]')).toBeNull()
   })
 })

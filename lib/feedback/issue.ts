@@ -64,22 +64,12 @@ export function buildIssueBody(
   submission: FeedbackSubmission,
   meta: FeedbackIssueMeta = {}
 ): string {
-  const optional = (value: string | undefined) =>
-    value ? fencedBlock(value) : '_Not provided_'
   const build = [meta.appVersion, meta.buildId && `(${meta.buildId})`]
     .filter(Boolean)
     .join(' ')
 
   return [
     `**Type:** ${FEEDBACK_TYPE_LABELS[submission.type]}`,
-    '',
-    '**Name**',
-    '',
-    optional(submission.name),
-    '',
-    '**Email**',
-    '',
-    optional(submission.email),
     '',
     '**Message**',
     '',

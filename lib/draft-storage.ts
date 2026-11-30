@@ -24,7 +24,7 @@ export const DRAFT_HANDOFF_WARNINGS_KEY = 'whitepaper-draft-warnings'
  * notice tells users who exported before this date to export again.
  * RELEASE CHECKLIST: set it to the actual production deploy date.
  */
-export const OTHR_EXPORT_FIX_RELEASE_DATE = '2026-11-26'
+export const OTHR_EXPORT_FIX_RELEASE_DATE = '2026-11-30'
 
 /**
  * localStorage flag: the user dismissed the one-time notice that OTHR exports

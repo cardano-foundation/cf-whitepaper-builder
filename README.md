@@ -81,7 +81,7 @@ pnpm dev                     # http://localhost:3000
 | Variable               | Used by                   | Notes                                                                                                                                                                                                                                                                                                                                    |
 | ---------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `GITHUB_TOKEN`         | `/api/feedback` (server)  | Fine-grained personal access token with **Issues: read and write** on the feedback repository only, and no other permissions. Never expose it to the client.                                                                                                                                                                             |
-| `GITHUB_REPO`          | `/api/feedback` (server)  | `owner/name` of the repository that receives feedback issues. Use a private repository: submissions can contain names and e-mail addresses.                                                                                                                                                                                              |
+| `GITHUB_REPO`          | `/api/feedback` (server)  | `owner/name` of the repository that receives feedback issues. The form collects only a feedback type and a message, but people can still type personal data into the message, which matters if the repository is public.                                                                                                                 |
 | `NEXT_PUBLIC_SITE_URL` | Metadata, sitemap, robots | Public origin of the deployment, e.g. `https://example.org` (no trailing slash). Used for canonical URLs and Open Graph images. Required for self-hosted production builds: without it the build logs a warning, is marked noindex, and canonical/Open Graph URLs fall back to `http://localhost:3000`. Not needed on Vercel production. |
 
 Without `GITHUB_TOKEN` and `GITHUB_REPO` the app works normally; only the
@@ -200,8 +200,9 @@ repository:
 - Set `GITHUB_TOKEN`, `GITHUB_REPO` and `NEXT_PUBLIC_SITE_URL` for
   Production (and Preview, if previews should send feedback; otherwise leave
   the token unset there).
-- Point `GITHUB_REPO` at a private repository and review its collaborators:
-  feedback issues can contain names and e-mail addresses.
+- Decide who may read the repository in `GITHUB_REPO`. The feedback form
+  collects only a feedback type and a message, and tells people that issues
+  may be publicly visible, but a message can still contain personal data.
 - Protect preview deployments (Vercel Deployment Protection) so drafts of the
   site are not indexed.
 - Confirm that no analytics or other third-party scripts are enabled in the

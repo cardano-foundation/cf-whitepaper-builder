@@ -13,8 +13,6 @@ export const FEEDBACK_TYPE_LABELS: Readonly<Record<FeedbackType, string>> = {
 }
 
 export const FEEDBACK_LIMITS = {
-  nameMax: 100,
-  emailMax: 254,
   messageMin: 10,
   messageMax: 4000,
 } as const
@@ -28,22 +26,28 @@ export const FEEDBACK_MAX_BODY_BYTES = 32 * 1024
  */
 export const FEEDBACK_HONEYPOT_FIELD = 'website'
 
+/**
+ * Keys an earlier version of the form sent. The form no longer asks for a
+ * name or an e-mail address; a page that was open across the change may still
+ * send them, so they are accepted and discarded unread instead of failing the
+ * whole submission.
+ */
+const DISCARDED_KEYS = new Set<string>(['name', 'email'])
+
 const ALLOWED_KEYS = new Set<string>([
   'type',
-  'name',
-  'email',
   'message',
   FEEDBACK_HONEYPOT_FIELD,
+  ...DISCARDED_KEYS,
 ])
 
+/** What is stored: the feedback type and the message, nothing about the sender. */
 export interface FeedbackSubmission {
   type: FeedbackType
-  name?: string
-  email?: string
   message: string
 }
 
-export type FeedbackField = 'type' | 'name' | 'email' | 'message' | 'body'
+export type FeedbackField = 'type' | 'message' | 'body'
 
 export type FeedbackValidation =
   | { ok: true; value: FeedbackSubmission; honeypot: boolean }
@@ -51,11 +55,6 @@ export type FeedbackValidation =
 
 // Control characters except tab and line feed, plus C1 controls.
 const CONTROL_CHARS = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F]/g
-const SINGLE_LINE_CONTROL_CHARS = /[\u0000-\u001F\u007F-\u009F]/g
-
-/** Deliberately simple: one @, no spaces or brackets, a dot in the domain. */
-const EMAIL_PATTERN =
-  /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:".]+(?:\.[^\s@<>()[\]\\,;:".]+)+$/
 
 export function isFeedbackType(value: unknown): value is FeedbackType {
   return (
@@ -64,21 +63,9 @@ export function isFeedbackType(value: unknown): value is FeedbackType {
   )
 }
 
-/** Trims and collapses a single-line value (name, e-mail). */
-export function normaliseSingleLine(value: string): string {
-  return value
-    .replace(SINGLE_LINE_CONTROL_CHARS, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-}
-
 /** Normalises line endings, drops control characters and trims. */
 export function normaliseMessage(value: string): string {
   return value.replace(/\r\n?/g, '\n').replace(CONTROL_CHARS, '').trim()
-}
-
-export function isValidFeedbackEmail(value: string): boolean {
-  return value.length <= FEEDBACK_LIMITS.emailMax && EMAIL_PATTERN.test(value)
 }
 
 /** Message length rule shared by the counter in the dialog and the server. */
@@ -91,32 +78,6 @@ export function messageLengthError(message: string): string | null {
     return `Please keep your message under ${messageMax} characters.`
   }
   return null
-}
-
-const NAME_TOO_LONG = `Please keep your name under ${FEEDBACK_LIMITS.nameMax} characters.`
-const INVALID_EMAIL = 'Please enter a valid email address or leave it empty.'
-
-/** The fields a person types into in the feedback dialog. */
-export type FeedbackInputField = 'name' | 'email' | 'message'
-
-/**
- * Every problem with the typed fields at once, so the dialog can show them
- * together. Uses the same rules and messages as validateFeedback().
- */
-export function getFeedbackFieldErrors(input: {
-  name: string
-  email: string
-  message: string
-}): Partial<Record<FeedbackInputField, string>> {
-  const errors: Partial<Record<FeedbackInputField, string>> = {}
-  if (normaliseSingleLine(input.name).length > FEEDBACK_LIMITS.nameMax) {
-    errors.name = NAME_TOO_LONG
-  }
-  const email = normaliseSingleLine(input.email)
-  if (email && !isValidFeedbackEmail(email)) errors.email = INVALID_EMAIL
-  const lengthError = messageLengthError(normaliseMessage(input.message))
-  if (lengthError) errors.message = lengthError
-  return errors
 }
 
 function optionalString(
@@ -150,24 +111,6 @@ export function validateFeedback(input: unknown): FeedbackValidation {
     return { ok: false, field: 'body', error: 'Invalid request.' }
   }
 
-  const nameRaw = optionalString(record, 'name')
-  if (!nameRaw.ok) {
-    return { ok: false, field: 'name', error: 'Please enter a valid name.' }
-  }
-  const name = normaliseSingleLine(nameRaw.value)
-  if (name.length > FEEDBACK_LIMITS.nameMax) {
-    return { ok: false, field: 'name', error: NAME_TOO_LONG }
-  }
-
-  const emailRaw = optionalString(record, 'email')
-  if (!emailRaw.ok) {
-    return { ok: false, field: 'email', error: 'Please enter a valid email.' }
-  }
-  const email = normaliseSingleLine(emailRaw.value)
-  if (email && !isValidFeedbackEmail(email)) {
-    return { ok: false, field: 'email', error: INVALID_EMAIL }
-  }
-
   if (typeof record.message !== 'string') {
     return { ok: false, field: 'message', error: 'Please enter a message.' }
   }
@@ -175,8 +118,9 @@ export function validateFeedback(input: unknown): FeedbackValidation {
   const lengthError = messageLengthError(message)
   if (lengthError) return { ok: false, field: 'message', error: lengthError }
 
-  const value: FeedbackSubmission = { type: record.type, message }
-  if (name) value.name = name
-  if (email) value.email = email
-  return { ok: true, value, honeypot: honeypot.value.trim() !== '' }
+  return {
+    ok: true,
+    value: { type: record.type, message },
+    honeypot: honeypot.value.trim() !== '',
+  }
 }

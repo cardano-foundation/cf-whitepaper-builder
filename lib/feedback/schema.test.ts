@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  FEEDBACK_LIMITS,
-  isValidFeedbackEmail,
-  messageLengthError,
-  validateFeedback,
-} from './schema'
+import { FEEDBACK_LIMITS, messageLengthError, validateFeedback } from './schema'
 
 const valid = { type: 'bug', message: 'The export button does nothing.' }
 
@@ -18,33 +13,34 @@ describe('validateFeedback', () => {
     })
   })
 
-  it('normalises and keeps optional fields', () => {
+  it('normalises the message', () => {
     const result = validateFeedback({
       ...valid,
-      name: '  Ada \n Lovelace ',
-      email: ' ada@example.org ',
       message: '  line one\r\nline two\u0001  ',
       website: '',
     })
     expect(result).toEqual({
       ok: true,
-      value: {
-        type: 'bug',
-        name: 'Ada Lovelace',
-        email: 'ada@example.org',
-        message: 'line one\nline two',
-      },
+      value: { type: 'bug', message: 'line one\nline two' },
       honeypot: false,
     })
   })
 
-  it('drops empty optional fields', () => {
-    const result = validateFeedback({ ...valid, name: '   ', email: '' })
-    expect(result.ok && result.value).toEqual({
-      type: 'bug',
-      message: valid.message,
-    })
-  })
+  it.each([
+    ['strings', { name: 'Ada Lovelace', email: 'ada@example.org' }],
+    ['empty strings', { name: '', email: '' }],
+    ['non-strings', { name: { a: 1 }, email: 42 }],
+  ])(
+    'discards a name and an e-mail sent by an older form (%s)',
+    (_label, legacy) => {
+      const result = validateFeedback({ ...valid, ...legacy })
+      expect(result).toEqual({
+        ok: true,
+        value: { type: 'bug', message: valid.message },
+        honeypot: false,
+      })
+    }
+  )
 
   it('flags a filled honeypot', () => {
     const result = validateFeedback({ ...valid, website: 'http://spam' })
@@ -66,47 +62,32 @@ describe('validateFeedback', () => {
     ['short message', { ...valid, message: 'too short' }],
     ['whitespace message', { ...valid, message: '      \n         ' }],
     ['long message', { ...valid, message: 'x'.repeat(4001) }],
-    ['object name', { ...valid, name: { a: 1 } }],
-    ['long name', { ...valid, name: 'n'.repeat(101) }],
-    ['bad email', { ...valid, email: 'not-an-email' }],
-    [
-      'markdown email',
-      { ...valid, email: '![px](https://evil.example/t.gif)' },
-    ],
-    ['long email', { ...valid, email: `${'a'.repeat(250)}@b.co` }],
     ['number honeypot', { ...valid, website: 1 }],
   ])('rejects %s', (_label, input) => {
     expect(validateFeedback(input).ok).toBe(false)
   })
 
-  it('accepts exactly the maximum lengths', () => {
+  it('accepts exactly the maximum length', () => {
     const result = validateFeedback({
       ...valid,
-      name: 'n'.repeat(FEEDBACK_LIMITS.nameMax),
       message: 'm'.repeat(FEEDBACK_LIMITS.messageMax),
     })
     expect(result.ok).toBe(true)
   })
 
   it('reports the failing field', () => {
-    expect(validateFeedback({ ...valid, email: 'x' })).toMatchObject({
+    expect(validateFeedback({ ...valid, message: 'x' })).toMatchObject({
       ok: false,
-      field: 'email',
+      field: 'message',
+    })
+    expect(validateFeedback({ ...valid, type: 'x' })).toMatchObject({
+      ok: false,
+      field: 'type',
     })
   })
 })
 
 describe('helpers', () => {
-  it('isValidFeedbackEmail', () => {
-    expect(isValidFeedbackEmail('a@b.co')).toBe(true)
-    expect(isValidFeedbackEmail('first.last+tag@sub.example.org')).toBe(true)
-    expect(isValidFeedbackEmail('a@b')).toBe(false)
-    expect(isValidFeedbackEmail('a b@c.de')).toBe(false)
-    expect(isValidFeedbackEmail('a@@c.de')).toBe(false)
-    expect(isValidFeedbackEmail('<a@c.de>')).toBe(false)
-    expect(isValidFeedbackEmail('a@c..de')).toBe(false)
-  })
-
   it('messageLengthError', () => {
     expect(messageLengthError('x'.repeat(10))).toBeNull()
     expect(messageLengthError('x'.repeat(9))).toMatch(/at least 10/)
