@@ -94,7 +94,7 @@ describe('POST /api/feedback', () => {
     ['null body', 'null'],
     ['number message', JSON.stringify({ type: 'bug', message: 12345 })],
     ['array message', JSON.stringify({ type: 'bug', message: ['a'] })],
-    ['object name', JSON.stringify({ ...valid, name: { a: 1 } })],
+    ['object honeypot', JSON.stringify({ ...valid, website: { a: 1 } })],
     ['unknown key', JSON.stringify({ ...valid, admin: true })],
   ])('returns 400 for %s', async (_label, raw) => {
     const res = await POST(request(null, {}, raw))

@@ -68,27 +68,27 @@ describe('buildFeedbackIssue', () => {
     const issue = buildFeedbackIssue(
       {
         type: 'general',
-        name: '@some-org/everyone',
-        email: 'a@b.co',
         message: '# URGENT\n![px](https://evil.example/t.gif) @octocat',
       },
       { appVersion: '1.0.0', buildId: 'abc1234' }
     )
     expect(issue.labels).toEqual(['feedback:general'])
-    expect(issue.body).toContain('```text\n@some-org/everyone\n```')
-    expect(issue.body).toContain('```text\na@b.co\n```')
     expect(issue.body).toContain(
       '```text\n# URGENT\n![px](https://evil.example/t.gif) @octocat\n```'
     )
     expect(issue.body).toContain('version 1.0.0 (abc1234)')
   })
 
-  it('marks missing optional fields', () => {
+  it('contains only the type, the message and the build, nothing about the sender', () => {
     const issue = buildFeedbackIssue({
       type: 'bug',
       message: 'Something broke.',
     })
-    expect(issue.body.match(/_Not provided_/g)).toHaveLength(2)
+    expect(issue.body).not.toMatch(/name|e-?mail/i)
+    expect(issue.body.match(/^\*\*[^*]+\*\*/gm)).toEqual([
+      '**Type:**',
+      '**Message**',
+    ])
     expect(issue.labels).toEqual(['feedback:bug'])
   })
 })

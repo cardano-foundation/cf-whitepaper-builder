@@ -5,7 +5,7 @@
  */
 
 /** Bump when the Specific Terms & Disclaimers change materially. */
-export const TERMS_VERSION = '2026-11-26'
+export const TERMS_VERSION = '2026-11-30'
 
 // Bumped from `mica-consent` when the two-checkbox flow replaced the
 // three-way one; stale records must not satisfy the gate.
