@@ -183,14 +183,13 @@ export default function DisclaimerPage() {
 
         <h3 className={subheadingClass}>Feedback form</h3>
         <p className="mb-3">
-          The feedback form in the editor is optional. If you use it, the type
-          of feedback, your message and, if you enter them, your name and e-mail
-          address are sent to this site&apos;s server, which files them as an
-          issue in a GitHub repository managed by the Cardano Foundation for
-          this Tool. The maintainers of that repository can read your
-          submission. The repository is hosted by GitHub, Inc., which is based
-          in the United States, so your submission may be processed there (see
-          the{' '}
+          The feedback form in the editor is optional and does not ask for your
+          name or e-mail address. If you use it, the type of feedback and your
+          message are sent to this site&apos;s server, which files them as an
+          issue in the Tool&apos;s GitHub repository. Issues in that repository
+          may be publicly visible, so anyone may be able to read what you write.
+          The repository is hosted by GitHub, Inc., which is based in the United
+          States, so your submission may be processed there (see the{' '}
           <ExternalLink href={EXTERNAL_LINKS.githubPrivacy}>
             GitHub General Privacy Statement
           </ExternalLink>
@@ -209,8 +208,8 @@ export default function DisclaimerPage() {
           in the Privacy Policy linked below.
         </p>
         <p className="mb-3">
-          Do not include confidential white paper content, or personal data of
-          other people, in your feedback.
+          Do not include confidential white paper content or personal data,
+          yours or other people&apos;s, in your feedback.
         </p>
 
         <h3 className={subheadingClass}>Hosting</h3>
