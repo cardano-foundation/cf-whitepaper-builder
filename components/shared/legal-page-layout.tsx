@@ -1,18 +1,25 @@
-'use client'
-
 import Link from 'next/link'
+
 import { ArrowLeft, Scale } from 'lucide-react'
 
 import { Footer } from '@/components/shared/footer'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 
+import { formatLegalDate } from './legal-date'
+
 interface LegalPageLayoutProps {
   title: string
+  /** YYYY-MM-DD; shown as "Last updated" under the title. */
+  lastUpdated?: string
   children: React.ReactNode
 }
 
-export function LegalPageLayout({ title, children }: LegalPageLayoutProps) {
+export function LegalPageLayout({
+  title,
+  lastUpdated,
+  children,
+}: LegalPageLayoutProps) {
   return (
     <div className="bg-background relative flex min-h-screen flex-col">
       {/* Subtle background pattern */}
@@ -24,19 +31,22 @@ export function LegalPageLayout({ title, children }: LegalPageLayoutProps) {
       {/* Header */}
       <header className="border-border bg-background/80 relative z-10 border-b px-6 py-4 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <div className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3 rounded-lg">
             <div className="bg-primary flex h-10 w-10 items-center justify-center rounded-lg">
-              <Scale className="text-primary-foreground h-5 w-5" />
+              <Scale
+                className="text-primary-foreground h-5 w-5"
+                aria-hidden="true"
+              />
             </div>
             <div>
-              <h1 className="text-foreground text-lg font-semibold tracking-tight">
-                MiCA Whitepaper Generator
-              </h1>
+              <p className="text-foreground text-lg font-semibold tracking-tight">
+                MiCA White Paper Generator
+              </p>
               <p className="text-muted-foreground text-xs">
                 MiCA white papers made easy
               </p>
             </div>
-          </div>
+          </Link>
           <ThemeToggle />
         </div>
       </header>
@@ -46,18 +56,22 @@ export function LegalPageLayout({ title, children }: LegalPageLayoutProps) {
         <div className="mx-auto w-full max-w-3xl">
           <Button variant="ghost" size="sm" className="mb-6" asChild>
             <Link href="/">
-              <ArrowLeft className="mr-2 h-4 w-4" />
+              <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
               Back to Home
             </Link>
           </Button>
 
-          <h2 className="text-foreground mb-8 text-3xl font-bold tracking-tight">
+          <h1 className="text-foreground text-3xl font-bold tracking-tight">
             {title}
-          </h2>
+          </h1>
+          {lastUpdated ? (
+            <p className="text-muted-foreground mt-2 text-sm">
+              Last updated:{' '}
+              <time dateTime={lastUpdated}>{formatLegalDate(lastUpdated)}</time>
+            </p>
+          ) : null}
 
-          <div className="prose prose-sm dark:prose-invert text-muted-foreground max-w-none">
-            {children}
-          </div>
+          <div className="text-muted-foreground mt-8">{children}</div>
         </div>
       </main>
 
