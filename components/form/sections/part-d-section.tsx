@@ -4,209 +4,267 @@ import { Plus, Trash2 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
-import { EU_COUNTRIES, PERSON_TYPES } from '@/lib/types/whitepaper'
+import { ISO_COUNTRIES } from '@/lib/iso-countries'
+import {
+  appliesField,
+  bindField,
+  bindRowField,
+  withRecommendation,
+} from '@/lib/othr/form-binding'
+import { PERSON_TYPES, type PersonType } from '@/lib/types/whitepaper'
 
 import { BooleanField, MarkdownField, SelectField, TextField } from '../fields'
 import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
+import {
+  ROW_HEADING_ATTRIBUTE,
+  ROW_HEADING_CLASS,
+  useRowRemovalFocus,
+} from './use-row-removal-focus'
+
+const PERSONS = 'partD.personsInvolved' as const
 
 export function PartDSection() {
   const {
     data,
     updateSection,
+    getFieldState,
     addProjectPerson,
     removeProjectPerson,
     updateProjectPerson,
   } = useWhitepaper()
   const { partD } = data
-
-  const handleUpdate = (field: keyof typeof partD, value: unknown) => {
-    updateSection('partD', { [field]: value })
-  }
+  const { listRef, addRef, focusAfterRemoval } = useRowRemovalFocus()
+  const field = (key: string, label?: string) =>
+    bindField(getFieldState, key, label)
+  const noDtiHint =
+    'Required when no Digital Token Identifier is given in F.13.'
 
   return (
     <SectionWrapper sectionId="partD">
       <div className="space-y-8">
-        {/* Project identification */}
+        <TextField
+          {...field('partD.projectName')}
+          value={partD.projectName}
+          onChange={(value) => updateSection('partD', { projectName: value })}
+          placeholder="Name of the crypto-asset project"
+          hint="If different from the name of the offeror or person seeking admission to trading."
+        />
+
         <FieldGrid columns={2}>
           <TextField
-            label="D.1 Crypto-asset project name"
-            fieldId="partD-projectName"
-            value={partD.projectName}
-            onChange={(value) => handleUpdate('projectName', value)}
-            required
-            placeholder="Name of the crypto-asset project"
+            {...field('partD.cryptoAssetName')}
+            value={partD.cryptoAssetName}
+            onChange={(value) =>
+              updateSection('partD', { cryptoAssetName: value })
+            }
+            placeholder="Name of the crypto-asset"
+            hint={noDtiHint}
           />
           <TextField
-            label="D.2 Crypto-asset name"
-            fieldId="partD-cryptoAssetName"
-            value={partD.cryptoAssetName}
-            onChange={(value) => handleUpdate('cryptoAssetName', value)}
-            required
-            placeholder="Name of the crypto-asset"
+            {...field('partD.abbreviation')}
+            value={partD.abbreviation}
+            onChange={(value) =>
+              updateSection('partD', { abbreviation: value })
+            }
+            placeholder="e.g. EXT"
+            hint={`Abbreviation or ticker. ${noDtiHint}`}
           />
         </FieldGrid>
 
-        <TextField
-          label="D.3 Abbreviation"
-          fieldId="partD-abbreviation"
-          value={partD.abbreviation}
-          onChange={(value) => handleUpdate('abbreviation', value)}
-          required
-          placeholder="e.g., BTC, ETH"
-          maxLength={10}
-        />
-
         <MarkdownField
-          label="D.4 Crypto-asset project description"
-          fieldId="partD-projectDescription"
+          {...field('partD.projectDescription')}
           value={partD.projectDescription}
-          onChange={(value) => handleUpdate('projectDescription', value)}
-          required
-          placeholder="Provide a detailed description of the crypto-asset project..."
+          onChange={(value) =>
+            updateSection('partD', { projectDescription: value })
+          }
+          placeholder="Provide a brief description of the crypto-asset project..."
           rows={6}
         />
 
-        {/* Persons involved */}
-        <Subsection title="D.5 Details of all natural or legal persons involved in implementation of crypto-asset project">
-          <div className="space-y-4">
+        <Subsection title="D.5 Persons involved in the implementation of the project">
+          <p className="text-muted-foreground text-sm">
+            Advisors, development team, crypto-asset service providers and other
+            persons involved in implementing the project, with their business
+            address and the domicile of the company.
+          </p>
+          <div ref={listRef} className="space-y-4">
             {partD.personsInvolved.map((person, index) => (
-              <div
+              <fieldset
                 key={person.id}
                 className="border-border bg-background rounded-lg border p-4"
               >
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-foreground text-sm font-medium">
+                  <legend
+                    {...{ [ROW_HEADING_ATTRIBUTE]: '' }}
+                    tabIndex={-1}
+                    className={`text-foreground text-sm font-medium ${ROW_HEADING_CLASS}`}
+                  >
                     Person #{index + 1}
-                  </span>
+                  </legend>
                   {partD.personsInvolved.length > 1 && (
                     <Button
+                      type="button"
                       variant="ghost"
                       size="sm"
-                      onClick={() => removeProjectPerson(index)}
+                      onClick={() => {
+                        removeProjectPerson(index)
+                        focusAfterRemoval(index)
+                      }}
                       className="text-destructive hover:bg-destructive/10 h-8"
+                      aria-label={`Remove person #${index + 1}`}
                     >
-                      <Trash2 className="mr-1 h-4 w-4" />
+                      <Trash2 className="mr-1 h-4 w-4" aria-hidden="true" />
                       Remove
                     </Button>
                   )}
                 </div>
                 <FieldGrid columns={2}>
                   <SelectField
-                    label="Type of person"
-                    fieldId={`partD-person-${person.id}-type`}
+                    {...bindRowField(
+                      getFieldState,
+                      PERSONS,
+                      index,
+                      person.id,
+                      'type',
+                      'Type of person'
+                    )}
                     value={person.type}
                     onChange={(value) =>
-                      updateProjectPerson(index, { type: value })
+                      updateProjectPerson(index, {
+                        type: value as PersonType | '',
+                      })
                     }
                     options={PERSON_TYPES}
-                    required
                     placeholder="Select type"
                   />
                   <TextField
-                    label="Name of person"
-                    fieldId={`partD-person-${person.id}-name`}
+                    {...bindRowField(
+                      getFieldState,
+                      PERSONS,
+                      index,
+                      person.id,
+                      'name',
+                      'Name of person'
+                    )}
                     value={person.name}
                     onChange={(value) =>
                       updateProjectPerson(index, { name: value })
                     }
-                    required
-                    placeholder="Full name"
+                    placeholder="Name of the person or company"
                   />
                   <TextField
-                    label="Business address of person"
-                    fieldId={`partD-person-${person.id}-address`}
+                    {...bindRowField(
+                      getFieldState,
+                      PERSONS,
+                      index,
+                      person.id,
+                      'businessAddress',
+                      'Business address of person'
+                    )}
                     value={person.businessAddress}
                     onChange={(value) =>
                       updateProjectPerson(index, { businessAddress: value })
                     }
-                    required
                     placeholder="Business address"
                   />
                   <SelectField
-                    label="Domicile of company"
-                    fieldId={`partD-person-${person.id}-domicile`}
+                    {...bindRowField(
+                      getFieldState,
+                      PERSONS,
+                      index,
+                      person.id,
+                      'domicile',
+                      'Domicile of company'
+                    )}
                     value={person.domicile}
                     onChange={(value) =>
                       updateProjectPerson(index, { domicile: value })
                     }
-                    options={EU_COUNTRIES}
+                    options={ISO_COUNTRIES}
                     placeholder="Select country"
                   />
                 </FieldGrid>
-              </div>
+              </fieldset>
             ))}
             <Button
+              ref={addRef}
+              type="button"
               variant="outline"
               onClick={addProjectPerson}
               className="text-muted-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary w-full border-dashed"
             >
-              <Plus className="mr-2 h-4 w-4" />
-              Add person involved in project
+              <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
+              Add person involved in the project
             </Button>
           </div>
         </Subsection>
 
-        {/* Utility token */}
         <BooleanField
-          label="D.6 Utility token classification"
-          fieldId="partD-utilityTokenClassification"
+          {...field('partD.utilityTokenClassification')}
           value={partD.utilityTokenClassification}
           onChange={(value) =>
-            handleUpdate('utilityTokenClassification', value)
+            updateSection('partD', { utilityTokenClassification: value })
           }
-          hint="Is this crypto-asset classified as a utility token?"
+          hint="Whether the crypto-asset project concerns utility tokens. Your answer also decides statement 05 and field 09."
         />
 
-        {partD.utilityTokenClassification === true && (
+        {appliesField(getFieldState, 'partD.keyFeaturesForUtility') && (
           <MarkdownField
-            label="D.7 Key features of goods or services for utility token projects"
-            fieldId="partD-keyFeatures"
+            {...field('partD.keyFeaturesForUtility')}
             value={partD.keyFeaturesForUtility}
-            onChange={(value) => handleUpdate('keyFeaturesForUtility', value)}
-            placeholder="Describe the key features of goods or services..."
+            onChange={(value) =>
+              updateSection('partD', { keyFeaturesForUtility: value })
+            }
+            placeholder="Key features of the goods or services to be developed..."
             rows={4}
           />
         )}
 
-        {/* Plans for the token */}
         <Subsection title="D.8 Plans for the token">
           <MarkdownField
-            label="Description of past milestones"
-            fieldId="partD-pastMilestones"
+            {...field('partD.pastMilestones', 'Description of past milestones')}
             value={partD.pastMilestones}
-            onChange={(value) => handleUpdate('pastMilestones', value)}
-            required
+            onChange={(value) =>
+              updateSection('partD', { pastMilestones: value })
+            }
+            hint={withRecommendation(getFieldState, 'partD.pastMilestones')}
             placeholder="Describe milestones already achieved..."
             rows={4}
           />
           <MarkdownField
-            label="Description of future milestones"
-            fieldId="partD-futureMilestones"
+            {...field(
+              'partD.futureMilestones',
+              'Description of future milestones'
+            )}
             value={partD.futureMilestones}
-            onChange={(value) => handleUpdate('futureMilestones', value)}
-            required
-            placeholder="Describe planned future milestones and roadmap..."
+            onChange={(value) =>
+              updateSection('partD', { futureMilestones: value })
+            }
+            hint={withRecommendation(getFieldState, 'partD.futureMilestones')}
+            placeholder="Describe planned future milestones..."
             rows={4}
           />
         </Subsection>
 
         <MarkdownField
-          label="D.9 Resource allocation"
-          fieldId="partD-resourceAllocation"
+          {...field('partD.resourceAllocation')}
           value={partD.resourceAllocation}
-          onChange={(value) => handleUpdate('resourceAllocation', value)}
-          required
-          placeholder="Describe how resources are allocated to the project..."
+          onChange={(value) =>
+            updateSection('partD', { resourceAllocation: value })
+          }
+          hint="Where applicable, resources (including financial resources) already allocated to the project."
+          placeholder="Describe the resources allocated to the project..."
           rows={4}
         />
 
         <MarkdownField
-          label="D.10 Planned use of collected funds or other tokens"
-          fieldId="partD-plannedUse"
+          {...field('partD.plannedUseOfFunds')}
           value={partD.plannedUseOfFunds}
-          onChange={(value) => handleUpdate('plannedUseOfFunds', value)}
-          required
-          placeholder="Describe the planned use of funds raised..."
+          onChange={(value) =>
+            updateSection('partD', { plannedUseOfFunds: value })
+          }
+          hint="Where applicable, the planned use of any funds or other crypto-assets collected."
+          placeholder="Describe how collected funds or crypto-assets will be used..."
           rows={4}
         />
       </div>

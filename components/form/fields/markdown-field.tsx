@@ -1,6 +1,12 @@
 'use client'
 
-import { useCallback, useRef, useState } from 'react'
+import {
+  type KeyboardEvent,
+  type MouseEvent,
+  useCallback,
+  useRef,
+  useState,
+} from 'react'
 
 import {
   Bold,
@@ -16,10 +22,16 @@ import {
 
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import { markdownToHtml } from '@/lib/markdown'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
+import { exceedsMarkdownLimits, markdownToHtml } from '@/lib/markdown'
 import { cn } from '@/lib/utils'
 
 import { FormField } from './form-field'
+import { type MarkdownAction, applyMarkdownAction } from './markdown-actions'
 
 interface MarkdownFieldProps {
   label: string
@@ -34,20 +46,67 @@ interface MarkdownFieldProps {
   className?: string
 }
 
-type ToolbarAction =
-  | { type: 'wrap'; before: string; after: string }
-  | { type: 'line-prefix'; prefix: string }
-  | { type: 'link' }
+interface ToolbarItem {
+  icon: typeof Bold
+  label: string
+  /** Shortcut letter used with Ctrl (Windows/Linux) or Cmd (macOS). */
+  shortcut?: string
+  action: MarkdownAction
+}
 
-const TOOLBAR_ITEMS: { icon: typeof Bold; label: string; action: ToolbarAction }[] = [
-  { icon: Bold, label: 'Bold', action: { type: 'wrap', before: '**', after: '**' } },
-  { icon: Italic, label: 'Italic', action: { type: 'wrap', before: '_', after: '_' } },
-  { icon: Heading2, label: 'Heading 2', action: { type: 'line-prefix', prefix: '## ' } },
-  { icon: Heading3, label: 'Heading 3', action: { type: 'line-prefix', prefix: '### ' } },
-  { icon: List, label: 'Bullet list', action: { type: 'line-prefix', prefix: '- ' } },
-  { icon: ListOrdered, label: 'Numbered list', action: { type: 'line-prefix', prefix: '1. ' } },
-  { icon: Link, label: 'Link', action: { type: 'link' } },
+const TOOLBAR_ITEMS: ToolbarItem[] = [
+  {
+    icon: Bold,
+    label: 'Bold',
+    shortcut: 'B',
+    action: { type: 'wrap', before: '**', after: '**', placeholder: 'text' },
+  },
+  {
+    icon: Italic,
+    label: 'Italic',
+    shortcut: 'I',
+    action: { type: 'wrap', before: '_', after: '_', placeholder: 'text' },
+  },
+  {
+    icon: Heading2,
+    label: 'Heading 2',
+    action: { type: 'line-prefix', prefix: '## ' },
+  },
+  {
+    icon: Heading3,
+    label: 'Heading 3',
+    action: { type: 'line-prefix', prefix: '### ' },
+  },
+  {
+    icon: List,
+    label: 'Bullet list',
+    action: { type: 'line-prefix', prefix: '- ' },
+  },
+  {
+    icon: ListOrdered,
+    label: 'Numbered list',
+    action: { type: 'line-prefix', prefix: '1. ', numbered: true },
+  },
+  { icon: Link, label: 'Link', shortcut: 'K', action: { type: 'link' } },
 ]
+
+const SHORTCUTS = new Map<string, MarkdownAction>(
+  TOOLBAR_ITEMS.flatMap((item) =>
+    item.shortcut ? [[item.shortcut.toLowerCase(), item.action] as const] : []
+  )
+)
+
+// Toolbar buttons: 32px on fine pointers, 44px on touch screens.
+const TOOL_BUTTON_CLASS =
+  'text-muted-foreground hover:text-foreground size-8 p-0 pointer-coarse:size-11'
+
+function openPreviewLinkInNewTab(event: MouseEvent<HTMLElement>) {
+  if (!(event.target instanceof Element)) return
+  const anchor = event.target.closest('a')
+  if (!anchor || !anchor.href) return
+  event.preventDefault()
+  window.open(anchor.href, '_blank', 'noopener,noreferrer')
+}
 
 export function MarkdownField({
   label,
@@ -61,54 +120,64 @@ export function MarkdownField({
   rows = 4,
   className,
 }: MarkdownFieldProps) {
+  const text = value ?? ''
   const [preview, setPreview] = useState(false)
+  const [activeTool, setActiveTool] = useState(0)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const toolRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   const applyAction = useCallback(
-    (action: ToolbarAction) => {
+    (action: MarkdownAction) => {
       const ta = textareaRef.current
       if (!ta) return
-
-      const start = ta.selectionStart
-      const end = ta.selectionEnd
-      const text = value
-
-      let newText: string
-      let cursorPos: number
-
-      if (action.type === 'wrap') {
-        const selected = text.slice(start, end)
-        newText =
-          text.slice(0, start) +
-          action.before +
-          (selected || 'text') +
-          action.after +
-          text.slice(end)
-        cursorPos = selected
-          ? end + action.before.length + action.after.length
-          : start + action.before.length + 'text'.length
-      } else if (action.type === 'line-prefix') {
-        // Find start of current line
-        const lineStart = text.lastIndexOf('\n', start - 1) + 1
-        newText = text.slice(0, lineStart) + action.prefix + text.slice(lineStart)
-        cursorPos = start + action.prefix.length
-      } else {
-        // link
-        const selected = text.slice(start, end)
-        const linkText = selected || 'link text'
-        const insert = `[${linkText}](url)`
-        newText = text.slice(0, start) + insert + text.slice(end)
-        cursorPos = start + linkText.length + 3 // position at 'url'
-      }
-
-      onChange(newText)
+      // The textarea stays mounted (hidden) during preview, so its last
+      // selection is still available here.
+      const result = applyMarkdownAction(
+        text,
+        ta.selectionStart,
+        ta.selectionEnd,
+        action
+      )
+      setPreview(false)
+      onChange(result.text)
       requestAnimationFrame(() => {
         ta.focus()
-        ta.setSelectionRange(cursorPos, cursorPos)
+        ta.setSelectionRange(result.selectionStart, result.selectionEnd)
       })
     },
-    [value, onChange]
+    [text, onChange]
   )
+
+  const handleTextareaKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) {
+      return
+    }
+    const action = SHORTCUTS.get(event.key.toLowerCase())
+    if (action) {
+      event.preventDefault()
+      applyAction(action)
+    }
+  }
+
+  // Toolbar pattern: one tab stop, arrow keys move between buttons.
+  const handleToolbarKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const last = TOOLBAR_ITEMS.length - 1
+    let next: number | null = null
+    if (event.key === 'ArrowRight')
+      next = activeTool === last ? 0 : activeTool + 1
+    else if (event.key === 'ArrowLeft')
+      next = activeTool === 0 ? last : activeTool - 1
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = last
+    if (next === null) return
+    event.preventDefault()
+    setActiveTool(next)
+    toolRefs.current[next]?.focus()
+  }
+
+  const previewId = `${fieldId}-preview`
+  const previewHtml = preview ? markdownToHtml(text) : ''
+  const formattingDropped = preview && exceedsMarkdownLimits(text)
 
   return (
     <FormField
@@ -117,71 +186,144 @@ export function MarkdownField({
       required={required}
       hint={hint}
       error={error}
-      isFilled={!!value && value.trim() !== ''}
+      isFilled={text.trim() !== '' && !error}
       className={className}
     >
-      {/* Toolbar */}
-      <div className="flex items-center gap-0.5 rounded-t-md border border-b-0 border-input bg-muted/50 px-1 py-0.5">
-        {TOOLBAR_ITEMS.map((item) => (
-          <Button
-            key={item.label}
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-            onClick={() => {
-              if (preview) setPreview(false)
-              applyAction(item.action)
-            }}
-            title={item.label}
-          >
-            <item.icon className="h-3.5 w-3.5" />
-          </Button>
-        ))}
-        <div className="flex-1" />
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className={cn(
-            'h-7 gap-1 px-2 text-xs',
-            preview
-              ? 'text-primary'
-              : 'text-muted-foreground hover:text-foreground'
-          )}
-          onClick={() => setPreview(!preview)}
-          title={preview ? 'Edit' : 'Preview'}
-        >
-          {preview ? (
-            <>
-              <Pencil className="h-3 w-3" />
-              Edit
-            </>
-          ) : (
-            <>
-              <Eye className="h-3 w-3" />
-              Preview
-            </>
-          )}
-        </Button>
-      </div>
+      {(control) => (
+        <div>
+          <div className="border-input bg-muted/50 flex flex-wrap items-center gap-x-0.5 gap-y-1 rounded-t-md border border-b-0 px-1 py-1">
+            <div
+              role="toolbar"
+              aria-label={`Formatting for ${label}`}
+              aria-controls={fieldId}
+              onKeyDown={handleToolbarKeyDown}
+              className="flex flex-wrap items-center gap-0.5"
+            >
+              {TOOLBAR_ITEMS.map((item, index) => {
+                const tip = item.shortcut
+                  ? `${item.label} (Ctrl or Cmd + ${item.shortcut})`
+                  : item.label
+                return (
+                  <Tooltip key={item.label}>
+                    <TooltipTrigger asChild>
+                      <Button
+                        ref={(el) => {
+                          toolRefs.current[index] = el
+                        }}
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        className={TOOL_BUTTON_CLASS}
+                        tabIndex={index === activeTool ? 0 : -1}
+                        aria-label={item.label}
+                        aria-keyshortcuts={
+                          item.shortcut
+                            ? `Control+${item.shortcut} Meta+${item.shortcut}`
+                            : undefined
+                        }
+                        onFocus={() => setActiveTool(index)}
+                        // Keep the textarea selection when clicking a button.
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => applyAction(item.action)}
+                      >
+                        <item.icon aria-hidden="true" className="size-4" />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="top">
+                      {tip}
+                      {preview ? ' - returns to editing' : ''}
+                    </TooltipContent>
+                  </Tooltip>
+                )
+              })}
+            </div>
 
-      {preview ? (
-        <div
-          className="markdown-preview min-h-16 rounded-b-md border border-input bg-transparent px-3 py-2 text-base md:text-sm"
-          style={{ minHeight: `${rows * 1.5 + 1}rem` }}
-          dangerouslySetInnerHTML={{ __html: markdownToHtml(value || '') }}
-        />
-      ) : (
-        <Textarea
-          ref={textareaRef}
-          id={fieldId}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
-          rows={rows}
-          className="rounded-t-none"
-        />
+            <div
+              role="group"
+              aria-label={`Editor view for ${label}`}
+              className="ml-auto flex items-center gap-0.5"
+            >
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                aria-pressed={!preview}
+                className={cn(
+                  'h-8 gap-1 px-2 text-xs pointer-coarse:h-11',
+                  !preview
+                    ? 'bg-background text-foreground shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                )}
+                onClick={() => {
+                  setPreview(false)
+                  requestAnimationFrame(() => textareaRef.current?.focus())
+                }}
+              >
+                <Pencil aria-hidden="true" className="size-3.5" />
+                Write
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                aria-pressed={preview}
+                aria-controls={previewId}
+                className={cn(
+                  'h-8 gap-1 px-2 text-xs pointer-coarse:h-11',
+                  preview
+                    ? 'bg-background text-foreground shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                )}
+                onClick={() => setPreview(true)}
+              >
+                <Eye aria-hidden="true" className="size-3.5" />
+                Preview
+              </Button>
+            </div>
+          </div>
+
+          {preview && (
+            <div
+              id={previewId}
+              role="region"
+              aria-label={`Preview of ${label}`}
+              className="markdown-preview border-input rounded-b-md border bg-transparent px-3 py-2 text-base break-words md:text-sm"
+              style={{ minHeight: `${rows * 1.5 + 1}rem` }}
+            >
+              {formattingDropped && (
+                <p className="text-muted-foreground mb-2 text-xs">
+                  Formatting is not shown because this text is too long or
+                  complex; it will be exported as plain text.
+                </p>
+              )}
+              {text.trim() === '' ? (
+                <p className="text-muted-foreground">Nothing to preview yet.</p>
+              ) : (
+                // Links in the preview open in a new tab so the editor is not
+                // left; the exported XHTML cannot carry target="_blank".
+                // Enter on a focused link fires the same click event.
+                <div
+                  onClick={openPreviewLinkInNewTab}
+                  dangerouslySetInnerHTML={{ __html: previewHtml }}
+                />
+              )}
+            </div>
+          )}
+
+          {/* Stays mounted during preview so the label keeps its target and
+              toolbar actions can use the last selection. */}
+          <Textarea
+            {...control}
+            ref={textareaRef}
+            hidden={preview}
+            value={text}
+            onChange={(e) => onChange(e.target.value)}
+            onKeyDown={handleTextareaKeyDown}
+            placeholder={placeholder}
+            rows={rows}
+            className="rounded-t-none"
+          />
+        </div>
       )}
     </FormField>
   )

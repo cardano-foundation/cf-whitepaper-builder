@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { Check, ChevronDown, ChevronUp, Layers } from 'lucide-react'
 
@@ -290,6 +290,39 @@ interface RegulatoryCommonFieldsSectionProps {
   expandTrigger?: number
 }
 
+type CommonTargets = {
+  tokenType: RegulatoryTokenType
+  entity: Set<string>
+  legal: Set<string>
+  technology: Set<string>
+}
+
+function getDefaultTargets(tokenType: RegulatoryTokenType): CommonTargets {
+  const config = REGULATORY_COMMON_FIELDS[tokenType]
+  return {
+    tokenType,
+    entity: new Set([
+      config.entity.primary.id,
+      config.entity.sustainability.id,
+    ]),
+    legal: new Set(config.legal.targets.map((target) => target.id)),
+    technology: new Set(config.technology.targets.map((target) => target.id)),
+  }
+}
+
+/**
+ * An unapplied edit in the Common Fields form. It is shown only while the
+ * draft value it was typed over is unchanged: when the underlying field
+ * changes elsewhere (or another draft is loaded), the stored value wins,
+ * exactly as before but without syncing state in an effect.
+ */
+interface CommonEdit {
+  value: string
+  base: string
+}
+
+type CommonEdits = Partial<Record<keyof CommonDraft, CommonEdit>>
+
 export function RegulatoryCommonFieldsSection({
   tokenType,
   expandTrigger,
@@ -297,98 +330,49 @@ export function RegulatoryCommonFieldsSection({
   const { data, updateVariantFields } = useWhitepaper()
   const config = REGULATORY_COMMON_FIELDS[tokenType]
   const syncedDraft = readCommonDraft(config, data.variantFields)
+  const draftKey = `${tokenType}|${data.createdAt}`
   const [isExpanded, setIsExpanded] = useState(false)
-  const [draft, setDraft] = useState(syncedDraft)
-  const [entityTargets, setEntityTargets] = useState(
-    new Set([config.entity.primary.id, config.entity.sustainability.id])
-  )
-  const [legalTargets, setLegalTargets] = useState(
-    new Set(config.legal.targets.map((target) => target.id))
-  )
-  const [technologyTargets, setTechnologyTargets] = useState(
-    new Set(config.technology.targets.map((target) => target.id))
+  const [seenExpandTrigger, setSeenExpandTrigger] = useState(expandTrigger)
+  const [edits, setEdits] = useState<CommonEdits>({})
+  const [storedTargets, setStoredTargets] = useState(() =>
+    getDefaultTargets(tokenType)
   )
   const [entityApplied, setEntityApplied] = useState<AppliedState>('idle')
   const [legalApplied, setLegalApplied] = useState<AppliedState>('idle')
   const [technologyApplied, setTechnologyApplied] =
     useState<AppliedState>('idle')
 
-  useEffect(() => {
+  // Expand when the parent asks to (e.g. from the table of contents).
+  if (expandTrigger !== seenExpandTrigger) {
+    setSeenExpandTrigger(expandTrigger)
     if (expandTrigger) setIsExpanded(true)
-  }, [expandTrigger])
+  }
 
-  useEffect(() => {
-    setDraft((current) => ({
-      ...current,
-      issuerName: syncedDraft.issuerName,
-    }))
-  }, [tokenType, data.createdAt, syncedDraft.issuerName])
+  const baseOf = (field: keyof CommonDraft) =>
+    `${draftKey}|${syncedDraft[field]}`
+  const draft = Object.fromEntries(
+    (Object.keys(syncedDraft) as (keyof CommonDraft)[]).map((field) => {
+      const edit = edits[field]
+      return [
+        field,
+        edit && edit.base === baseOf(field) ? edit.value : syncedDraft[field],
+      ]
+    })
+  ) as unknown as CommonDraft
 
-  useEffect(() => {
-    setDraft((current) => ({
-      ...current,
-      legalEntityIdentifier: syncedDraft.legalEntityIdentifier,
-    }))
-  }, [tokenType, data.createdAt, syncedDraft.legalEntityIdentifier])
-
-  useEffect(() => {
-    setDraft((current) => ({
-      ...current,
-      alternateIdentifier: syncedDraft.alternateIdentifier,
-    }))
-  }, [tokenType, data.createdAt, syncedDraft.alternateIdentifier])
-
-  useEffect(() => {
-    setDraft((current) => ({
-      ...current,
-      sustainabilityIdentifier: syncedDraft.sustainabilityIdentifier,
-    }))
-  }, [tokenType, data.createdAt, syncedDraft.sustainabilityIdentifier])
-
-  useEffect(() => {
-    setDraft((current) => ({
-      ...current,
-      tokenName: syncedDraft.tokenName,
-    }))
-  }, [tokenType, data.createdAt, syncedDraft.tokenName])
-
-  useEffect(() => {
-    setDraft((current) => ({
-      ...current,
-      applicableLaw: syncedDraft.applicableLaw,
-    }))
-  }, [tokenType, data.createdAt, syncedDraft.applicableLaw])
-
-  useEffect(() => {
-    setDraft((current) => ({
-      ...current,
-      competentCourt: syncedDraft.competentCourt,
-    }))
-  }, [tokenType, data.createdAt, syncedDraft.competentCourt])
-
-  useEffect(() => {
-    setDraft((current) => ({
-      ...current,
-      consensusMechanism: syncedDraft.consensusMechanism,
-    }))
-  }, [tokenType, data.createdAt, syncedDraft.consensusMechanism])
-
-  useEffect(() => {
-    setDraft((current) => ({
-      ...current,
-      incentiveMechanisms: syncedDraft.incentiveMechanisms,
-    }))
-  }, [tokenType, data.createdAt, syncedDraft.incentiveMechanisms])
-
-  useEffect(() => {
-    setEntityTargets(
-      new Set([config.entity.primary.id, config.entity.sustainability.id])
-    )
-    setLegalTargets(new Set(config.legal.targets.map((target) => target.id)))
-    setTechnologyTargets(
-      new Set(config.technology.targets.map((target) => target.id))
-    )
-  }, [config])
+  const targets =
+    storedTargets.tokenType === tokenType
+      ? storedTargets
+      : getDefaultTargets(tokenType)
+  const entityTargets = targets.entity
+  const legalTargets = targets.legal
+  const technologyTargets = targets.technology
+  const setTargetGroup =
+    (group: 'entity' | 'legal' | 'technology') => (next: Set<string>) =>
+      setStoredTargets({ ...targets, [group]: next })
+  const setEntityTargets = setTargetGroup('entity')
+  const setLegalTargets = setTargetGroup('legal')
+  const setTechnologyTargets = setTargetGroup('technology')
 
   const handleToggleTarget = (
     selected: Set<string>,
@@ -407,7 +391,10 @@ export function RegulatoryCommonFieldsSection({
     value: string,
     setApplied: (value: AppliedState) => void
   ) => {
-    setDraft((current) => ({ ...current, [field]: value }))
+    setEdits((current) => ({
+      ...current,
+      [field]: { value, base: baseOf(field) },
+    }))
     setApplied('idle')
   }
 
@@ -489,7 +476,7 @@ export function RegulatoryCommonFieldsSection({
             Common Fields
           </h2>
           <p className="text-muted-foreground text-sm">
-            Optional — fill repeating fields once and apply them to selected
+            Optional: fill in repeating fields once and apply them to selected
             sections
           </p>
         </div>
@@ -501,6 +488,8 @@ export function RegulatoryCommonFieldsSection({
           aria-label={
             isExpanded ? 'Collapse Common Fields' : 'Expand Common Fields'
           }
+          aria-expanded={isExpanded}
+          aria-controls="regulatory-common-fields-content"
         >
           {isExpanded ? (
             <ChevronUp className="h-4 w-4" />
@@ -511,6 +500,8 @@ export function RegulatoryCommonFieldsSection({
       </div>
 
       <div
+        id="regulatory-common-fields-content"
+        inert={!isExpanded}
         className={`grid transition-[grid-template-rows] duration-300 ease-out ${isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
       >
         <div className="overflow-hidden">
@@ -528,7 +519,6 @@ export function RegulatoryCommonFieldsSection({
                   onChange={(value) =>
                     handleDraftChange('issuerName', value, setEntityApplied)
                   }
-                  required
                   placeholder="Legal name of the issuer"
                 />
                 <TextField
@@ -538,7 +528,6 @@ export function RegulatoryCommonFieldsSection({
                   onChange={(value) =>
                     handleDraftChange('tokenName', value, setEntityApplied)
                   }
-                  required
                   placeholder="Name of the crypto-asset"
                 />
               </FieldGrid>
@@ -623,7 +612,6 @@ export function RegulatoryCommonFieldsSection({
                 onChange={(value) =>
                   handleDraftChange('applicableLaw', value, setLegalApplied)
                 }
-                required
                 placeholder="Applicable law governing the token and offer..."
                 rows={3}
               />
@@ -635,7 +623,6 @@ export function RegulatoryCommonFieldsSection({
                 onChange={(value) =>
                   handleDraftChange('competentCourt', value, setLegalApplied)
                 }
-                required
                 placeholder="Competent court or tribunal..."
                 rows={3}
               />
@@ -682,7 +669,7 @@ export function RegulatoryCommonFieldsSection({
                 Technology
               </h3>
 
-              <TextField
+              <TextBlockField
                 label="Consensus mechanism"
                 fieldId={`${tokenType.toLowerCase()}-common-consensusMechanism`}
                 value={draft.consensusMechanism}
@@ -693,11 +680,11 @@ export function RegulatoryCommonFieldsSection({
                     setTechnologyApplied
                   )
                 }
-                required
                 placeholder="e.g., Proof of Stake, Proof of Work"
+                rows={3}
               />
 
-              <TextField
+              <TextBlockField
                 label="Incentive mechanisms and applicable fees"
                 fieldId={`${tokenType.toLowerCase()}-common-incentiveMechanisms`}
                 value={draft.incentiveMechanisms}
@@ -708,8 +695,8 @@ export function RegulatoryCommonFieldsSection({
                     setTechnologyApplied
                   )
                 }
-                required
                 placeholder="Describe incentive mechanisms and fees"
+                rows={3}
               />
 
               <div className="border-border flex flex-wrap items-center gap-4 border-t pt-4">

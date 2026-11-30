@@ -1,89 +1,24 @@
+import type { ReportingPeriods } from './export/reporting-period'
 import { TOKEN_ENUM_OPTIONS, TOKEN_SCHEMAS } from './token-schemas'
 import type {
   NavigationSectionMeta,
   RegulatoryTokenType,
   TokenFactPeriod,
+  TokenFieldGroup,
   TokenFieldSchema,
   TokenFieldValue,
   TokenOption,
   TokenSchema,
   TokenType,
-  TokenTypeMeta,
 } from './types/token'
 import { SECTIONS } from './types/whitepaper'
 
-// The supplied data_T3/data_T4 sheets use one common duration period for all
-// unlisted facts and an instant period for these exact rows.
-const REGULATORY_INSTANT_FIELD_IDS = new Set([
-  'art.8',
-  'art.87',
-  'art.88',
-  'art.122',
-  'art.123',
-  'art.124',
-  'art.143',
-  'art.174',
-  'art.177',
-  'art.218',
-  'art.219',
-  'emt.8',
-  'emt.82',
-  'emt.83',
-  'emt.95',
-  'emt.143',
-  'emt.144',
-])
-
-const REGULATORY_DURATION_PERIOD: TokenFactPeriod = {
-  type: 'duration',
-  startDate: '2025-01-01',
-  endDate: '2035-12-31',
-}
-
-const REGULATORY_INSTANT_PERIOD: TokenFactPeriod = {
-  type: 'instant',
-  instant: '2035-12-31',
-}
-
-export const TOKEN_TYPE_OPTIONS: readonly TokenTypeMeta[] = [
-  {
-    code: 'OTHR',
-    name: 'Other token',
-    fullName: 'Other crypto-assets',
-    description:
-      'Crypto-assets other than asset-referenced tokens or e-money tokens.',
-    tableNumber: 2,
-  },
-  {
-    code: 'ART',
-    name: 'Asset-referenced token',
-    fullName: 'Asset-referenced tokens',
-    description:
-      'Tokens that aim to maintain a stable value by referencing assets or rights.',
-    tableNumber: 3,
-    beta: true,
-  },
-  {
-    code: 'EMT',
-    name: 'E-money token',
-    fullName: 'E-money tokens',
-    description:
-      'Tokens that aim to maintain a stable value by referencing one official currency.',
-    tableNumber: 4,
-    beta: true,
-  },
-] as const
-
-export function isTokenType(value: unknown): value is TokenType {
-  return value === 'OTHR' || value === 'ART' || value === 'EMT'
-}
-
-export function getTokenTypeMeta(tokenType: TokenType): TokenTypeMeta {
-  return (
-    TOKEN_TYPE_OPTIONS.find((option) => option.code === tokenType) ??
-    TOKEN_TYPE_OPTIONS[0]
-  )
-}
+export {
+  TOKEN_TYPE_OPTIONS,
+  getTokenTypeMeta,
+  isBetaTokenType,
+  isTokenType,
+} from './token-types'
 
 export function getTokenSchema(tokenType: TokenType): TokenSchema | undefined {
   return tokenType === 'OTHR'
@@ -114,14 +49,40 @@ export function getTokenFieldStorageKey(
   return itemIndex === undefined ? field.id : `${field.id}::${itemIndex + 1}`
 }
 
-export function getTokenFieldPeriod(field: TokenFieldSchema): TokenFactPeriod {
-  return REGULATORY_INSTANT_FIELD_IDS.has(field.id)
-    ? REGULATORY_INSTANT_PERIOD
-    : REGULATORY_DURATION_PERIOD
+/**
+ * XBRL context period of a fact: the taxonomy decides between instant and
+ * duration (`field.periodType`), lib/export/reporting-period.ts decides the
+ * dates (both shared with the OTHR exporter).
+ */
+export function getTokenFieldPeriod(
+  field: TokenFieldSchema,
+  periods: ReportingPeriods
+): TokenFactPeriod {
+  return field.periodType === 'instant'
+    ? { type: 'instant', instant: periods.instant }
+    : { type: 'duration', ...periods.duration }
 }
 
 export function getRepeatableCountKey(repeatableKey: string): string {
   return `__repeatable:${repeatableKey}`
+}
+
+/**
+ * Number of items of a group: 1 for an ordinary group; for a repeatable group
+ * the stored count (at least `minimumItems`), or `initialItems` when no count
+ * is stored. The form, completion, the export issues and the exporter all use
+ * this, so the file never contains an item the user cannot see, edit or have
+ * validated: values stored under `<field>::N` beyond the count are ignored.
+ */
+export function getRepeatableItemCount(
+  group: TokenFieldGroup,
+  values: Record<string, TokenFieldValue>
+): number {
+  if (!group.repeatable) return 1
+  const stored = values[getRepeatableCountKey(group.repeatable.key)]
+  return typeof stored === 'number' && Number.isFinite(stored)
+    ? Math.max(group.repeatable.minimumItems, Math.floor(stored))
+    : group.repeatable.initialItems
 }
 
 export function getTokenField(
@@ -194,16 +155,26 @@ export function getVariantDisplayValue(
 ): string {
   if (!fieldId) return ''
   const value = values[fieldId]
-  if (Array.isArray(value)) return value.join(', ')
   if (value === null || value === undefined) return ''
-  if (typeof value === 'string') {
-    const field = getTokenField(tokenType, fieldId)
-    if (field?.optionSet) {
-      return (
-        getTokenFieldOptions(field).find((option) => option.code === value)
-          ?.name ?? value
-      )
-    }
-  }
+  const field = getTokenField(tokenType, fieldId)
+  const options = field ? getTokenFieldOptions(field) : []
+  const optionName = (code: string) =>
+    options.find((option) => option.code === code)?.name ?? code
+  if (Array.isArray(value)) return value.map(optionName).join(', ')
+  if (typeof value === 'string') return optionName(value)
+  if (typeof value === 'boolean') return value ? 'Yes' : 'No'
   return String(value)
+}
+
+/**
+ * Units of fields whose ITS unit has no UTR unit. DR 2025/422 defines S.14 in
+ * kg CO2e and S.27 in grams per transaction; the facts are filed in tCO2e and
+ * t with scale -3 and -6 (see the schema's `scale`). `input` is the unit next
+ * to the form input, `visible` the unit printed after the value in the export.
+ */
+export const SCALED_UNIT_LABELS: Readonly<
+  Record<string, { input: string; visible: string }>
+> = {
+  'mica:GHGIntensity': { input: 'kgCO2e', visible: 'kgCO2e per transaction' },
+  'mica:WasteIntensityAllTypes': { input: 'g', visible: 'g per transaction' },
 }

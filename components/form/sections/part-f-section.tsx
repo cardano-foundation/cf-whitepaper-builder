@@ -1,209 +1,257 @@
 'use client'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
+import { sortMemberStates } from '@/lib/othr/enums'
+import { bindField } from '@/lib/othr/form-binding'
 import {
-  EU_COUNTRIES,
+  MEMBER_STATES,
+  type MemberStateCode,
   SUBMISSION_TYPES,
-  WHITEPAPER_TYPES,
+  type SubmissionType,
 } from '@/lib/types/whitepaper'
 
 import {
   BooleanField,
   DateField,
+  FormField,
   MarkdownField,
+  MultiSelectField,
   SelectField,
   TextField,
 } from '../fields'
 import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
 
-export function PartFSection() {
-  const { data, updateSection } = useWhitepaper()
-  const { partF } = data
+const MEMBER_STATE_CODES: ReadonlySet<string> = new Set(
+  MEMBER_STATES.map((state) => state.code)
+)
 
-  const handleUpdate = (field: keyof typeof partF, value: unknown) => {
-    updateSection('partF', { [field]: value })
-  }
+function toMemberStates(values: readonly string[]): MemberStateCode[] {
+  return sortMemberStates(
+    values.filter((value): value is MemberStateCode =>
+      MEMBER_STATE_CODES.has(value)
+    )
+  )
+}
+
+export function PartFSection() {
+  const { data, updateSection, getFieldState } = useWhitepaper()
+  const { partF } = data
+  const field = (key: string, label?: string) =>
+    bindField(getFieldState, key, label)
+  const noDtiHint =
+    'Required when no Digital Token Identifier is given in F.13.'
 
   return (
     <SectionWrapper sectionId="partF">
       <div className="space-y-8">
         <TextField
-          label="F.1 Crypto-asset type"
-          fieldId="partF-type"
+          {...field('partF.cryptoAssetType')}
           value={partF.cryptoAssetType}
-          onChange={(value) => handleUpdate('cryptoAssetType', value)}
-          required
-          placeholder="Type of crypto-asset"
+          onChange={(value) =>
+            updateSection('partF', { cryptoAssetType: value })
+          }
+          placeholder="e.g. Utility token, payment token"
+          hint="The type of crypto-asset offered or for which admission to trading is sought."
         />
 
         <MarkdownField
-          label="F.2 Other token functionality"
-          fieldId="partF-functionality"
+          {...field('partF.tokenFunctionality')}
           value={partF.tokenFunctionality}
-          onChange={(value) => handleUpdate('tokenFunctionality', value)}
-          required
-          placeholder="Describe the token's functionality..."
+          onChange={(value) =>
+            updateSection('partF', { tokenFunctionality: value })
+          }
+          placeholder="Describe what the crypto-asset can be used for..."
           rows={4}
         />
 
         <MarkdownField
-          label="F.3 Planned application of functionalities"
-          fieldId="partF-plannedFunctionalities"
+          {...field('partF.plannedFunctionalities')}
           value={partF.plannedFunctionalities}
-          onChange={(value) => handleUpdate('plannedFunctionalities', value)}
-          placeholder="Describe planned applications of the token's functionalities..."
-          rows={4}
+          onChange={(value) =>
+            updateSection('partF', { plannedFunctionalities: value })
+          }
+          hint="When the functionalities are planned to apply."
+          placeholder="Describe when the functionalities will apply..."
+          rows={3}
         />
 
-        {/* Classification data */}
-        <Subsection title="Classification data for the register">
+        <Subsection title="Data for the ESMA register (F.4 to F.19)">
           <FieldGrid columns={2}>
-            <SelectField
+            <FormField
               label="F.4 Type of crypto-asset white paper"
               fieldId="partF-whitepaperType"
-              value={partF.whitepaperType}
-              onChange={(value) => handleUpdate('whitepaperType', value)}
-              options={WHITEPAPER_TYPES}
-              required
-            />
+              isFilled
+              labelMode="group"
+              hint="Fixed for this template."
+            >
+              {(control) => (
+                <div
+                  {...control}
+                  className="border-border text-foreground/80 rounded-md border px-3 py-2 text-sm"
+                >
+                  Other crypto-asset white paper (OTHR)
+                </div>
+              )}
+            </FormField>
             <SelectField
-              label="F.5 Type of submission"
-              fieldId="partF-submissionType"
+              {...field('partF.submissionType')}
               value={partF.submissionType}
-              onChange={(value) => handleUpdate('submissionType', value)}
+              onChange={(value) =>
+                updateSection('partF', {
+                  submissionType: value as SubmissionType | '',
+                })
+              }
               options={SUBMISSION_TYPES}
-              placeholder="Select submission type"
+              placeholder="Select type of submission"
+              hint="New for a first notification; Modify for a modified white paper (Article 12 of Regulation (EU) 2023/1114); Error or Correction for corrections of a notification."
             />
           </FieldGrid>
 
           <MarkdownField
-            label="F.6 Other token characteristics"
-            fieldId="partF-characteristics"
+            {...field('partF.tokenCharacteristics')}
             value={partF.tokenCharacteristics}
-            onChange={(value) => handleUpdate('tokenCharacteristics', value)}
-            required
-            placeholder="Describe additional token characteristics..."
-            rows={3}
+            onChange={(value) =>
+              updateSection('partF', { tokenCharacteristics: value })
+            }
+            placeholder="Describe the characteristics of the crypto-asset..."
+            rows={4}
           />
 
           <FieldGrid columns={2}>
             <TextField
-              label="F.7 Commercial name or trading name"
-              fieldId="partF-commercialName"
+              {...field('partF.commercialName')}
               value={partF.commercialName}
-              onChange={(value) => handleUpdate('commercialName', value)}
-              required
-              placeholder="Commercial/trading name"
+              onChange={(value) =>
+                updateSection('partF', { commercialName: value })
+              }
+              placeholder="Commercial or trading name of the issuer"
+              hint={noDtiHint}
             />
             <TextField
-              label="F.8 Website of the issuer"
-              fieldId="partF-website"
-              value={partF.issuerWebsite}
-              onChange={(value) => handleUpdate('issuerWebsite', value)}
-              required
+              {...field('partF.issuerWebsite')}
               type="url"
-              placeholder="https://..."
+              value={partF.issuerWebsite}
+              onChange={(value) =>
+                updateSection('partF', { issuerWebsite: value })
+              }
+              placeholder="https://example.com"
             />
           </FieldGrid>
 
           <FieldGrid columns={2}>
             <DateField
-              label="F.9 Starting date of offer to the public or admission to trading"
-              fieldId="partF-startDate"
+              {...field('partF.startingDate')}
               value={partF.startingDate}
-              onChange={(value) => handleUpdate('startingDate', value)}
-              required
+              onChange={(value) =>
+                updateSection('partF', { startingDate: value })
+              }
+              hint="The starting date or, if not known at notification, the intended starting date."
             />
             <DateField
-              label="F.10 Publication date"
-              fieldId="partF-pubDate"
+              {...field('partF.publicationDate')}
               value={partF.publicationDate}
-              onChange={(value) => handleUpdate('publicationDate', value)}
-              required
+              onChange={(value) =>
+                updateSection('partF', { publicationDate: value })
+              }
+              hint="Effective or intended publication date of the white paper or of the modified white paper."
             />
           </FieldGrid>
 
           <MarkdownField
-            label="F.11 Any other services provided by the issuer"
-            fieldId="partF-otherServices"
+            {...field('partF.otherServices')}
             value={partF.otherServices}
-            onChange={(value) => handleUpdate('otherServices', value)}
-            placeholder="Describe other services..."
+            onChange={(value) =>
+              updateSection('partF', { otherServices: value })
+            }
+            hint="Services of the issuer not covered by Regulation (EU) 2023/1114, with a reference to the Union or national law regulating them. If there are none, say so."
+            placeholder="Describe any other services provided by the issuer..."
             rows={3}
           />
 
           <TextField
-            label="F.12 Language or languages of white paper"
-            fieldId="partF-languages"
+            {...field('partF.whitepaperLanguages')}
             value={partF.whitepaperLanguages}
-            onChange={(value) => handleUpdate('whitepaperLanguages', value)}
-            required
-            placeholder="e.g., English, German"
+            onChange={(value) =>
+              updateSection('partF', { whitepaperLanguages: value })
+            }
+            placeholder="English"
+            hint="The language in which this white paper is drafted. The export is in English only, so enter English; a white paper in another language needs its own file."
           />
 
           <FieldGrid columns={2}>
             <TextField
-              label="F.13 Digital token identifier code"
-              fieldId="partF-dti"
+              {...field('partF.digitalTokenIdentifier')}
               value={partF.digitalTokenIdentifier}
               onChange={(value) =>
-                handleUpdate('digitalTokenIdentifier', value)
+                updateSection('partF', { digitalTokenIdentifier: value })
               }
-              placeholder="Token identifier"
+              placeholder="9-character DTI"
+              hint="ISO 24165 DTI of the crypto-asset, where available. Without it, D.2, D.3, F.7 and H.1 are required. Do not enter a ticker here."
             />
             <TextField
-              label="F.14 Functionally fungible group digital token identifier"
-              fieldId="partF-ffgDti"
+              {...field('partF.fungibleGroupIdentifier')}
               value={partF.fungibleGroupIdentifier}
               onChange={(value) =>
-                handleUpdate('fungibleGroupIdentifier', value)
+                updateSection('partF', { fungibleGroupIdentifier: value })
               }
-              placeholder="Group identifier (if applicable)"
+              placeholder="9-character DTI"
+              hint="ISO 24165 DTI of type 3 (functionally fungible group), where available."
             />
           </FieldGrid>
 
-          <FieldGrid columns={3}>
-            <BooleanField
-              label="F.15 Voluntary data flag"
-              fieldId="partF-voluntaryData"
-              value={partF.voluntaryDataFlag}
-              onChange={(value) => handleUpdate('voluntaryDataFlag', value)}
-            />
-            <BooleanField
-              label="F.16 Personal data flag"
-              fieldId="partF-personalData"
-              value={partF.personalDataFlag}
-              onChange={(value) => handleUpdate('personalDataFlag', value)}
-            />
-            <BooleanField
-              label="F.17 LEI eligibility"
-              fieldId="partF-leiEligibility"
-              value={partF.leiEligibility}
-              onChange={(value) => handleUpdate('leiEligibility', value)}
-            />
-          </FieldGrid>
+          <BooleanField
+            {...field('partF.voluntaryDataFlag')}
+            value={partF.voluntaryDataFlag}
+            onChange={(value) =>
+              updateSection('partF', { voluntaryDataFlag: value })
+            }
+            yesLabel="Voluntary"
+            noLabel="Mandatory"
+            hint="Whether this white paper is drawn up voluntarily under Article 4(8) of Regulation (EU) 2023/1114 (Voluntary) or because the regulation requires it (Mandatory)."
+          />
+          <BooleanField
+            {...field('partF.personalDataFlag')}
+            value={partF.personalDataFlag}
+            onChange={(value) =>
+              updateSection('partF', { personalDataFlag: value })
+            }
+            hint="Whether the white paper contains personal data, for example the names of members of a management body."
+          />
+          <BooleanField
+            {...field('partF.leiEligibility')}
+            value={partF.leiEligibility}
+            onChange={(value) =>
+              updateSection('partF', { leiEligibility: value })
+            }
+            yesLabel="Eligible"
+            noLabel="Not eligible"
+            hint="Whether the issuer is eligible for a Legal Entity Identifier."
+          />
 
           <FieldGrid columns={2}>
             <SelectField
-              label="F.18 Home member state"
-              fieldId="partF-homeState"
+              {...field('partF.homeMemberState')}
               value={partF.homeMemberState}
-              onChange={(value) => handleUpdate('homeMemberState', value)}
-              options={EU_COUNTRIES}
-              required
-              placeholder="Select home member state"
+              onChange={(value) =>
+                updateSection('partF', {
+                  homeMemberState: toMemberStates([value])[0] ?? '',
+                })
+              }
+              options={MEMBER_STATES}
+              placeholder="Select Member State"
+              hint="Home Member State as defined in Article 3(1), point (33), of Regulation (EU) 2023/1114."
             />
-            <div>
-              <SelectField
-                label="F.19 Host member states"
-                fieldId="partF-hostStates"
-                value={partF.hostMemberStates[0] || ''}
-                onChange={(value) => handleUpdate('hostMemberStates', [value])}
-                options={EU_COUNTRIES}
-                placeholder="Select host member states"
-                hint="Select the host member state(s) where the white paper will be passported"
-              />
-            </div>
+            <MultiSelectField
+              {...field('partF.hostMemberStates')}
+              value={partF.hostMemberStates}
+              onChange={(values) =>
+                updateSection('partF', {
+                  hostMemberStates: toMemberStates(values),
+                })
+              }
+              options={MEMBER_STATES}
+              hint="Host Member States (Article 3(1), point (34)): every Member State where the crypto-asset is offered or admitted to trading other than the home Member State."
+            />
           </FieldGrid>
         </Subsection>
       </div>

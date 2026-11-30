@@ -1,15 +1,12 @@
 'use client'
 
-import { type ReactNode } from 'react'
+import { type ReactNode, useId } from 'react'
 
 import { ChevronDown, ChevronUp } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
-import {
-  type SectionStats,
-  useWhitepaper,
-} from '@/lib/context/whitepaper-context'
+import { useWhitepaper } from '@/lib/context/whitepaper-context'
 import { getNavigationSections } from '@/lib/token-config'
 import type { NavigationSectionId } from '@/lib/types/token'
 import { cn } from '@/lib/utils'
@@ -28,6 +25,7 @@ export function SectionWrapper({
   onToggle,
 }: SectionWrapperProps) {
   const { data, getSectionStats } = useWhitepaper()
+  const contentId = useId()
   const stats = getSectionStats(sectionId)
   const section = getNavigationSections(data.tokenType).find(
     (candidate) => candidate.id === sectionId
@@ -35,10 +33,15 @@ export function SectionWrapper({
 
   if (!section) return null
 
+  const headingId = `section-${sectionId}-heading`
+  const isComplete = stats.filled >= stats.total
+  const statusText = `${stats.filled} of ${stats.total} required fields completed`
+
   return (
     <section
       id={`section-${sectionId}`}
-      className="border-border bg-card scroll-mt-20 rounded-xl border shadow-sm"
+      aria-labelledby={headingId}
+      className="border-border bg-card scroll-mt-4 rounded-xl border shadow-sm"
     >
       {/* Header */}
       <div
@@ -49,7 +52,13 @@ export function SectionWrapper({
         onClick={onToggle}
       >
         <div className="min-w-0 flex-1">
-          <h2 className="text-card-foreground text-lg font-semibold">
+          {/* Focus target for table-of-contents jumps */}
+          <h2
+            id={headingId}
+            tabIndex={-1}
+            data-section-heading=""
+            className="text-card-foreground focus-visible:ring-ring rounded-sm text-lg font-semibold focus:outline-none focus-visible:ring-2"
+          >
             {section.label}
           </h2>
           <p className="text-muted-foreground text-sm">{section.description}</p>
@@ -59,20 +68,27 @@ export function SectionWrapper({
           {/* Progress indicator */}
           <div className="flex items-center gap-3">
             <div className="hidden w-24 sm:block">
-              <Progress value={stats.percentage} className="h-2" />
+              <Progress
+                value={stats.percentage}
+                className="h-2"
+                aria-label={`${section.label} completion`}
+                getValueLabel={() => statusText}
+              />
             </div>
             <span
+              aria-hidden="true"
               className={cn(
                 'text-sm font-medium tabular-nums',
-                stats.percentage === 0
-                  ? 'text-muted-foreground'
-                  : stats.percentage === 100
-                    ? 'text-green-600 dark:text-green-400'
-                    : 'text-amber-600 dark:text-amber-400'
+                isComplete
+                  ? 'text-green-700 dark:text-green-400'
+                  : stats.filled === 0
+                    ? 'text-muted-foreground'
+                    : 'text-amber-700 dark:text-amber-400'
               )}
             >
               {stats.filled}/{stats.total}
             </span>
+            <span className="sr-only sm:hidden">{statusText}</span>
           </div>
 
           {/* Toggle button */}
@@ -81,11 +97,18 @@ export function SectionWrapper({
               variant="ghost"
               size="icon"
               className="text-muted-foreground h-8 w-8"
+              aria-expanded={isExpanded}
+              aria-controls={contentId}
+              aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${section.label}`}
+              onClick={(event) => {
+                event.stopPropagation()
+                onToggle()
+              }}
             >
               {isExpanded ? (
-                <ChevronUp className="h-4 w-4" />
+                <ChevronUp aria-hidden="true" className="h-4 w-4" />
               ) : (
-                <ChevronDown className="h-4 w-4" />
+                <ChevronDown aria-hidden="true" className="h-4 w-4" />
               )}
             </Button>
           )}
@@ -93,7 +116,11 @@ export function SectionWrapper({
       </div>
 
       {/* Content */}
-      {isExpanded && <div className="space-y-6 p-4 md:p-6">{children}</div>}
+      {isExpanded && (
+        <div id={contentId} className="space-y-6 p-4 md:p-6">
+          {children}
+        </div>
+      )}
     </section>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { Textarea } from '@/components/ui/textarea'
+
 import { FormField } from './form-field'
 
 interface TextBlockFieldProps {
@@ -13,6 +14,7 @@ interface TextBlockFieldProps {
   error?: string
   placeholder?: string
   rows?: number
+  maxLength?: number
   className?: string
 }
 
@@ -26,8 +28,11 @@ export function TextBlockField({
   error,
   placeholder,
   rows = 4,
+  maxLength,
   className,
 }: TextBlockFieldProps) {
+  const text = value ?? ''
+
   return (
     <FormField
       label={label}
@@ -35,16 +40,19 @@ export function TextBlockField({
       required={required}
       hint={hint}
       error={error}
-      isFilled={!!value && value.trim() !== ''}
+      isFilled={text.trim() !== '' && !error}
       className={className}
     >
-      <Textarea
-        id={fieldId}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        rows={rows}
-      />
+      {(control) => (
+        <Textarea
+          {...control}
+          value={text}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          rows={rows}
+          maxLength={maxLength}
+        />
+      )}
     </FormField>
   )
 }

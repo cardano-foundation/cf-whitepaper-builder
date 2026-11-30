@@ -1,299 +1,170 @@
 'use client'
 
-import { Plus, Trash2 } from 'lucide-react'
-
-import { Button } from '@/components/ui/button'
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
-import { EU_COUNTRIES } from '@/lib/types/whitepaper'
+import { bindField, withRecommendation } from '@/lib/othr/form-binding'
 
 import {
   BooleanField,
   DateField,
   LEIField,
   MarkdownField,
-  SelectField,
   TextField,
 } from '../fields'
-import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
+import { FieldGrid, SectionWrapper } from '../section-wrapper'
+import { EntityAddressFields, ManagementBodyFields } from './part-a-section'
 
 export function PartBSection() {
   const {
     data,
     updateSection,
+    getFieldState,
     addManagementMember,
     removeManagementMember,
     updateManagementMember,
   } = useWhitepaper()
   const { partB } = data
-
-  const handleUpdate = (field: keyof typeof partB, value: unknown) => {
-    updateSection('partB', { [field]: value })
-  }
-
-  const handleAddressUpdate = (
-    addressType: 'registeredAddress' | 'headOffice',
-    field: string,
-    value: string
-  ) => {
-    updateSection('partB', {
-      [addressType]: {
-        ...partB[addressType],
-        [field]: value,
-      },
-    })
-  }
+  const field = (key: string, label?: string) =>
+    bindField(getFieldState, key, label)
+  const noLeiHint =
+    'Required only when no LEI is given in B.7 (ESMA validation rule).'
 
   return (
     <SectionWrapper sectionId="partB">
       <div className="space-y-8">
         <BooleanField
-          label="B.1 Issuer different from offeror or person seeking admission to trading"
-          fieldId="partB-isDifferent"
+          {...field('partB.isDifferentFromOfferor')}
           value={partB.isDifferentFromOfferor}
-          onChange={(value) => handleUpdate('isDifferentFromOfferor', value)}
-          required
-          hint="Is the issuer a different entity from the offeror described in Part A?"
+          onChange={(value) =>
+            updateSection('partB', { isDifferentFromOfferor: value })
+          }
+          hint="Yes when the issuer of the crypto-asset is a different entity from the offeror or person seeking admission to trading (Part A), or from the operator drawing up the white paper. The rest of Part B is reported only for Yes."
         />
 
         {partB.isDifferentFromOfferor === true && (
           <>
-            {/* Basic information */}
             <FieldGrid columns={2}>
               <TextField
-                label="B.2 Name"
-                fieldId="partB-name"
+                {...field('partB.name')}
                 value={partB.name}
-                onChange={(value) => handleUpdate('name', value)}
-                required
+                onChange={(value) => updateSection('partB', { name: value })}
                 placeholder="Legal name of the issuer"
               />
               <TextField
-                label="B.3 Legal form"
-                fieldId="partB-legalForm"
+                {...field('partB.legalForm')}
                 value={partB.legalForm}
-                onChange={(value) => handleUpdate('legalForm', value)}
-                required
-                placeholder="e.g., GmbH, Ltd, S.A."
+                onChange={(value) =>
+                  updateSection('partB', { legalForm: value })
+                }
+                placeholder="e.g. GmbH, Ltd, Foundation"
+                hint={`ISO 20275 entity legal form. ${noLeiHint}`}
               />
             </FieldGrid>
 
-            {/* Registered address */}
-            <Subsection title="B.4 Registered address">
-              <TextField
-                label="Address"
-                fieldId="partB-regAddress"
-                value={partB.registeredAddress.address}
-                onChange={(value) =>
-                  handleAddressUpdate('registeredAddress', 'address', value)
-                }
-                required
-                placeholder="Street address"
-              />
-              <FieldGrid columns={2}>
-                <SelectField
-                  label="Country"
-                  fieldId="partB-regCountry"
-                  value={partB.registeredAddress.country}
-                  onChange={(value) =>
-                    handleAddressUpdate('registeredAddress', 'country', value)
-                  }
-                  options={EU_COUNTRIES}
-                  required
-                  placeholder="Select country"
-                />
-                <TextField
-                  label="Sub-division"
-                  fieldId="partB-regSubdivision"
-                  value={partB.registeredAddress.subdivision}
-                  onChange={(value) =>
-                    handleAddressUpdate(
-                      'registeredAddress',
-                      'subdivision',
-                      value
-                    )
-                  }
-                  placeholder="City, region, or state"
-                />
-              </FieldGrid>
-            </Subsection>
+            <EntityAddressFields
+              part="partB"
+              kind="registeredAddress"
+              title="B.4 Registered address"
+              address={partB.registeredAddress}
+              onChange={(value) =>
+                updateSection('partB', { registeredAddress: value })
+              }
+              getFieldState={getFieldState}
+              noLeiHint={noLeiHint}
+            />
 
-            {/* Head office */}
-            <Subsection title="B.5 Head office">
-              <TextField
-                label="Address"
-                fieldId="partB-headAddress"
-                value={partB.headOffice.address}
-                onChange={(value) =>
-                  handleAddressUpdate('headOffice', 'address', value)
-                }
-                placeholder="Street address (if different from registered)"
-              />
-              <FieldGrid columns={2}>
-                <SelectField
-                  label="Country"
-                  fieldId="partB-headCountry"
-                  value={partB.headOffice.country}
-                  onChange={(value) =>
-                    handleAddressUpdate('headOffice', 'country', value)
-                  }
-                  options={EU_COUNTRIES}
-                  placeholder="Select country"
-                />
-                <TextField
-                  label="Sub-division"
-                  fieldId="partB-headSubdivision"
-                  value={partB.headOffice.subdivision}
-                  onChange={(value) =>
-                    handleAddressUpdate('headOffice', 'subdivision', value)
-                  }
-                  placeholder="City, region, or state"
-                />
-              </FieldGrid>
-            </Subsection>
+            <EntityAddressFields
+              part="partB"
+              kind="headOffice"
+              title="B.5 Head office"
+              address={partB.headOffice}
+              onChange={(value) =>
+                updateSection('partB', { headOffice: value })
+              }
+              getFieldState={getFieldState}
+              noLeiHint={`Where different from the registered address. ${noLeiHint}`}
+            />
 
-            {/* Registration and identifiers */}
             <FieldGrid columns={2}>
               <DateField
-                label="B.6 Registration date"
-                fieldId="partB-registrationDate"
+                {...field('partB.registrationDate')}
                 value={partB.registrationDate}
-                onChange={(value) => handleUpdate('registrationDate', value)}
-                required
+                onChange={(value) =>
+                  updateSection('partB', { registrationDate: value })
+                }
+                hint={withRecommendation(
+                  getFieldState,
+                  'partB.registrationDate'
+                )}
               />
               <LEIField
-                label="B.7 Legal entity identifier"
-                fieldId="partB-lei"
+                {...field('partB.legalEntityIdentifier')}
                 value={partB.legalEntityIdentifier}
                 onChange={(value) =>
-                  handleUpdate('legalEntityIdentifier', value)
+                  updateSection('partB', { legalEntityIdentifier: value })
                 }
-                required
+                hint="ISO 17442 LEI of the issuer, where available. Provide the LEI or the national identifier (B.8)."
               />
             </FieldGrid>
 
             <FieldGrid columns={2}>
               <TextField
-                label="B.8 Another identifier required pursuant to applicable national law"
-                fieldId="partB-nationalId"
+                {...field('partB.nationalIdentifier')}
                 value={partB.nationalIdentifier}
-                onChange={(value) => handleUpdate('nationalIdentifier', value)}
-                placeholder="e.g., company registration number"
+                onChange={(value) =>
+                  updateSection('partB', { nationalIdentifier: value })
+                }
+                placeholder="e.g. company registration number"
+                hint="Only when no LEI is given in B.7."
               />
               <TextField
-                label="B.9 Parent company"
-                fieldId="partB-parentCompany"
+                {...field('partB.parentCompany')}
                 value={partB.parentCompany}
-                onChange={(value) => handleUpdate('parentCompany', value)}
-                placeholder="Name of parent company (if applicable)"
+                onChange={(value) =>
+                  updateSection('partB', { parentCompany: value })
+                }
+                placeholder="Name of the parent company"
+                hint={`Where applicable. ${noLeiHint}`}
               />
             </FieldGrid>
 
-            {/* Management body members */}
-            <Subsection title="B.10 Members of the management body">
-              <div className="space-y-4">
-                {partB.managementBodyMembers.map((member, index) => (
-                  <div
-                    key={member.id}
-                    className="border-border bg-background rounded-lg border p-4"
-                  >
-                    <div className="mb-3 flex items-center justify-between">
-                      <span className="text-foreground text-sm font-medium">
-                        Member #{index + 1}
-                      </span>
-                      {partB.managementBodyMembers.length > 1 && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => removeManagementMember('partB', index)}
-                          className="text-destructive hover:bg-destructive/10 h-8"
-                        >
-                          <Trash2 className="mr-1 h-4 w-4" />
-                          Remove
-                        </Button>
-                      )}
-                    </div>
-                    <FieldGrid columns={1}>
-                      <TextField
-                        label="Identity"
-                        fieldId={`partB-member-${member.id}-identity`}
-                        value={member.identity}
-                        onChange={(value) =>
-                          updateManagementMember('partB', index, {
-                            identity: value,
-                          })
-                        }
-                        required
-                        placeholder="Full name of member"
-                      />
-                      <TextField
-                        label="Business address"
-                        fieldId={`partB-member-${member.id}-address`}
-                        value={member.businessAddress}
-                        onChange={(value) =>
-                          updateManagementMember('partB', index, {
-                            businessAddress: value,
-                          })
-                        }
-                        required
-                        placeholder="Business address"
-                      />
-                      <TextField
-                        label="Function"
-                        fieldId={`partB-member-${member.id}-function`}
-                        value={member.function}
-                        onChange={(value) =>
-                          updateManagementMember('partB', index, {
-                            function: value,
-                          })
-                        }
-                        required
-                        placeholder="e.g., CEO, CFO, Legal Director"
-                      />
-                    </FieldGrid>
-                  </div>
-                ))}
-                <Button
-                  variant="outline"
-                  onClick={() => addManagementMember('partB')}
-                  className="text-muted-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary w-full border-dashed"
-                >
-                  <Plus className="mr-2 h-4 w-4" />
-                  Add management body member
-                </Button>
-              </div>
-            </Subsection>
+            <ManagementBodyFields
+              part="partB"
+              code="B.10"
+              members={partB.managementBodyMembers}
+              getFieldState={getFieldState}
+              onAdd={() => addManagementMember('partB')}
+              onRemove={(index) => removeManagementMember('partB', index)}
+              onUpdate={(index, payload) =>
+                updateManagementMember('partB', index, payload)
+              }
+            />
 
-            {/* Business activity */}
             <MarkdownField
-              label="B.11 Business activity"
-              fieldId="partB-businessActivity"
+              {...field('partB.businessActivity')}
               value={partB.businessActivity}
-              onChange={(value) => handleUpdate('businessActivity', value)}
-              required
-              placeholder="Describe the issuer's main business activities..."
+              onChange={(value) =>
+                updateSection('partB', { businessActivity: value })
+              }
+              hint={noLeiHint}
+              placeholder="Describe the business or professional activity of the issuer..."
               rows={4}
             />
 
             <MarkdownField
-              label="B.12 Parent company business activity"
-              fieldId="partB-parentBusinessActivity"
+              {...field('partB.parentCompanyBusinessActivity')}
               value={partB.parentCompanyBusinessActivity}
               onChange={(value) =>
-                handleUpdate('parentCompanyBusinessActivity', value)
+                updateSection('partB', { parentCompanyBusinessActivity: value })
               }
-              placeholder="If applicable, describe the parent company's business activities..."
+              hint={withRecommendation(
+                getFieldState,
+                'partB.parentCompanyBusinessActivity',
+                'Where applicable.'
+              )}
+              placeholder="Business activity of the parent company..."
               rows={3}
             />
           </>
-        )}
-
-        {partB.isDifferentFromOfferor === false && (
-          <div className="rounded-lg border border-zinc-700 bg-zinc-800/30 p-6 text-center">
-            <p className="text-zinc-400">
-              Part B is not applicable because the issuer is the same as the
-              offeror described in Part A.
-            </p>
-          </div>
         )}
       </div>
     </SectionWrapper>
