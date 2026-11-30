@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -43,94 +43,101 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* Main accent: oklch(0.6236 0.206275 255.1294) - corporate blue */
+/*
+ * Main accent: corporate blue. Light mode uses a darker blue than the original
+ * brand value oklch(0.6236 0.206275 255.1294) so white button text and blue
+ * text on white meet WCAG AA (4.5:1); dark mode keeps the lighter blue and
+ * pairs it with dark button text.
+ */
 :root {
   --radius: 0.5rem;
-  
+
   /* Light mode - Clean corporate look */
   --background: oklch(0.99 0 0);
   --foreground: oklch(0.15 0.01 260);
-  
+
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.15 0.01 260);
-  
+
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.15 0.01 260);
-  
-  /* Primary - Main accent blue */
-  --primary: oklch(0.6236 0.206275 255.1294);
+
+  /* Primary - Main accent blue (5.4:1 with the foreground, 5.5:1 on white) */
+  --primary: oklch(0.52 0.2 255);
   --primary-foreground: oklch(0.99 0 0);
-  
+
   --secondary: oklch(0.96 0.005 260);
   --secondary-foreground: oklch(0.25 0.01 260);
-  
+
   --muted: oklch(0.96 0.005 260);
   --muted-foreground: oklch(0.5 0.01 260);
-  
+
   --accent: oklch(0.94 0.02 255);
   --accent-foreground: oklch(0.25 0.01 260);
-  
+
   --destructive: oklch(0.55 0.2 25);
-  
+
   --border: oklch(0.91 0.005 260);
-  --input: oklch(0.91 0.005 260);
-  --ring: oklch(0.6236 0.206275 255.1294);
-  
+  /* Form control borders: 3.3:1 against the page (WCAG 1.4.11) */
+  --input: oklch(0.64 0.005 260);
+  --ring: oklch(0.52 0.2 255);
+
   /* Charts */
-  --chart-1: oklch(0.6236 0.206275 255.1294);
+  --chart-1: oklch(0.52 0.2 255);
   --chart-2: oklch(0.55 0.15 160);
   --chart-3: oklch(0.65 0.12 45);
-  --chart-4: oklch(0.60 0.18 300);
-  --chart-5: oklch(0.70 0.14 75);
-  
+  --chart-4: oklch(0.6 0.18 300);
+  --chart-5: oklch(0.7 0.14 75);
+
   /* Sidebar */
   --sidebar: oklch(0.985 0.002 260);
   --sidebar-foreground: oklch(0.25 0.01 260);
-  --sidebar-primary: oklch(0.6236 0.206275 255.1294);
+  --sidebar-primary: oklch(0.52 0.2 255);
   --sidebar-primary-foreground: oklch(0.99 0 0);
   --sidebar-accent: oklch(0.94 0.02 255);
   --sidebar-accent-foreground: oklch(0.25 0.01 260);
   --sidebar-border: oklch(0.91 0.005 260);
-  --sidebar-ring: oklch(0.6236 0.206275 255.1294);
+  --sidebar-ring: oklch(0.52 0.2 255);
 }
 
 .dark {
   /* Dark mode - Professional dark corporate */
   --background: oklch(0.14 0.01 260);
   --foreground: oklch(0.95 0.005 260);
-  
+
   --card: oklch(0.18 0.01 260);
   --card-foreground: oklch(0.95 0.005 260);
-  
+
   --popover: oklch(0.18 0.01 260);
   --popover-foreground: oklch(0.95 0.005 260);
-  
-  /* Primary - Main accent blue (slightly brighter for dark mode) */
+
+  /* Primary - Main accent blue (brighter for dark mode, dark text: 6.6:1) */
   --primary: oklch(0.68 0.19 255);
-  --primary-foreground: oklch(0.99 0 0);
-  
+  --primary-foreground: oklch(0.15 0.01 260);
+
   --secondary: oklch(0.22 0.01 260);
   --secondary-foreground: oklch(0.92 0.005 260);
-  
+
   --muted: oklch(0.22 0.01 260);
-  --muted-foreground: oklch(0.65 0.01 260);
-  
+  --muted-foreground: oklch(0.68 0.01 260);
+
   --accent: oklch(0.25 0.03 255);
   --accent-foreground: oklch(0.95 0.005 260);
-  
-  --destructive: oklch(0.60 0.2 25);
-  
+
+  --destructive: oklch(0.65 0.2 25);
+
   --border: oklch(0.26 0.01 260);
-  --input: oklch(0.26 0.01 260);
+  /* Form control borders: 3.1:1 against cards (WCAG 1.4.11) */
+  --input: oklch(0.5 0.01 260);
   --ring: oklch(0.68 0.19 255);
-  
+
   /* Charts */
   --chart-1: oklch(0.68 0.19 255);
-  --chart-2: oklch(0.60 0.15 160);
-  --chart-3: oklch(0.70 0.12 45);
+  --chart-2: oklch(0.6 0.15 160);
+  --chart-3: oklch(0.7 0.12 45);
   --chart-4: oklch(0.65 0.18 300);
   --chart-5: oklch(0.75 0.14 75);
-  
+
   /* Sidebar */
   --sidebar: oklch(0.12 0.01 260);
   --sidebar-foreground: oklch(0.92 0.005 260);
@@ -144,10 +151,28 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/*
+ * Respect the operating system's "reduce motion" setting: no animations,
+ * transitions or smooth scrolling. Components that animate in JavaScript
+ * check the same media query.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -226,4 +251,76 @@
 
 .markdown-preview em {
   font-style: italic;
+}
+
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.25rem;
+  color: var(--foreground);
+}
+
+.markdown-preview h5,
+.markdown-preview h6 {
+  font-size: 0.9375rem;
+}
+
+.markdown-preview blockquote {
+  margin: 0.5rem 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.markdown-preview code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875em;
+  padding: 0.0625rem 0.25rem;
+  border-radius: 0.25rem;
+  background: var(--muted);
+}
+
+.markdown-preview pre {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  overflow-x: auto;
+  border-radius: 0.375rem;
+  background: var(--muted);
+}
+
+.markdown-preview pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.markdown-preview hr {
+  margin: 0.75rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.markdown-preview del {
+  text-decoration: line-through;
+}
+
+.markdown-preview table {
+  margin: 0.5rem 0;
+  border-collapse: collapse;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-preview th,
+.markdown-preview td {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.markdown-preview th {
+  font-weight: 600;
+  background: var(--muted);
 }

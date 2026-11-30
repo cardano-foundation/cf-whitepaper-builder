@@ -1,8 +1,8 @@
 'use client'
 
-import * as React from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
+
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -10,19 +10,18 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { useHydrated } from '@/lib/hooks/use-hydrated'
 
 export function ThemeToggle() {
   const { setTheme, theme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
+  // The theme is only known in the browser; render a same-size placeholder
+  // until hydration so the server HTML matches.
+  const hydrated = useHydrated()
 
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) {
+  if (!hydrated) {
     return (
-      <Button variant="ghost" size="icon" className="h-9 w-9">
-        <span className="sr-only">Toggle theme</span>
+      <Button variant="ghost" size="icon" className="h-9 w-9" disabled>
+        <span className="sr-only">Change theme</span>
       </Button>
     )
   }
@@ -33,33 +32,43 @@ export function ThemeToggle() {
         <Button
           variant="ghost"
           size="icon"
-          className="h-9 w-9 text-muted-foreground hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground h-9 w-9"
         >
-          <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          <span className="sr-only">Toggle theme</span>
+          <Sun
+            aria-hidden="true"
+            className="h-4 w-4 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
+          />
+          <Moon
+            aria-hidden="true"
+            className="absolute h-4 w-4 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
+          />
+          <span className="sr-only">Change theme</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem
           onClick={() => setTheme('light')}
           className={theme === 'light' ? 'bg-accent' : ''}
+          aria-current={theme === 'light' ? 'true' : undefined}
         >
-          <Sun className="mr-2 h-4 w-4" />
+          <Sun aria-hidden="true" className="mr-2 h-4 w-4" />
           Light
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => setTheme('dark')}
           className={theme === 'dark' ? 'bg-accent' : ''}
+          aria-current={theme === 'dark' ? 'true' : undefined}
         >
-          <Moon className="mr-2 h-4 w-4" />
+          <Moon aria-hidden="true" className="mr-2 h-4 w-4" />
           Dark
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => setTheme('system')}
           className={theme === 'system' ? 'bg-accent' : ''}
+          aria-current={theme === 'system' ? 'true' : undefined}
         >
           <svg
+            aria-hidden="true"
             className="mr-2 h-4 w-4"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -79,4 +88,3 @@ export function ThemeToggle() {
     </DropdownMenu>
   )
 }
-

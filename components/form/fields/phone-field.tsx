@@ -1,13 +1,12 @@
 'use client'
 
-import { useCallback, useState } from 'react'
-
 import { Phone } from 'lucide-react'
 
 import { Input } from '@/components/ui/input'
 import { validatePhone } from '@/lib/validation/validators'
 
 import { FormField } from './form-field'
+import { useValidationDisplay } from './use-validation-display'
 
 interface PhoneFieldProps {
   label: string
@@ -16,8 +15,15 @@ interface PhoneFieldProps {
   onChange: (value: string) => void
   required?: boolean
   hint?: string
+  /** Error from the caller; a format error from validatePhone wins. */
+  error?: string
   placeholder?: string
   className?: string
+}
+
+/** Characters a phone number may contain while typing. */
+export function sanitizePhoneInput(raw: string): string {
+  return raw.replace(/[^\d\s\-+()]/g, '')
 }
 
 export function PhoneField({
@@ -27,29 +33,17 @@ export function PhoneField({
   onChange,
   required = false,
   hint,
+  error,
   placeholder = '+1 234 567 8900',
   className,
 }: PhoneFieldProps) {
-  const [touched, setTouched] = useState(false)
+  const { showValidation, markChanged, markBlurred } = useValidationDisplay()
+  const text = value ?? ''
 
-  const handleBlur = useCallback(() => {
-    setTouched(true)
-  }, [])
-
-  const handleChange = useCallback(
-    (newValue: string) => {
-      // Allow only valid phone characters as the user types
-      const sanitized = newValue.replace(/[^\d\s\-+()]/g, '')
-      onChange(sanitized)
-    },
-    [onChange]
-  )
-
-  // Only validate if the field has been touched and has a value
-  const validationResult =
-    touched && value ? validatePhone(value, required) : null
-  const error =
-    validationResult?.valid === false ? validationResult.error : undefined
+  const result = text.trim() !== '' ? validatePhone(text, false) : null
+  const formatError =
+    showValidation && result && !result.valid ? result.error : undefined
+  const shownError = formatError ?? error
 
   return (
     <FormField
@@ -57,27 +51,32 @@ export function PhoneField({
       fieldId={fieldId}
       required={required}
       hint={hint}
-      error={error}
-      isFilled={
-        !!value &&
-        value.trim() !== '' &&
-        (!touched || validationResult?.valid !== false)
-      }
+      error={shownError}
+      isFilled={text.trim() !== '' && result?.valid !== false && !shownError}
       className={className}
     >
-      <div className="relative">
-        <Phone className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-        <Input
-          id={fieldId}
-          type="tel"
-          value={value}
-          onChange={(e) => handleChange(e.target.value)}
-          onBlur={handleBlur}
-          placeholder={placeholder}
-          className="pl-10"
-          aria-invalid={!!error}
-        />
-      </div>
+      {(control) => (
+        <div className="relative">
+          <Phone
+            aria-hidden="true"
+            className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
+          />
+          <Input
+            {...control}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            value={text}
+            onChange={(e) => {
+              markChanged()
+              onChange(sanitizePhoneInput(e.target.value))
+            }}
+            onBlur={markBlurred}
+            placeholder={placeholder}
+            className="pl-10"
+          />
+        </div>
+      )}
     </FormField>
   )
 }

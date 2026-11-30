@@ -1,82 +1,63 @@
 'use client'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
+import { bindField } from '@/lib/othr/form-binding'
+import type { PartI } from '@/lib/types/whitepaper'
 
 import { MarkdownField } from '../fields'
 import { SectionWrapper } from '../section-wrapper'
 
-export function PartISection() {
-  const { data, updateSection } = useWhitepaper()
-  const { partI } = data
+const RISK_FIELDS: { key: keyof PartI; hint: string; placeholder: string }[] = [
+  {
+    key: 'offerRelatedRisks',
+    hint: 'Risks associated with the offer to the public or the admission to trading.',
+    placeholder: 'Describe risks related to the offer...',
+  },
+  {
+    key: 'issuerRelatedRisks',
+    hint: 'Risks associated with the issuer, if different from the offeror or person seeking admission to trading.',
+    placeholder: 'Describe risks related to the issuer...',
+  },
+  {
+    key: 'tokenRelatedRisks',
+    hint: 'Risks associated with the crypto-assets.',
+    placeholder: 'Describe risks related to the crypto-assets...',
+  },
+  {
+    key: 'projectImplementationRisks',
+    hint: 'Risks associated with the implementation of the project.',
+    placeholder: 'Describe risks related to project implementation...',
+  },
+  {
+    key: 'technologyRelatedRisks',
+    hint: 'Risks associated with the technology used.',
+    placeholder: 'Describe risks related to the technology...',
+  },
+  {
+    key: 'mitigationMeasures',
+    hint: 'Mitigation measures for the technology risks, if any.',
+    placeholder: 'Describe the mitigation measures...',
+  },
+]
 
-  const handleUpdate = (field: keyof typeof partI, value: unknown) => {
-    updateSection('partI', { [field]: value })
-  }
+export function PartISection() {
+  const { data, updateSection, getFieldState } = useWhitepaper()
+  const { partI } = data
 
   return (
     <SectionWrapper sectionId="partI">
       <div className="space-y-6">
-        <MarkdownField
-          label="I.1 Offer-related risks"
-          fieldId="partI-offerRisks"
-          value={partI.offerRelatedRisks}
-          onChange={(value) => handleUpdate('offerRelatedRisks', value)}
-          required
-          placeholder="Describe risks related to the offer..."
-          rows={5}
-        />
-
-        <MarkdownField
-          label="I.2 Issuer-related risks"
-          fieldId="partI-issuerRisks"
-          value={partI.issuerRelatedRisks}
-          onChange={(value) => handleUpdate('issuerRelatedRisks', value)}
-          required
-          placeholder="Describe risks related to the issuer..."
-          rows={5}
-        />
-
-        <MarkdownField
-          label="I.3 Other tokens-related risks"
-          fieldId="partI-tokenRisks"
-          value={partI.tokenRelatedRisks}
-          onChange={(value) => handleUpdate('tokenRelatedRisks', value)}
-          required
-          placeholder="Describe risks related to the token itself..."
-          rows={5}
-        />
-
-        <MarkdownField
-          label="I.4 Project implementation-related risks"
-          fieldId="partI-projectRisks"
-          value={partI.projectImplementationRisks}
-          onChange={(value) =>
-            handleUpdate('projectImplementationRisks', value)
-          }
-          required
-          placeholder="Describe risks related to project implementation..."
-          rows={5}
-        />
-
-        <MarkdownField
-          label="I.5 Technology-related risks"
-          fieldId="partI-techRisks"
-          value={partI.technologyRelatedRisks}
-          onChange={(value) => handleUpdate('technologyRelatedRisks', value)}
-          required
-          placeholder="Describe technology-related risks..."
-          rows={5}
-        />
-
-        <MarkdownField
-          label="I.6 Mitigation measures"
-          fieldId="partI-mitigation"
-          value={partI.mitigationMeasures}
-          onChange={(value) => handleUpdate('mitigationMeasures', value)}
-          required
-          placeholder="Describe measures to mitigate the risks described above..."
-          rows={5}
-        />
+        {RISK_FIELDS.map(({ key, hint, placeholder }) => (
+          <MarkdownField
+            key={key}
+            {...bindField(getFieldState, `partI.${key}`)}
+            value={partI[key]}
+            onChange={(value) => updateSection('partI', { [key]: value })}
+            hint={hint}
+            placeholder={placeholder}
+            rows={5}
+          />
+        ))}
       </div>
     </SectionWrapper>
   )

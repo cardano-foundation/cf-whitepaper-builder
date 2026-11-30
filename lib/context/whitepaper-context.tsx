@@ -7,300 +7,68 @@ import {
   useContext,
   useMemo,
   useReducer,
+  useState,
 } from 'react'
 
+import { isWhitepaperDraft } from '@/lib/draft-io'
+import { MAX_TABLE_ROWS, migrateDraft } from '@/lib/othr/draft-migration'
+import {
+  type OthrEvaluation,
+  type OthrFieldState,
+  evaluateOthr,
+  getCompletionStats,
+  getFieldState as getOthrFieldState,
+} from '@/lib/othr/evaluate'
+import { type Table2Issue, getTable2Issues } from '@/lib/othr/facts'
+import {
+  createEmptyMember,
+  createEmptyPerson,
+  createInitialWhitepaperData,
+} from '@/lib/othr/initial-data'
+import {
+  getNavigationSections,
+  getRepeatableItemCount,
+  getTokenFieldStorageKey,
+  getTokenSchema,
+  isTokenFieldFilled,
+} from '@/lib/token-config'
+import {
+  getRegulatoryTokenFieldError,
+  isRegulatoryTokenFieldRequired,
+} from '@/lib/token-validation'
 import type {
-  Address,
-  GeneralInfo,
+  NavigationSectionId,
+  RegulatoryTokenType,
+  TokenFieldValue,
+  TokenType,
+} from '@/lib/types/token'
+import type {
   ManagementBodyMember,
   PartA,
   PartB,
   PartC,
-  PartD,
-  PartE,
-  PartF,
-  PartG,
-  PartH,
-  PartI,
-  PartJ,
   ProjectPerson,
   SectionId,
-  Summary,
   WhitepaperData,
 } from '@/lib/types/whitepaper'
 import { SECTIONS } from '@/lib/types/whitepaper'
-import {
-  MANAGEMENT_MEMBER_FIELDS,
-  PROJECT_PERSON_FIELDS,
-  SECTION_FIELD_DEFINITIONS,
-} from '@/lib/types/field-definitions'
 
-// Initial empty address
-const emptyAddress: Address = {
-  address: '',
-  country: '',
-  subdivision: '',
+export { createInitialWhitepaperData, isWhitepaperDraft }
+export type { OthrFieldState }
+
+/**
+ * Normalises a parsed draft (any version) into the current shape. Drafts are
+ * validated field by field; see lib/othr/draft-migration.ts. Use
+ * parseDraftJson() from lib/draft-io.ts to also get the migration warnings.
+ */
+export function normalizeWhitepaperData(
+  value: unknown,
+  fallbackTokenType: TokenType = 'OTHR'
+): WhitepaperData {
+  return migrateDraft(value, fallbackTokenType).data
 }
 
-// Initial empty management body member
-const createEmptyMember = (id: number): ManagementBodyMember => ({
-  id,
-  identity: '',
-  businessAddress: '',
-  function: '',
-})
-
-// Initial empty project person
-const createEmptyPerson = (id: number): ProjectPerson => ({
-  id,
-  type: '',
-  name: '',
-  businessAddress: '',
-  domicile: '',
-})
-
-// Create initial whitepaper data
-export function createInitialWhitepaperData(): WhitepaperData {
-  const now = new Date().toISOString()
-  return {
-    version: '1.0.0',
-    createdAt: now,
-    updatedAt: now,
-    generalInfo: {
-      tableOfContent: true,
-      notificationDate: '',
-      complianceStatement: true,
-      potentialRisksStatement: true,
-      regulatoryStatement: false,
-      compensationStatement: true,
-    },
-    summary: {
-      warningStatement: true,
-      cryptoAssetCharacteristics: '',
-      utilityTokenInfo: '',
-      keyOfferInfo: '',
-    },
-    partA: {
-      name: '',
-      legalForm: '',
-      registeredAddress: { ...emptyAddress },
-      headOffice: { ...emptyAddress },
-      registrationDate: '',
-      legalEntityIdentifier: '',
-      nationalIdentifier: '',
-      contactPhone: '',
-      emailAddress: '',
-      responseTimeDays: null,
-      parentCompany: '',
-      managementBodyMembers: [createEmptyMember(1)],
-      businessActivity: '',
-      parentCompanyBusinessActivity: '',
-      newlyEstablished: false,
-      financialConditionThreeYears: '',
-      financialConditionSinceRegistration: '',
-    },
-    partB: {
-      isDifferentFromOfferor: false,
-      name: '',
-      legalForm: '',
-      registeredAddress: { ...emptyAddress },
-      headOffice: { ...emptyAddress },
-      registrationDate: '',
-      legalEntityIdentifier: '',
-      nationalIdentifier: '',
-      parentCompany: '',
-      managementBodyMembers: [createEmptyMember(1)],
-      businessActivity: '',
-      parentCompanyBusinessActivity: '',
-    },
-    partC: {
-      isApplicable: true,
-      name: '',
-      legalForm: '',
-      registeredAddress: { ...emptyAddress },
-      headOffice: { ...emptyAddress },
-      registrationDate: '',
-      legalEntityIdentifier: '',
-      nationalIdentifier: '',
-      parentCompany: '',
-      reasonForPreparation: '',
-      managementBodyMembers: [createEmptyMember(1)],
-      operatorBusinessActivity: '',
-      parentCompanyBusinessActivity: '',
-      otherPersonsDrawingWhitepaper: '',
-      reasonForOtherPersonsDrawing: '',
-    },
-    partD: {
-      projectName: '',
-      cryptoAssetName: '',
-      abbreviation: '',
-      projectDescription: '',
-      personsInvolved: [createEmptyPerson(1)],
-      utilityTokenClassification: false,
-      keyFeaturesForUtility: '',
-      pastMilestones: '',
-      futureMilestones: '',
-      resourceAllocation: '',
-      plannedUseOfFunds: '',
-    },
-    partE: {
-      publicOfferingType: '',
-      reasonsForOffer: '',
-      fundraisingTargetCurrency: null,
-      fundraisingTargetCurrencyCode: 'EUR',
-      fundraisingTargetUnits: null,
-      fundraisingTargetTokenId: '',
-      minSubscriptionCurrency: null,
-      minSubscriptionCurrencyCode: 'EUR',
-      minSubscriptionUnits: null,
-      minSubscriptionTokenId: '',
-      maxSubscriptionCurrency: null,
-      maxSubscriptionCurrencyCode: 'EUR',
-      maxSubscriptionUnits: null,
-      maxSubscriptionTokenId: '',
-      oversubscriptionAcceptance: false,
-      oversubscriptionAllocation: '',
-      issuePrice: null,
-      issuePriceCurrency: 'EUR',
-      issuePriceOtherToken: '',
-      subscriptionFeeCurrency: null,
-      subscriptionFeeCurrencyCode: 'EUR',
-      subscriptionFeeUnits: null,
-      subscriptionFeeTokenId: '',
-      priceMethod: '',
-      totalOfferedTokens: null,
-      targetedHolders: '',
-      holderRestrictions: '',
-      reimbursementNotice: false,
-      refundMechanism: '',
-      refundTimeline: '',
-      offerPhases: '',
-      earlyPurchaseDiscount: '',
-      timeLimitedOffer: false,
-      subscriptionPeriodStart: '',
-      subscriptionPeriodEnd: '',
-      safeguardingArrangements: '',
-      paymentMethods: '',
-      reimbursementMethods: '',
-      rightOfWithdrawal: '',
-      transferOfTokens: '',
-      transferSchedule: '',
-      purchaserRequirements: '',
-      caspName: '',
-      caspIdentifier: '',
-      placementForm: '',
-      tradingPlatformName: '',
-      tradingPlatformMIC: '',
-      tradingPlatformAccess: '',
-      involvedCosts: '',
-      offerExpenses: '',
-      conflictsOfInterest: '',
-      applicableLaw: '',
-      competentCourt: '',
-    },
-    partF: {
-      cryptoAssetType: '',
-      tokenFunctionality: '',
-      plannedFunctionalities: '',
-      whitepaperType: 'OtherToken',
-      submissionType: '',
-      tokenCharacteristics: '',
-      commercialName: '',
-      issuerWebsite: '',
-      startingDate: '',
-      publicationDate: '',
-      otherServices: '',
-      whitepaperLanguages: '',
-      digitalTokenIdentifier: '',
-      fungibleGroupIdentifier: '',
-      voluntaryDataFlag: false,
-      personalDataFlag: false,
-      leiEligibility: false,
-      homeMemberState: '',
-      hostMemberStates: [],
-    },
-    partG: {
-      purchaserRightsObligations: '',
-      exerciseOfRights: '',
-      modificationConditions: '',
-      futurePublicOffers: '',
-      issuerRetainedTokens: null,
-      utilityTokenClassification: false,
-      keyFeaturesUtility: '',
-      utilityTokenRedemption: '',
-      nonTradingRequest: false,
-      purchaseSaleModalities: '',
-      transferRestrictions: '',
-      supplyAdjustmentProtocols: false,
-      supplyAdjustmentMechanisms: '',
-      tokenValueProtection: false,
-      tokenValueProtectionDescription: '',
-      compensationSchemes: false,
-      compensationSchemesDescription: '',
-      applicableLaw: '',
-      competentCourt: '',
-    },
-    partH: {
-      distributedLedgerTechnology: '',
-      protocolsAndStandards: '',
-      technologyUsed: '',
-      consensusMechanism: '',
-      incentiveMechanisms: '',
-      useDLT: false,
-      dltFunctionalityDescription: '',
-      audit: false,
-      auditOutcome: '',
-    },
-    partI: {
-      offerRelatedRisks: '',
-      issuerRelatedRisks: '',
-      tokenRelatedRisks: '',
-      projectImplementationRisks: '',
-      technologyRelatedRisks: '',
-      mitigationMeasures: '',
-    },
-    partJ: {
-      adverseImpacts: '',
-      sustainabilityName: '',
-      sustainabilityLEI: '',
-      cryptoAssetNameSustainability: '',
-      consensusMechanism: '',
-      incentiveMechanisms: '',
-      periodStart: '',
-      periodEnd: '',
-      energyConsumption: null,
-      energyConsumptionMethodology: '',
-      renewableEnergyConsumption: null,
-      energyIntensity: null,
-      scope1GHGEmissions: null,
-      scope2GHGEmissions: null,
-      ghgIntensity: null,
-      keyEnergyMethodology: '',
-      keyGHGMethodology: '',
-      energyMix: null,
-      energyUseReductionAbsolute: null,
-      energyUseReductionPercent: null,
-      carbonIntensity: null,
-      scope3GHGEmissions: null,
-      ghgReductionTargets: '',
-      weeeGeneration: null,
-      nonRecycledWEEERatio: null,
-      hazardousWaste: null,
-      wasteAllTypes: null,
-      nonRecycledWasteRatio: null,
-      wasteIntensity: null,
-      wasteReductionTargets: '',
-      naturalResourcesImpact: '',
-      naturalResourcesReductionTargets: '',
-      waterUse: null,
-      nonRecycledWaterRatio: null,
-      otherEnergyMethodology: '',
-      otherGHGMethodology: '',
-      wasteMethodology: '',
-      naturalResourcesMethodology: '',
-    },
-  }
-}
+type EntitySection = 'partA' | 'partB' | 'partC'
 
 // Action types
 type WhitepaperAction =
@@ -310,15 +78,15 @@ type WhitepaperAction =
       section: SectionId
       payload: Partial<WhitepaperData[SectionId]>
     }
-  | { type: 'ADD_MANAGEMENT_MEMBER'; section: 'partA' | 'partB' | 'partC' }
+  | { type: 'ADD_MANAGEMENT_MEMBER'; section: EntitySection }
   | {
       type: 'REMOVE_MANAGEMENT_MEMBER'
-      section: 'partA' | 'partB' | 'partC'
+      section: EntitySection
       index: number
     }
   | {
       type: 'UPDATE_MANAGEMENT_MEMBER'
-      section: 'partA' | 'partB' | 'partC'
+      section: EntitySection
       index: number
       payload: Partial<ManagementBodyMember>
     }
@@ -329,7 +97,21 @@ type WhitepaperAction =
       index: number
       payload: Partial<ProjectPerson>
     }
+  | {
+      type: 'UPDATE_VARIANT_FIELD'
+      fieldId: string
+      value: TokenFieldValue
+    }
+  | {
+      type: 'UPDATE_VARIANT_FIELDS'
+      values: Record<string, TokenFieldValue>
+    }
+  | { type: 'SET_LOGO'; logoData: string | null }
   | { type: 'RESET' }
+
+function nextId(items: readonly { id: number }[]): number {
+  return items.reduce((max, item) => Math.max(max, item.id), 0) + 1
+}
 
 // Reducer
 function whitepaperReducer(
@@ -350,10 +132,29 @@ function whitepaperReducer(
         },
       }
 
+    case 'UPDATE_VARIANT_FIELD':
+      return {
+        ...state,
+        updatedAt: new Date().toISOString(),
+        variantFields: {
+          ...state.variantFields,
+          [action.fieldId]: action.value,
+        },
+      }
+
+    case 'UPDATE_VARIANT_FIELDS':
+      return {
+        ...state,
+        updatedAt: new Date().toISOString(),
+        variantFields: {
+          ...state.variantFields,
+          ...action.values,
+        },
+      }
+
     case 'ADD_MANAGEMENT_MEMBER': {
       const section = state[action.section] as PartA | PartB | PartC
-      const newId =
-        Math.max(...section.managementBodyMembers.map((m) => m.id), 0) + 1
+      if (section.managementBodyMembers.length >= MAX_TABLE_ROWS) return state
       return {
         ...state,
         updatedAt: new Date().toISOString(),
@@ -361,7 +162,7 @@ function whitepaperReducer(
           ...section,
           managementBodyMembers: [
             ...section.managementBodyMembers,
-            createEmptyMember(newId),
+            createEmptyMember(nextId(section.managementBodyMembers)),
           ],
         },
       }
@@ -390,15 +191,14 @@ function whitepaperReducer(
         [action.section]: {
           ...section,
           managementBodyMembers: section.managementBodyMembers.map((m, i) =>
-            i === action.index ? { ...m, ...action.payload } : m
+            i === action.index ? { ...m, ...action.payload, id: m.id } : m
           ),
         },
       }
     }
 
     case 'ADD_PROJECT_PERSON': {
-      const newId =
-        Math.max(...state.partD.personsInvolved.map((p) => p.id), 0) + 1
+      if (state.partD.personsInvolved.length >= MAX_TABLE_ROWS) return state
       return {
         ...state,
         updatedAt: new Date().toISOString(),
@@ -406,7 +206,7 @@ function whitepaperReducer(
           ...state.partD,
           personsInvolved: [
             ...state.partD.personsInvolved,
-            createEmptyPerson(newId),
+            createEmptyPerson(nextId(state.partD.personsInvolved)),
           ],
         },
       }
@@ -433,13 +233,24 @@ function whitepaperReducer(
         partD: {
           ...state.partD,
           personsInvolved: state.partD.personsInvolved.map((p, i) =>
-            i === action.index ? { ...p, ...action.payload } : p
+            i === action.index ? { ...p, ...action.payload, id: p.id } : p
           ),
         },
       }
 
+    case 'SET_LOGO': {
+      if ((state.logoData ?? null) === action.logoData) return state
+      const next: WhitepaperData = {
+        ...state,
+        updatedAt: new Date().toISOString(),
+      }
+      if (action.logoData) next.logoData = action.logoData
+      else delete next.logoData
+      return next
+    }
+
     case 'RESET':
-      return createInitialWhitepaperData()
+      return createInitialWhitepaperData(state.tokenType)
 
     default:
       return state
@@ -453,74 +264,189 @@ export interface SectionStats {
   percentage: number
 }
 
-// Resolve a dotted path (e.g. "registeredAddress.country") against section data
-function getFieldValue(data: Record<string, unknown>, path: string): unknown {
-  const parts = path.split('.')
-  let current: unknown = data
-  for (const part of parts) {
-    if (current == null || typeof current !== 'object') return undefined
-    current = (current as Record<string, unknown>)[part]
-  }
-  return current
-}
-
-// Convert a camelCase field path to a readable label
-function fieldPathToLabel(path: string): string {
-  return path
-    .split('.')
-    .map((part) =>
-      part
-        .replace(/([A-Z])/g, ' $1')
-        .replace(/^./, (c) => c.toUpperCase())
-        .trim()
-    )
-    .join(' — ')
-}
-
-// Check whether a single value counts as "filled"
-function isFieldFilled(value: unknown): boolean {
-  if (value === null || value === undefined || value === '') return false
-  if (typeof value === 'boolean') return true
-  if (typeof value === 'number') return true
-  if (typeof value === 'string') return value.trim() !== ''
-  return false
+const NOT_APPLICABLE_FIELD: OthrFieldState = {
+  applies: true,
+  required: false,
+  recommended: false,
 }
 
 // Context value type
 interface WhitepaperContextValue {
   data: WhitepaperData
+  /**
+   * Increments whenever the whole draft is replaced (setData, reset). Use it
+   * as a React key for local state that is initialised from the draft.
+   */
+  draftRevision: number
   updateSection: <T extends SectionId>(
     section: T,
     payload: Partial<WhitepaperData[T]>
   ) => void
   setData: (data: WhitepaperData) => void
   reset: () => void
-  addManagementMember: (section: 'partA' | 'partB' | 'partC') => void
-  removeManagementMember: (
-    section: 'partA' | 'partB' | 'partC',
-    index: number
-  ) => void
+  addManagementMember: (section: EntitySection) => void
+  removeManagementMember: (section: EntitySection, index: number) => void
   updateManagementMember: (
-    section: 'partA' | 'partB' | 'partC',
+    section: EntitySection,
     index: number,
     payload: Partial<ManagementBodyMember>
   ) => void
   addProjectPerson: () => void
   removeProjectPerson: (index: number) => void
   updateProjectPerson: (index: number, payload: Partial<ProjectPerson>) => void
-  getSectionStats: (sectionId: SectionId) => SectionStats
+  updateVariantField: (fieldId: string, value: TokenFieldValue) => void
+  updateVariantFields: (values: Record<string, TokenFieldValue>) => void
+  /** Sets or (with null) removes the export logo stored in the draft. */
+  setLogoData: (logoData: string | null) => void
+  getSectionStats: (sectionId: NavigationSectionId) => SectionStats
   getTotalStats: () => SectionStats
+  /** Required fields that are missing or invalid, grouped by section. */
   getIncompleteFields: () => { section: string; fields: string[] }[]
+  /**
+   * OTHR: whether a form field applies, is required/recommended and its
+   * validation error. Keys are mapping keys ('partA.name') or, for table
+   * rows, '<list>.<index>.<field>' (see lib/othr/evaluate.ts).
+   */
+  getFieldState: (stateKey: string) => OthrFieldState
+  /** OTHR: all export issues (errors first), the same as buildTable2Report().issues. */
+  getOthrIssues: () => Table2Issue[]
 }
 
 const WhitepaperContext = createContext<WhitepaperContextValue | null>(null)
 
+function getRegulatorySectionStats(
+  data: WhitepaperData,
+  tokenType: RegulatoryTokenType,
+  sectionId: NavigationSectionId
+): SectionStats {
+  const section = getTokenSchema(tokenType)?.sections.find(
+    (candidate) => candidate.id === sectionId
+  )
+  let filled = 0
+  let total = 0
+  for (const group of section?.groups ?? []) {
+    // Same count as the form, the export issues and the exporter.
+    const itemCount = getRepeatableItemCount(group, data.variantFields)
+    for (let itemIndex = 0; itemIndex < itemCount; itemIndex++) {
+      for (const field of group.fields) {
+        if (field.hidden) continue
+        const storageKey = getTokenFieldStorageKey(
+          field,
+          group.repeatable ? itemIndex : undefined
+        )
+        const value = data.variantFields[storageKey]
+        const isRequired = isRegulatoryTokenFieldRequired(
+          tokenType,
+          field,
+          data.variantFields
+        )
+        const isFilled = isTokenFieldFilled(value)
+        const error = isFilled
+          ? getRegulatoryTokenFieldError(field, value)
+          : undefined
+        if (!isRequired) {
+          // Optional values do not improve completion, but an invalid value
+          // must prevent the document from appearing complete.
+          if (error) total++
+          continue
+        }
+        total++
+        if (isFilled && !error) filled++
+      }
+    }
+  }
+  return {
+    filled,
+    total,
+    percentage: total > 0 ? Math.round((filled / total) * 100) : 100,
+  }
+}
+
+function getRegulatoryIncompleteFields(
+  data: WhitepaperData,
+  tokenType: RegulatoryTokenType
+): { section: string; fields: string[] }[] {
+  const result: { section: string; fields: string[] }[] = []
+  const schema = getTokenSchema(tokenType)
+  for (const section of schema?.sections ?? []) {
+    const missing: string[] = []
+    for (const group of section.groups) {
+      // Same count as the form, the export issues and the exporter.
+      const itemCount = getRepeatableItemCount(group, data.variantFields)
+      for (let itemIndex = 0; itemIndex < itemCount; itemIndex++) {
+        for (const field of group.fields) {
+          if (field.hidden) continue
+          const storageKey = getTokenFieldStorageKey(
+            field,
+            group.repeatable ? itemIndex : undefined
+          )
+          const value = data.variantFields[storageKey]
+          const isFilled = isTokenFieldFilled(value)
+          const error = isFilled
+            ? getRegulatoryTokenFieldError(field, value)
+            : undefined
+          const isRequired = isRegulatoryTokenFieldRequired(
+            tokenType,
+            field,
+            data.variantFields
+          )
+          if ((isRequired && !isFilled) || error) {
+            missing.push(
+              group.repeatable
+                ? `${group.repeatable.itemLabel} #${itemIndex + 1} — ${field.label}`
+                : field.label
+            )
+          }
+        }
+      }
+    }
+    if (missing.length > 0) {
+      result.push({ section: section.shortLabel, fields: missing })
+    }
+  }
+  return result
+}
+
+/** OTHR: error-level issues grouped by section, labelled with field codes. */
+export function groupOthrErrorsBySection(
+  issues: readonly Table2Issue[]
+): { section: string; fields: string[] }[] {
+  const result: { section: string; fields: string[] }[] = []
+  for (const section of SECTIONS) {
+    const fields = issues
+      .filter(
+        (issue) => issue.severity === 'error' && issue.sectionId === section.id
+      )
+      .map((issue) => issue.label)
+    if (fields.length > 0) {
+      result.push({ section: section.shortLabel, fields: [...new Set(fields)] })
+    }
+  }
+  return result
+}
+
 // Provider
-export function WhitepaperProvider({ children }: { children: ReactNode }) {
+export function WhitepaperProvider({
+  children,
+  initialTokenType = 'OTHR',
+}: {
+  children: ReactNode
+  initialTokenType?: TokenType
+}) {
   const [data, dispatch] = useReducer(
     whitepaperReducer,
-    null,
+    initialTokenType,
     createInitialWhitepaperData
+  )
+  const [draftRevision, setDraftRevision] = useState(0)
+
+  const othrEvaluation = useMemo<OthrEvaluation | null>(
+    () => (data.tokenType === 'OTHR' ? evaluateOthr(data) : null),
+    [data]
+  )
+  const othrIssues = useMemo<Table2Issue[]>(
+    () => (othrEvaluation ? getTable2Issues(othrEvaluation) : []),
+    [othrEvaluation]
   )
 
   const updateSection = useCallback(
@@ -535,22 +461,24 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
   )
 
   const setData = useCallback((newData: WhitepaperData) => {
-    dispatch({ type: 'SET_DATA', payload: newData })
+    dispatch({
+      type: 'SET_DATA',
+      payload: normalizeWhitepaperData(newData, newData.tokenType),
+    })
+    setDraftRevision((revision) => revision + 1)
   }, [])
 
   const reset = useCallback(() => {
     dispatch({ type: 'RESET' })
+    setDraftRevision((revision) => revision + 1)
   }, [])
 
-  const addManagementMember = useCallback(
-    (section: 'partA' | 'partB' | 'partC') => {
-      dispatch({ type: 'ADD_MANAGEMENT_MEMBER', section })
-    },
-    []
-  )
+  const addManagementMember = useCallback((section: EntitySection) => {
+    dispatch({ type: 'ADD_MANAGEMENT_MEMBER', section })
+  }, [])
 
   const removeManagementMember = useCallback(
-    (section: 'partA' | 'partB' | 'partC', index: number) => {
+    (section: EntitySection, index: number) => {
       dispatch({ type: 'REMOVE_MANAGEMENT_MEMBER', section, index })
     },
     []
@@ -558,7 +486,7 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
 
   const updateManagementMember = useCallback(
     (
-      section: 'partA' | 'partB' | 'partC',
+      section: EntitySection,
       index: number,
       payload: Partial<ManagementBodyMember>
     ) => {
@@ -582,75 +510,42 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
     []
   )
 
-  const getSectionStats = useCallback(
-    (sectionId: SectionId): SectionStats => {
-      const sectionData = data[sectionId] as unknown as Record<string, unknown>
-      const fields = SECTION_FIELD_DEFINITIONS[sectionId]
-
-      let filled = 0
-      let total = 0
-
-      for (const field of fields) {
-        // Skip optional fields entirely
-        if (!field.required && !field.condition) continue
-
-        // For conditional fields, check if the condition is met
-        if (field.condition) {
-          const depValue = getFieldValue(sectionData, field.condition.dependsOn)
-          if (depValue !== field.condition.when) continue
-        }
-
-        total++
-        if (isFieldFilled(getFieldValue(sectionData, field.path))) {
-          filled++
-        }
-      }
-
-      // Add repeatable items (all member/person fields are required)
-      if (
-        sectionId === 'partA' ||
-        (sectionId === 'partB' &&
-          (sectionData as unknown as PartB).isDifferentFromOfferor === true) ||
-        (sectionId === 'partC' &&
-          (sectionData as unknown as PartC).isApplicable === true)
-      ) {
-        const section = sectionData as unknown as PartA | PartB | PartC
-        for (const member of section.managementBodyMembers) {
-          const memberData = member as unknown as Record<string, unknown>
-          for (const f of MANAGEMENT_MEMBER_FIELDS) {
-            if (!f.required) continue
-            total++
-            if (isFieldFilled(getFieldValue(memberData, f.path))) filled++
-          }
-        }
-      }
-
-      if (sectionId === 'partD') {
-        const section = sectionData as unknown as PartD
-        for (const person of section.personsInvolved) {
-          const personData = person as unknown as Record<string, unknown>
-          for (const f of PROJECT_PERSON_FIELDS) {
-            if (!f.required) continue
-            total++
-            if (isFieldFilled(getFieldValue(personData, f.path))) filled++
-          }
-        }
-      }
-
-      return {
-        filled,
-        total,
-        percentage: total > 0 ? Math.round((filled / total) * 100) : 100,
-      }
+  const updateVariantField = useCallback(
+    (fieldId: string, value: TokenFieldValue) => {
+      dispatch({ type: 'UPDATE_VARIANT_FIELD', fieldId, value })
     },
-    [data]
+    []
+  )
+
+  const updateVariantFields = useCallback(
+    (values: Record<string, TokenFieldValue>) => {
+      dispatch({ type: 'UPDATE_VARIANT_FIELDS', values })
+    },
+    []
+  )
+
+  const setLogoData = useCallback((logoData: string | null) => {
+    dispatch({ type: 'SET_LOGO', logoData })
+  }, [])
+
+  const getSectionStats = useCallback(
+    (sectionId: NavigationSectionId): SectionStats => {
+      if (data.tokenType !== 'OTHR') {
+        return getRegulatorySectionStats(data, data.tokenType, sectionId)
+      }
+      if (!othrEvaluation || sectionId === 'partAA') {
+        return { filled: 0, total: 0, percentage: 100 }
+      }
+      return getCompletionStats(othrEvaluation, sectionId)
+    },
+    [data, othrEvaluation]
   )
 
   const getTotalStats = useCallback((): SectionStats => {
     let totalFilled = 0
     let totalFields = 0
 
-    for (const section of SECTIONS) {
+    for (const section of getNavigationSections(data.tokenType)) {
       const stats = getSectionStats(section.id)
       totalFilled += stats.filled
       totalFields += stats.total
@@ -662,76 +557,32 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
       percentage:
         totalFields > 0 ? Math.round((totalFilled / totalFields) * 100) : 0,
     }
-  }, [getSectionStats])
+  }, [data.tokenType, getSectionStats])
 
   const getIncompleteFields = useCallback((): {
     section: string
     fields: string[]
   }[] => {
-    const result: { section: string; fields: string[] }[] = []
-
-    for (const section of SECTIONS) {
-      const sectionData = data[section.id] as unknown as Record<string, unknown>
-      const fields = SECTION_FIELD_DEFINITIONS[section.id]
-      const missing: string[] = []
-
-      for (const field of fields) {
-        if (!field.required && !field.condition) continue
-
-        if (field.condition) {
-          const depValue = getFieldValue(sectionData, field.condition.dependsOn)
-          if (depValue !== field.condition.when) continue
-        }
-
-        if (!isFieldFilled(getFieldValue(sectionData, field.path))) {
-          missing.push(fieldPathToLabel(field.path))
-        }
-      }
-
-      // Check repeatable items
-      if (
-        section.id === 'partA' ||
-        (section.id === 'partB' &&
-          (sectionData as unknown as PartB).isDifferentFromOfferor === true) ||
-        (section.id === 'partC' &&
-          (sectionData as unknown as PartC).isApplicable === true)
-      ) {
-        const s = sectionData as unknown as PartA | PartB | PartC
-        s.managementBodyMembers.forEach((member, i) => {
-          const memberData = member as unknown as Record<string, unknown>
-          for (const f of MANAGEMENT_MEMBER_FIELDS) {
-            if (!f.required) continue
-            if (!isFieldFilled(getFieldValue(memberData, f.path))) {
-              missing.push(`Member #${i + 1} — ${fieldPathToLabel(f.path)}`)
-            }
-          }
-        })
-      }
-
-      if (section.id === 'partD') {
-        const s = sectionData as unknown as PartD
-        s.personsInvolved.forEach((person, i) => {
-          const personData = person as unknown as Record<string, unknown>
-          for (const f of PROJECT_PERSON_FIELDS) {
-            if (!f.required) continue
-            if (!isFieldFilled(getFieldValue(personData, f.path))) {
-              missing.push(`Person #${i + 1} — ${fieldPathToLabel(f.path)}`)
-            }
-          }
-        })
-      }
-
-      if (missing.length > 0) {
-        result.push({ section: section.shortLabel, fields: missing })
-      }
+    if (data.tokenType !== 'OTHR') {
+      return getRegulatoryIncompleteFields(data, data.tokenType)
     }
+    return groupOthrErrorsBySection(othrIssues)
+  }, [data, othrIssues])
 
-    return result
-  }, [data])
+  const getFieldState = useCallback(
+    (stateKey: string): OthrFieldState =>
+      othrEvaluation
+        ? getOthrFieldState(othrEvaluation, stateKey)
+        : NOT_APPLICABLE_FIELD,
+    [othrEvaluation]
+  )
+
+  const getOthrIssues = useCallback(() => othrIssues, [othrIssues])
 
   const value = useMemo(
     () => ({
       data,
+      draftRevision,
       updateSection,
       setData,
       reset,
@@ -741,12 +592,18 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
       addProjectPerson,
       removeProjectPerson,
       updateProjectPerson,
+      updateVariantField,
+      updateVariantFields,
+      setLogoData,
       getSectionStats,
       getTotalStats,
       getIncompleteFields,
+      getFieldState,
+      getOthrIssues,
     }),
     [
       data,
+      draftRevision,
       updateSection,
       setData,
       reset,
@@ -756,9 +613,14 @@ export function WhitepaperProvider({ children }: { children: ReactNode }) {
       addProjectPerson,
       removeProjectPerson,
       updateProjectPerson,
+      updateVariantField,
+      updateVariantFields,
+      setLogoData,
       getSectionStats,
       getTotalStats,
       getIncompleteFields,
+      getFieldState,
+      getOthrIssues,
     ]
   )
 

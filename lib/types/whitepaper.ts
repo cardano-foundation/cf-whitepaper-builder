@@ -1,5 +1,22 @@
-// MICA Whitepaper Types for OTHR Tokens
-// Based on ESMA MiCA taxonomy 2025-03-31
+// MiCA white paper types shared by all supported token templates.
+// The OTHR sections below follow Table 2 of Implementing Regulation (EU)
+// 2024/2984 and the ESMA MiCA taxonomy 2025-03-31. lib/othr/mapping.ts maps
+// every field to its taxonomy concept.
+import type { TokenFieldValue, TokenType } from './token'
+
+export type { TokenFieldValue, TokenType } from './token'
+
+/**
+ * Version stamped on saved drafts. Bump it whenever the stored shape or the
+ * meaning of a stored value changes, and add a migration step in
+ * lib/othr/draft-migration.ts.
+ *
+ * - 1.0.0: drafts saved by the first production release (OTHR only).
+ * - 2.0.0: ART/EMT support (tokenType, variantFields, 02 role).
+ * - 3.0.0: Table 2 alignment (taxonomy enumeration codes, all ISO countries,
+ *   A.15 stored with the ITS meaning, unanswered yes/no questions as null).
+ */
+export const DRAFT_VERSION = '3.0.0'
 
 // Field value types
 export type FieldType =
@@ -20,14 +37,18 @@ export type FieldType =
   | 'mass' // tonnes
   | 'volume' // m3
 
-// Country codes (EU member states + EEA)
-export const EU_COUNTRIES = [
+/**
+ * Home and host Member States (F.18, F.19): the EU Member States plus the EEA
+ * states in the taxonomy domains mica:ListOfHomeMemberStatesDomain and
+ * mica:ListOfHostMemberStatesDomain. Stored as ISO 3166-1 alpha-2 codes.
+ */
+export const MEMBER_STATES = [
   { code: 'AT', name: 'Austria' },
   { code: 'BE', name: 'Belgium' },
   { code: 'BG', name: 'Bulgaria' },
   { code: 'HR', name: 'Croatia' },
   { code: 'CY', name: 'Cyprus' },
-  { code: 'CZ', name: 'Czech Republic' },
+  { code: 'CZ', name: 'Czechia' },
   { code: 'DK', name: 'Denmark' },
   { code: 'EE', name: 'Estonia' },
   { code: 'FI', name: 'Finland' },
@@ -35,13 +56,16 @@ export const EU_COUNTRIES = [
   { code: 'DE', name: 'Germany' },
   { code: 'GR', name: 'Greece' },
   { code: 'HU', name: 'Hungary' },
+  { code: 'IS', name: 'Iceland' },
   { code: 'IE', name: 'Ireland' },
   { code: 'IT', name: 'Italy' },
   { code: 'LV', name: 'Latvia' },
+  { code: 'LI', name: 'Liechtenstein' },
   { code: 'LT', name: 'Lithuania' },
   { code: 'LU', name: 'Luxembourg' },
   { code: 'MT', name: 'Malta' },
   { code: 'NL', name: 'Netherlands' },
+  { code: 'NO', name: 'Norway' },
   { code: 'PL', name: 'Poland' },
   { code: 'PT', name: 'Portugal' },
   { code: 'RO', name: 'Romania' },
@@ -49,61 +73,112 @@ export const EU_COUNTRIES = [
   { code: 'SI', name: 'Slovenia' },
   { code: 'ES', name: 'Spain' },
   { code: 'SE', name: 'Sweden' },
-  // EEA
-  { code: 'IS', name: 'Iceland' },
-  { code: 'LI', name: 'Liechtenstein' },
-  { code: 'NO', name: 'Norway' },
 ] as const
 
-export type CountryCode = (typeof EU_COUNTRIES)[number]['code']
+export type MemberStateCode = (typeof MEMBER_STATES)[number]['code']
 
-// Submission types
+/** @deprecated Use MEMBER_STATES (F.18/F.19) or ISO_COUNTRIES (addresses). */
+export const EU_COUNTRIES = MEMBER_STATES
+
+/** ISO 3166-1 alpha-2 country code (see lib/iso-countries.ts). */
+export type CountryCode = string
+
+/** F.5 Type of submission (ITS codes NEWT, MODI, EROR, CORR). */
 export const SUBMISSION_TYPES = [
   { code: 'New', name: 'New' },
-  { code: 'Amendment', name: 'Amendment' },
-  { code: 'Withdrawal', name: 'Withdrawal' },
+  { code: 'Modify', name: 'Modify' },
+  { code: 'Error', name: 'Error' },
+  { code: 'Correction', name: 'Correction' },
 ] as const
 
 export type SubmissionType = (typeof SUBMISSION_TYPES)[number]['code']
 
-// Person types
+/** D.5 Type of person involved in the implementation of the project. */
 export const PERSON_TYPES = [
-  { code: 'Natural', name: 'Natural person' },
-  { code: 'Legal', name: 'Legal person' },
+  { code: 'Advisor', name: 'Advisor' },
+  { code: 'DevelopmentTeam', name: 'Development team' },
+  { code: 'CryptoAssetServiceProvider', name: 'Crypto-asset service provider' },
+  {
+    code: 'OtherPersonInvolvedInImplementation',
+    name: 'Other person involved in implementation',
+  },
 ] as const
 
-// Placement forms
+export type PersonType = (typeof PERSON_TYPES)[number]['code']
+
+/**
+ * Who draws up the white paper (statement 02, Article 6(3) MiCA). This is also
+ * the filing role: the offeror and the person seeking admission to trading
+ * report Part A, the operator of a trading platform reports Part C. ESMA
+ * accepts exactly one of the two parts (rule PartAConditionalRulePartC).
+ */
+export const RESPONSIBLE_PERSON_ROLES = [
+  { code: 'offeror', name: 'Offeror', statementName: 'offeror' },
+  {
+    code: 'admissionSeeker',
+    name: 'Person seeking admission to trading',
+    statementName: 'person seeking admission to trading',
+  },
+  {
+    code: 'tradingPlatformOperator',
+    name: 'Operator of a trading platform',
+    statementName: 'operator of the trading platform',
+  },
+] as const
+
+export type ResponsiblePersonRole =
+  (typeof RESPONSIBLE_PERSON_ROLES)[number]['code']
+
+/**
+ * Statement 02 in accordance with Article 6(3) of Regulation (EU) 2023/1114,
+ * worded for the selected role as in the ITS. Empty when no role is chosen.
+ */
+export function getResponsibilityStatement(
+  role: ResponsiblePersonRole | ''
+): string {
+  const match = RESPONSIBLE_PERSON_ROLES.find((r) => r.code === role)
+  if (!match) return ''
+  return `This crypto-asset white paper has not been approved by any competent authority in any Member State of the European Union. The ${match.statementName} of the crypto-asset is solely responsible for the content of this crypto-asset white paper.`
+}
+
+// Statement 05 in accordance with Article 6(5), point (d), of Regulation (EU)
+// 2023/1114. Only applies when the crypto-asset is a utility token (D.6).
+export const UTILITY_TOKEN_EXCHANGEABILITY_STATEMENT = `The utility token referred to in this white paper may not be exchangeable against the good or service promised in this white paper, especially in the case of a failure or discontinuation of the crypto-asset project.`
+
+/** E.32 Placement form (ITS codes WITH, WOUT, NTAV). */
 export const PLACEMENT_FORMS = [
-  { code: 'FirmCommitment', name: 'Firm commitment' },
-  { code: 'BestEfforts', name: 'Best efforts' },
-  { code: 'AllOrNone', name: 'All or none' },
+  { code: 'WithFirmCommitment', name: 'With a firm commitment basis' },
+  { code: 'WithoutFirmCommitment', name: 'Without a firm commitment basis' },
+  { code: 'NotApplicable', name: 'Not applicable' },
 ] as const
 
-// Targeted holders
+export type PlacementForm = (typeof PLACEMENT_FORMS)[number]['code']
+
+/** E.13 Targeted holders (ITS codes RETL, PROF, ALL). */
 export const TARGETED_HOLDERS = [
   { code: 'Retail', name: 'Retail investors' },
   { code: 'Professional', name: 'Professional investors' },
-  { code: 'Both', name: 'Both retail and professional' },
+  { code: 'All', name: 'All types of investors' },
 ] as const
 
-// Public offering types
+export type TargetedHolders = (typeof TARGETED_HOLDERS)[number]['code']
+
+/**
+ * E.1 Public offering or admission to trading (ITS codes OTPC, ATTR). The
+ * taxonomy accepts one value. A white paper for an offer to the public that
+ * also seeks admission to trading reports 'Offer to the public' here, answers
+ * G.9 with 'sought' and describes the trading platform in E.33 to E.36.
+ */
 export const PUBLIC_OFFERING_TYPES = [
-  { code: 'PublicOffer', name: 'Public offer' },
+  { code: 'OfferToPublic', name: 'Offer to the public' },
   { code: 'AdmissionToTrading', name: 'Admission to trading' },
-  { code: 'Both', name: 'Both' },
 ] as const
+
+export type PublicOfferingType = (typeof PUBLIC_OFFERING_TYPES)[number]['code']
 
 // Whitepaper types
 export const WHITEPAPER_TYPES = [
   { code: 'OtherToken', name: 'Other token (OTHR)' },
-] as const
-
-// Currency codes (common ones)
-export const CURRENCIES = [
-  { code: 'EUR', name: 'Euro' },
-  { code: 'USD', name: 'US Dollar' },
-  { code: 'GBP', name: 'British Pound' },
-  { code: 'CHF', name: 'Swiss Franc' },
 ] as const
 
 // Management body member
@@ -114,41 +189,48 @@ export interface ManagementBodyMember {
   function: string
 }
 
-// Person involved in project
+// Person involved in project (D.5)
 export interface ProjectPerson {
   id: number
-  type: string // Natural or Legal
+  type: PersonType | ''
   name: string
   businessAddress: string
-  domicile: string // Country code
+  /** ISO 3166-1 alpha-2 code of the domicile of the company */
+  domicile: CountryCode
 }
 
 // Address structure
 export interface Address {
   address: string
-  country: CountryCode | ''
+  /** ISO 3166-1 alpha-2 code */
+  country: CountryCode
   subdivision: string
 }
 
 // General Information section (00-06)
 export interface GeneralInfo {
+  /** 00 is always reported; kept for draft compatibility */
   tableOfContent: boolean
   notificationDate: string
+  responsiblePersonRole: ResponsiblePersonRole | ''
+  /** Fixed statements 03, 04 and 06 are always reported */
   complianceStatement: boolean
   potentialRisksStatement: boolean
+  /** Unused: 05 follows D.6. Kept for draft compatibility. */
   regulatoryStatement: boolean
   compensationStatement: boolean
 }
 
 // Summary section (07-10)
 export interface Summary {
+  /** Fixed warning 07 is always reported */
   warningStatement: boolean
   cryptoAssetCharacteristics: string
   utilityTokenInfo: string
   keyOfferInfo: string
 }
 
-// Part A - Offeror Information
+// Part A - Offeror or person seeking admission to trading
 export interface PartA {
   name: string
   legalForm: string
@@ -164,7 +246,12 @@ export interface PartA {
   managementBodyMembers: ManagementBodyMember[]
   businessActivity: string
   parentCompanyBusinessActivity: string
-  newlyEstablished: boolean | null
+  /**
+   * A.15 as defined in the ITS: true = the offeror has been established for
+   * the past three years (A.16 applies), false = it has not (A.17 applies).
+   * Drafts before 3.0.0 stored the inverse as `newlyEstablished`.
+   */
+  establishedPastThreeYears: boolean | null
   financialConditionThreeYears: string
   financialConditionSinceRegistration: string
 }
@@ -185,9 +272,9 @@ export interface PartB {
   parentCompanyBusinessActivity: string
 }
 
-// Part C - Trading Platform Operator
+// Part C - Operator of the trading platform drawing up the white paper.
+// Reported only when the filing role (02) is tradingPlatformOperator.
 export interface PartC {
-  isApplicable: boolean | null
   name: string
   legalForm: string
   registeredAddress: Address
@@ -219,9 +306,9 @@ export interface PartD {
   plannedUseOfFunds: string
 }
 
-// Part E - Offer/Admission to Trading
+// Part E - Offer/Admission to Trading. Currency codes are ISO 4217.
 export interface PartE {
-  publicOfferingType: string
+  publicOfferingType: PublicOfferingType | ''
   reasonsForOffer: string
   fundraisingTargetCurrency: number | null
   fundraisingTargetCurrencyCode: string
@@ -246,8 +333,9 @@ export interface PartE {
   subscriptionFeeTokenId: string
   priceMethod: string
   totalOfferedTokens: number | null
-  targetedHolders: string
+  targetedHolders: TargetedHolders | ''
   holderRestrictions: string
+  /** E.15 is a fixed statement reported for offers to the public; kept for draft compatibility */
   reimbursementNotice: boolean | null
   refundMechanism: string
   refundTimeline: string
@@ -265,7 +353,7 @@ export interface PartE {
   purchaserRequirements: string
   caspName: string
   caspIdentifier: string
-  placementForm: string
+  placementForm: PlacementForm | ''
   tradingPlatformName: string
   tradingPlatformMIC: string
   tradingPlatformAccess: string
@@ -281,6 +369,7 @@ export interface PartF {
   cryptoAssetType: string
   tokenFunctionality: string
   plannedFunctionalities: string
+  /** F.4 is always 'Other crypto-asset token white paper' */
   whitepaperType: string
   submissionType: SubmissionType | ''
   tokenCharacteristics: string
@@ -295,8 +384,8 @@ export interface PartF {
   voluntaryDataFlag: boolean | null
   personalDataFlag: boolean | null
   leiEligibility: boolean | null
-  homeMemberState: CountryCode | ''
-  hostMemberStates: CountryCode[]
+  homeMemberState: MemberStateCode | ''
+  hostMemberStates: MemberStateCode[]
 }
 
 // Part G - Rights and Obligations
@@ -309,6 +398,7 @@ export interface PartG {
   utilityTokenClassification: boolean | null
   keyFeaturesUtility: string
   utilityTokenRedemption: string
+  /** G.9 Non-trading request: true = admission to trading is sought */
   nonTradingRequest: boolean | null
   purchaseSaleModalities: string
   transferRestrictions: string
@@ -329,6 +419,7 @@ export interface PartH {
   technologyUsed: string
   consensusMechanism: string
   incentiveMechanisms: string
+  /** H.6: true = DLT operated by the issuer or a third party on its behalf */
   useDLT: boolean | null
   dltFunctionalityDescription: string
   audit: boolean | null
@@ -345,8 +436,9 @@ export interface PartI {
   mitigationMeasures: string
 }
 
-// Part J - Sustainability Indicators
+// Part J - Sustainability Indicators (Delegated Regulation (EU) 2025/422)
 export interface PartJ {
+  /** J.1 optional introduction to the sustainability indicators */
   adverseImpacts: string
   // Mandatory info
   sustainabilityName: string
@@ -356,10 +448,10 @@ export interface PartJ {
   incentiveMechanisms: string
   periodStart: string
   periodEnd: string
-  // Mandatory key indicator
+  // Mandatory key indicator (kWh per calendar year)
   energyConsumption: number | null
   energyConsumptionMethodology: string
-  // Supplementary key indicators
+  // Supplementary key indicators (mandatory above 500,000 kWh)
   renewableEnergyConsumption: number | null
   energyIntensity: number | null
   scope1GHGEmissions: number | null
@@ -398,6 +490,16 @@ export interface WhitepaperData {
   version: string
   createdAt: string
   updatedAt: string
+  tokenType: TokenType
+  // Table 3 (ART) and Table 4 (EMT) use schema-driven fields. OTHR keeps the
+  // strongly typed sections below.
+  variantFields: Record<string, TokenFieldValue>
+  /**
+   * Optional logo shown at the top of the export: a PNG, JPEG or GIF data URI
+   * of at most 1 MB (isValidLogoDataUri in lib/logo-data.ts). Saved with the
+   * draft and its autosave.
+   */
+  logoData?: string
   // Sections
   generalInfo: GeneralInfo
   summary: Summary
@@ -465,7 +567,8 @@ export const SECTIONS: SectionMeta[] = [
     id: 'partC',
     label: 'Part C - Trading Platform Operator',
     shortLabel: 'Part C',
-    description: 'Information about the trading platform operator',
+    description:
+      'Information about the trading platform operator drawing up the white paper',
   },
   {
     id: 'partD',

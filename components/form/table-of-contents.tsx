@@ -1,25 +1,30 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useEffect, useId, useRef, useState } from 'react'
+
 import {
   ChevronLeft,
   ChevronRight,
   Circle,
-  CircleDot,
   CircleCheck,
+  CircleDot,
   FileText,
   Layers,
   MessageSquare,
-  X,
 } from 'lucide-react'
 
 import { FeedbackDialog } from '@/components/feedback/feedback-dialog'
-
-import { EXTERNAL_LINKS } from '@/lib/links'
-import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
 import {
   Tooltip,
   TooltipContent,
@@ -27,469 +32,482 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import {
-  useWhitepaper,
   type SectionStats,
+  useWhitepaper,
 } from '@/lib/context/whitepaper-context'
-import { SECTIONS, type SectionId } from '@/lib/types/whitepaper'
+import { EXTERNAL_LINKS, LEGAL_LINKS } from '@/lib/links'
+import { getNavigationSections } from '@/lib/token-config'
+import type { NavigationSectionId } from '@/lib/types/token'
+import { cn } from '@/lib/utils'
+
+/** Sections the table of contents can highlight, including Common Fields. */
+export type TocSectionId = NavigationSectionId | 'commonFields'
 
 interface TableOfContentsProps {
-  activeSection: SectionId
-  onSectionClick: (sectionId: SectionId) => void
+  activeSection: TocSectionId | null
+  onSectionClick: (sectionId: NavigationSectionId) => void
   onCommonFieldsClick: () => void
   isMobileOpen?: boolean
-  onMobileClose?: () => void
+  onMobileOpenChange?: (open: boolean) => void
 }
 
-function getStatusIcon(stats: SectionStats) {
-  if (stats.percentage === 0) {
-    return <Circle className="h-4 w-4 text-muted-foreground/50" />
-  }
-  if (stats.percentage === 100) {
-    return <CircleCheck className="h-4 w-4 text-green-600 dark:text-green-400" />
-  }
-  return <CircleDot className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+function isSectionComplete(stats: SectionStats) {
+  return stats.filled >= stats.total
 }
 
-function getStatusColor(stats: SectionStats) {
-  if (stats.percentage === 0) return 'text-muted-foreground'
-  if (stats.percentage === 100) return 'text-green-600 dark:text-green-400'
-  return 'text-amber-600 dark:text-amber-400'
+function StatusIcon({ stats }: { stats: SectionStats }) {
+  if (isSectionComplete(stats)) {
+    return (
+      <CircleCheck
+        aria-hidden="true"
+        className="h-4 w-4 text-green-700 dark:text-green-400"
+      />
+    )
+  }
+  if (stats.filled === 0) {
+    return (
+      <Circle aria-hidden="true" className="text-muted-foreground h-4 w-4" />
+    )
+  }
+  return (
+    <CircleDot
+      aria-hidden="true"
+      className="h-4 w-4 text-amber-700 dark:text-amber-400"
+    />
+  )
+}
+
+// -800 in light mode: the -700 shades fall below 4.5:1 on the active
+// item's bg-primary/10 tint.
+function statusColor(stats: SectionStats) {
+  if (isSectionComplete(stats)) {
+    return 'text-green-800 dark:text-green-400'
+  }
+  if (stats.filled === 0) return 'text-muted-foreground'
+  return 'text-amber-800 dark:text-amber-400'
+}
+
+function statusText(stats: SectionStats) {
+  return `${stats.filled} of ${stats.total} required fields completed`
+}
+
+function OverallProgress({ stats }: { stats: SectionStats }) {
+  const labelId = useId()
+  return (
+    <div className="border-border border-b p-4">
+      <div className="mb-2 flex items-center justify-between text-sm">
+        <span id={labelId} className="text-muted-foreground">
+          Overall progress
+        </span>
+        <span className="text-foreground font-medium tabular-nums">
+          {stats.filled}/{stats.total}
+        </span>
+      </div>
+      <Progress
+        value={stats.total > 0 ? (stats.filled / stats.total) * 100 : 100}
+        aria-labelledby={labelId}
+        getValueLabel={() => statusText(stats)}
+      />
+      <p className="text-muted-foreground mt-2 text-xs">
+        {stats.filled} of {stats.total} required fields completed
+      </p>
+    </div>
+  )
+}
+
+const linkClass = 'hover:text-foreground transition-colors'
+
+/** Same links and labels as the site footer. */
+function SidebarLinks() {
+  return (
+    <ul className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-1 text-xs">
+      {LEGAL_LINKS.map((link) => (
+        <li key={link.href}>
+          {link.external ? (
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              {link.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : (
+            <Link href={link.href} target="_blank" className={linkClass}>
+              {link.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </Link>
+          )}
+        </li>
+      ))}
+      <li>
+        <a
+          href={EXTERNAL_LINKS.repository}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+        >
+          GitHub
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </li>
+    </ul>
+  )
+}
+
+interface SectionListProps {
+  collapsed: boolean
+  activeSection: TocSectionId | null
+  onSectionClick: (sectionId: NavigationSectionId) => void
+  onCommonFieldsClick: () => void
+}
+
+function SectionList({
+  collapsed,
+  activeSection,
+  onSectionClick,
+  onCommonFieldsClick,
+}: SectionListProps) {
+  const { data, getSectionStats } = useWhitepaper()
+  const sections = getNavigationSections(data.tokenType)
+  const commonActive = activeSection === 'commonFields'
+
+  return (
+    <ul className="space-y-1 p-2">
+      <li>
+        {collapsed ? (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                onClick={onCommonFieldsClick}
+                aria-label="Common Fields"
+                aria-current={commonActive ? 'location' : undefined}
+                className={cn(
+                  'flex w-full items-center justify-center rounded-lg p-3 transition-colors',
+                  commonActive
+                    ? 'bg-primary/10 text-primary'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                )}
+              >
+                <Layers aria-hidden="true" className="h-4 w-4" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="right">
+              <p className="text-sm font-medium">Common Fields</p>
+            </TooltipContent>
+          </Tooltip>
+        ) : (
+          <button
+            type="button"
+            onClick={onCommonFieldsClick}
+            aria-current={commonActive ? 'location' : undefined}
+            className={cn(
+              'grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
+              commonActive
+                ? 'bg-primary/10 text-primary'
+                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+            )}
+          >
+            <span className="flex items-center justify-center">
+              <Layers aria-hidden="true" className="h-4 w-4" />
+            </span>
+            <span className="min-w-0">
+              <span
+                className={cn(
+                  'block truncate text-sm font-medium',
+                  commonActive && 'text-foreground'
+                )}
+              >
+                Common Fields
+              </span>
+              <span className="text-muted-foreground block truncate text-xs">
+                Shared entity, legal &amp; tech fields
+              </span>
+            </span>
+          </button>
+        )}
+      </li>
+      <li role="separator" aria-hidden="true" className="mx-2">
+        <div className="border-border border-b" />
+      </li>
+
+      {sections.map((section) => {
+        const stats = getSectionStats(section.id)
+        const isActive = activeSection === section.id
+
+        if (collapsed) {
+          return (
+            <li key={section.id}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    onClick={() => onSectionClick(section.id)}
+                    aria-label={`${section.shortLabel}: ${statusText(stats)}`}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={cn(
+                      'flex w-full items-center justify-center rounded-lg p-3 transition-colors',
+                      isActive
+                        ? 'bg-primary/10 text-primary'
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    )}
+                  >
+                    <StatusIcon stats={stats} />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="right">
+                  <div className="text-sm">
+                    <p className="font-medium">{section.shortLabel}</p>
+                    <p className="text-xs">
+                      {stats.filled}/{stats.total} fields
+                    </p>
+                  </div>
+                </TooltipContent>
+              </Tooltip>
+            </li>
+          )
+        }
+
+        return (
+          <li key={section.id}>
+            <button
+              type="button"
+              onClick={() => onSectionClick(section.id)}
+              aria-current={isActive ? 'location' : undefined}
+              className={cn(
+                'grid w-full grid-cols-[16px_1fr_auto] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
+                isActive
+                  ? 'bg-primary/10 text-primary'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              )}
+            >
+              <span className="flex items-center justify-center">
+                <StatusIcon stats={stats} />
+              </span>
+              <span className="min-w-0">
+                <span
+                  className={cn(
+                    'block truncate text-sm font-medium',
+                    isActive && 'text-foreground'
+                  )}
+                >
+                  {section.shortLabel}
+                </span>
+                <span className="text-muted-foreground block truncate text-xs">
+                  {section.description}
+                </span>
+              </span>
+              <span className="w-12 text-right">
+                <span
+                  className={cn(
+                    'text-xs font-medium tabular-nums',
+                    statusColor(stats)
+                  )}
+                  aria-hidden="true"
+                >
+                  {stats.filled}/{stats.total}
+                </span>
+                <span className="sr-only">{statusText(stats)}</span>
+              </span>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+  )
 }
 
 export function TableOfContents({
   activeSection,
   onSectionClick,
   onCommonFieldsClick,
-  isMobileOpen,
-  onMobileClose,
+  isMobileOpen = false,
+  onMobileOpenChange,
 }: TableOfContentsProps) {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [showFeedback, setShowFeedback] = useState(false)
-  const { getSectionStats, getTotalStats } = useWhitepaper()
+  const { getTotalStats } = useWhitepaper()
   const totalStats = getTotalStats()
+  const desktopListId = useId()
 
-  // Lock body scroll when mobile drawer is open
-  useEffect(() => {
-    if (isMobileOpen) {
-      document.body.style.overflow = 'hidden'
-      return () => {
-        document.body.style.overflow = ''
-      }
-    }
-  }, [isMobileOpen])
-
-  const handleSectionClickMobile = (sectionId: SectionId) => {
-    onSectionClick(sectionId)
-    onMobileClose?.()
+  // Actions chosen in the mobile drawer run after it has closed, so focus
+  // can move to the section (or the feedback dialog) instead of returning
+  // to the menu button.
+  const afterDrawerCloseRef = useRef<(() => void) | null>(null)
+  const closeDrawerThen = (action: () => void) => {
+    afterDrawerCloseRef.current = action
+    onMobileOpenChange?.(false)
   }
 
-  const sidebarContent = (
-    <TooltipProvider delayDuration={0}>
-      <div
-        className={cn(
-          'relative flex h-full flex-shrink-0 flex-col border-r border-border bg-card transition-all duration-300',
-          isCollapsed ? 'w-16' : 'w-80'
-        )}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-border p-4">
-          {!isCollapsed && (
-            <div className="flex items-center gap-2">
-              <FileText className="h-5 w-5 text-primary" />
-              <span className="font-semibold text-foreground">Contents</span>
-            </div>
-          )}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsCollapsed(!isCollapsed)}
+  // The drawer is mobile-only; close it if the viewport grows past the
+  // breakpoint while it is open, so its overlay does not stay behind.
+  useEffect(() => {
+    if (!isMobileOpen || typeof window.matchMedia !== 'function') return
+    const query = window.matchMedia('(min-width: 768px)')
+    const handleChange = () => {
+      if (query.matches) onMobileOpenChange?.(false)
+    }
+    query.addEventListener('change', handleChange)
+    return () => query.removeEventListener('change', handleChange)
+  }, [isMobileOpen, onMobileOpenChange])
+
+  return (
+    <>
+      {/* Desktop sidebar */}
+      <aside aria-label="Draft contents" className="hidden h-full md:flex">
+        <TooltipProvider delayDuration={0}>
+          <div
             className={cn(
-              'h-8 w-8 text-muted-foreground hover:text-foreground',
-              isCollapsed && 'mx-auto'
+              'border-border bg-card relative flex h-full flex-shrink-0 flex-col border-r transition-[width] duration-300',
+              isCollapsed ? 'w-16' : 'w-80'
             )}
           >
-            {isCollapsed ? (
-              <ChevronRight className="h-4 w-4" />
-            ) : (
-              <ChevronLeft className="h-4 w-4" />
-            )}
-          </Button>
-        </div>
-
-        {/* Total progress */}
-        {!isCollapsed && (
-          <div className="border-b border-border p-4">
-            <div className="mb-2 flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Overall Progress</span>
-              <span className="font-medium text-foreground">
-                {totalStats.percentage}%
-              </span>
-            </div>
-            <div className="h-2 overflow-hidden rounded-full bg-muted">
-              <div
-                className="h-full rounded-full bg-primary transition-all duration-500"
-                style={{ width: `${totalStats.percentage}%` }}
-              />
-            </div>
-            <p className="mt-2 text-xs text-muted-foreground">
-              {totalStats.filled} of {totalStats.total} fields completed
-            </p>
-          </div>
-        )}
-
-        {/* Sections list */}
-        <div className="flex-1 overflow-y-auto">
-          <div className={cn('space-y-1 p-2', isCollapsed && 'px-2')}>
-            {/* Common Fields entry */}
-            {isCollapsed ? (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={onCommonFieldsClick}
-                    className="flex w-full items-center justify-center rounded-lg p-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                  >
-                    <Layers className="h-4 w-4" />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent side="right">
-                  <p className="text-sm font-medium">Common Fields</p>
-                </TooltipContent>
-              </Tooltip>
-            ) : (
-              <button
-                onClick={onCommonFieldsClick}
-                className="grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            <div className="border-border flex items-center justify-between border-b p-4">
+              {!isCollapsed && (
+                <div className="flex items-center gap-2">
+                  <FileText
+                    aria-hidden="true"
+                    className="text-primary h-5 w-5"
+                  />
+                  <span className="text-foreground font-semibold">
+                    Contents
+                  </span>
+                </div>
+              )}
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsCollapsed(!isCollapsed)}
+                aria-label={
+                  isCollapsed ? 'Expand contents' : 'Collapse contents'
+                }
+                aria-expanded={!isCollapsed}
+                aria-controls={desktopListId}
+                className={cn(
+                  'text-muted-foreground hover:text-foreground h-8 w-8',
+                  isCollapsed && 'mx-auto'
+                )}
               >
-                <div className="flex items-center justify-center">
-                  <Layers className="h-4 w-4" />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium">Common Fields</p>
-                  <p className="truncate text-xs text-muted-foreground">
-                    Shared entity, legal &amp; tech fields
-                  </p>
-                </div>
-              </button>
-            )}
-            <div className="mx-2 border-b border-border" />
+                {isCollapsed ? (
+                  <ChevronRight aria-hidden="true" className="h-4 w-4" />
+                ) : (
+                  <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+                )}
+              </Button>
+            </div>
 
-            {SECTIONS.map((section) => {
-              const stats = getSectionStats(section.id)
-              const isActive = activeSection === section.id
+            {!isCollapsed && <OverallProgress stats={totalStats} />}
 
-              if (isCollapsed) {
-                return (
-                  <Tooltip key={section.id}>
-                    <TooltipTrigger asChild>
-                      <button
-                        onClick={() => onSectionClick(section.id)}
-                        className={cn(
-                          'flex w-full items-center justify-center rounded-lg p-3 transition-colors',
-                          isActive
-                            ? 'bg-primary/10 text-primary'
-                            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                        )}
-                      >
-                        {getStatusIcon(stats)}
-                      </button>
-                    </TooltipTrigger>
-                    <TooltipContent side="right">
-                      <div className="text-sm">
-                        <p className="font-medium">{section.shortLabel}</p>
-                        <p className={cn('text-xs', getStatusColor(stats))}>
-                          {stats.filled}/{stats.total} fields
-                        </p>
-                      </div>
-                    </TooltipContent>
-                  </Tooltip>
-                )
-              }
+            <nav
+              id={desktopListId}
+              aria-label="Sections"
+              className="flex-1 overflow-y-auto"
+            >
+              <SectionList
+                collapsed={isCollapsed}
+                activeSection={activeSection}
+                onSectionClick={onSectionClick}
+                onCommonFieldsClick={onCommonFieldsClick}
+              />
+            </nav>
 
-              return (
-                <button
-                  key={section.id}
-                  onClick={() => onSectionClick(section.id)}
-                  className={cn(
-                    'grid w-full grid-cols-[16px_1fr_auto] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
-                    isActive
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                  )}
-                >
-                  <div className="flex items-center justify-center">
-                    {getStatusIcon(stats)}
-                  </div>
-                  <div className="min-w-0">
-                    <p
-                      className={cn(
-                        'truncate text-sm font-medium',
-                        isActive ? 'text-foreground' : ''
-                      )}
+            <Separator />
+            {isCollapsed ? (
+              <div className="p-2">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      onClick={() => setShowFeedback(true)}
+                      data-focus-fallback="feedback"
+                      aria-label="Send feedback"
+                      className="text-muted-foreground hover:bg-muted hover:text-foreground flex w-full items-center justify-center rounded-lg p-3 transition-colors"
                     >
-                      {section.shortLabel}
-                    </p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {section.description}
-                    </p>
-                  </div>
-                  <div className="w-12 text-right">
-                    <span
-                      className={cn(
-                        'text-xs font-medium tabular-nums',
-                        getStatusColor(stats)
-                      )}
-                    >
-                      {stats.filled}/{stats.total}
-                    </span>
-                  </div>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Footer */}
-        <Separator />
-        {isCollapsed ? (
-          <div className="p-2">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
+                      <MessageSquare aria-hidden="true" className="h-4 w-4" />
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent side="right">Send feedback</TooltipContent>
+                </Tooltip>
+              </div>
+            ) : (
+              <div className="space-y-3 p-4">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full"
                   onClick={() => setShowFeedback(true)}
-                  className="flex w-full items-center justify-center rounded-lg p-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  data-focus-fallback="feedback"
                 >
-                  <MessageSquare className="h-4 w-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="right">Send Feedback</TooltipContent>
-            </Tooltip>
+                  <MessageSquare aria-hidden="true" className="h-4 w-4" />
+                  Send feedback
+                </Button>
+                <SidebarLinks />
+              </div>
+            )}
           </div>
-        ) : (
+        </TooltipProvider>
+      </aside>
+
+      {/* Mobile drawer: a modal dialog, so it traps focus, closes on Escape
+          and is not in the page at all while closed. */}
+      <Sheet open={isMobileOpen} onOpenChange={onMobileOpenChange}>
+        <SheetContent
+          side="left"
+          closeLabel="Close contents"
+          className="bg-card w-80 max-w-[85vw] gap-0 p-0 md:hidden"
+          onCloseAutoFocus={(event) => {
+            const action = afterDrawerCloseRef.current
+            if (!action) return
+            afterDrawerCloseRef.current = null
+            event.preventDefault()
+            action()
+          }}
+        >
+          <SheetHeader className="border-border border-b pr-12">
+            <SheetTitle className="flex items-center gap-2">
+              <FileText aria-hidden="true" className="text-primary h-5 w-5" />
+              Contents
+            </SheetTitle>
+            <SheetDescription className="sr-only">
+              Jump to a section of the white paper.
+            </SheetDescription>
+          </SheetHeader>
+
+          <OverallProgress stats={totalStats} />
+
+          <nav aria-label="Sections" className="flex-1 overflow-y-auto">
+            <TooltipProvider>
+              <SectionList
+                collapsed={false}
+                activeSection={activeSection}
+                onSectionClick={(sectionId) =>
+                  closeDrawerThen(() => onSectionClick(sectionId))
+                }
+                onCommonFieldsClick={() => closeDrawerThen(onCommonFieldsClick)}
+              />
+            </TooltipProvider>
+          </nav>
+
+          <Separator />
           <div className="space-y-3 p-4">
             <Button
               variant="outline"
               size="sm"
               className="w-full"
-              onClick={() => setShowFeedback(true)}
+              onClick={() => closeDrawerThen(() => setShowFeedback(true))}
             >
-              <MessageSquare className="mr-2 h-4 w-4" />
-              Send Feedback
+              <MessageSquare aria-hidden="true" className="h-4 w-4" />
+              Send feedback
             </Button>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-              <a
-                href={EXTERNAL_LINKS.privacyPolicy}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-foreground transition-colors"
-              >
-                Privacy
-              </a>
-              <a
-                href={EXTERNAL_LINKS.termsAndConditions}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-foreground transition-colors"
-              >
-                Terms &amp; Conditions
-              </a>
-              <Link
-                href="/disclaimer"
-                target="_blank"
-                className="hover:text-foreground transition-colors"
-              >
-                Specific Terms &amp; Disclaimers
-              </Link>
-              <a
-                href={EXTERNAL_LINKS.repository}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-foreground transition-colors"
-              >
-                GitHub
-              </a>
-            </div>
+            <SidebarLinks />
           </div>
-        )}
+        </SheetContent>
+      </Sheet>
 
-        <FeedbackDialog open={showFeedback} onOpenChange={setShowFeedback} />
-      </div>
-    </TooltipProvider>
-  )
-
-  return (
-    <>
-      {/* Desktop sidebar */}
-      <div className="hidden md:flex h-full">{sidebarContent}</div>
-
-      {/* Mobile drawer */}
-      <div
-        className={cn(
-          'fixed inset-0 z-50 md:hidden',
-          isMobileOpen ? 'pointer-events-auto' : 'pointer-events-none'
-        )}
-      >
-        {/* Backdrop */}
-        <div
-          className={cn(
-            'absolute inset-0 bg-black/50 transition-opacity duration-300 ease-out',
-            isMobileOpen ? 'opacity-100' : 'opacity-0'
-          )}
-          onClick={onMobileClose}
-        />
-        {/* Drawer panel */}
-        <div
-          className={cn(
-            'relative z-10 flex h-full w-80 flex-col border-r border-border bg-card shadow-xl transition-transform duration-300 ease-out',
-            isMobileOpen ? 'translate-x-0' : '-translate-x-full'
-          )}
-        >
-            {/* Close button */}
-            <div className="flex items-center justify-between border-b border-border p-4">
-              <div className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-primary" />
-                <span className="font-semibold text-foreground">Contents</span>
-              </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={onMobileClose}
-                className="h-8 w-8 text-muted-foreground hover:text-foreground"
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            </div>
-
-            {/* Total progress */}
-            <div className="border-b border-border p-4">
-              <div className="mb-2 flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Overall Progress</span>
-                <span className="font-medium text-foreground">
-                  {totalStats.percentage}%
-                </span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full rounded-full bg-primary transition-all duration-500"
-                  style={{ width: `${totalStats.percentage}%` }}
-                />
-              </div>
-              <p className="mt-2 text-xs text-muted-foreground">
-                {totalStats.filled} of {totalStats.total} fields completed
-              </p>
-            </div>
-
-            {/* Sections list */}
-            <div className="flex-1 overflow-y-auto">
-              <div className="space-y-1 p-2">
-                {/* Common Fields entry */}
-                <button
-                  onClick={() => {
-                    onCommonFieldsClick()
-                    onMobileClose?.()
-                  }}
-                  className="grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                >
-                  <div className="flex items-center justify-center">
-                    <Layers className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium">Common Fields</p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      Shared entity, legal &amp; tech fields
-                    </p>
-                  </div>
-                </button>
-                <div className="mx-2 border-b border-border" />
-
-                {SECTIONS.map((section) => {
-                  const stats = getSectionStats(section.id)
-                  const isActive = activeSection === section.id
-
-                  return (
-                    <button
-                      key={section.id}
-                      onClick={() => handleSectionClickMobile(section.id)}
-                      className={cn(
-                        'grid w-full grid-cols-[16px_1fr_auto] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
-                        isActive
-                          ? 'bg-primary/10 text-primary'
-                          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                      )}
-                    >
-                      <div className="flex items-center justify-center">
-                        {getStatusIcon(stats)}
-                      </div>
-                      <div className="min-w-0">
-                        <p
-                          className={cn(
-                            'truncate text-sm font-medium',
-                            isActive ? 'text-foreground' : ''
-                          )}
-                        >
-                          {section.shortLabel}
-                        </p>
-                        <p className="truncate text-xs text-muted-foreground">
-                          {section.description}
-                        </p>
-                      </div>
-                      <div className="w-12 text-right">
-                        <span
-                          className={cn(
-                            'text-xs font-medium tabular-nums',
-                            getStatusColor(stats)
-                          )}
-                        >
-                          {stats.filled}/{stats.total}
-                        </span>
-                      </div>
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Footer */}
-            <Separator />
-            <div className="space-y-3 p-4">
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full"
-                onClick={() => setShowFeedback(true)}
-              >
-                <MessageSquare className="mr-2 h-4 w-4" />
-                Send Feedback
-              </Button>
-              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                <Link
-                  href="/privacy-policy"
-                  target="_blank"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-                <Link
-                  href="/terms"
-                  target="_blank"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Terms
-                </Link>
-                <Link
-                  href="/disclaimer"
-                  target="_blank"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Disclaimer
-                </Link>
-              </div>
-            </div>
-            <FeedbackDialog
-              open={showFeedback}
-              onOpenChange={setShowFeedback}
-            />
-          </div>
-        </div>
+      {/* Mounted once for both layouts. */}
+      <FeedbackDialog open={showFeedback} onOpenChange={setShowFeedback} />
     </>
   )
 }

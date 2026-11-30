@@ -1,0 +1,2956 @@
+{
+  "source": "ESMA MiCA taxonomy 2025-03-31: mica_cor.xsd, mica-pre-table_3.xml, mica-pre-table_4.xml, mica_cor-def.xml, mica-for-table_3/4.xml; XBRL International currency and country taxonomies (current)",
+  "tables": {
+    "ART": {
+      "table": 3,
+      "concepts": [
+        {
+          "qname": "mica:TableOfContentForAssetReferencedTokenWhitePaper",
+          "code": "I.00",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DateOfNotificationForAssetreferencedTokenWhitePaper",
+          "code": "I.01",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:StatementOnValueAndTransferabilityRisks",
+          "code": "I.02",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ComplianceStatementOnInformationIntegrityForAssetreferencedTokenWhitePaper",
+          "code": "I.03",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:WarningOnSummaryLimitationsAndOfferConditionsForAssetreferencedTokenWhitePaper",
+          "code": "I.04",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfCharacteristicsOfAssetreferencedTokenExplanatory",
+          "code": "I.05",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:RightOfRedemptionForAssetreferencedTokenWhitePaperExplanatory",
+          "code": "I.06",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:KeyInformationAboutOfferToPublicAndOrAdmissionToTradingExplanatory",
+          "code": "I.07",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersStatutoryName",
+          "code": "A.1",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersTradingName",
+          "code": "A.2",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersLegalForm",
+          "code": "A.3",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersRegisteredAddress",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersRegisteredCountry",
+          "code": "",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "country:CountryDomain"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersRegisteredCountrySubdivision",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersHeadOffice",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersHeadOfficeCountry",
+          "code": "",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "country:CountryDomain"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersHeadOfficeCountrySubdivision",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersRegistrationDate",
+          "code": "A.6",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersLegalEntityIdentifier",
+          "code": "A.7",
+          "dataType": "lei:leiItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersOtherIdentifierRequiredPursuantToApplicableNationalLaw",
+          "code": "A.8",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:IdentificationOfAssetreferenceTokenIssuersParentCompany",
+          "code": "A.9",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:IdentityOfIssuersManagementBodyMemberForAssetreferencedToken",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:BusinessAddressOfIssuersManagementBodyMemberForAssetreferencedToken",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:FunctionOfIssuersManagementBodyMemberForAssetreferencedToken",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokensIssuersBusinessActivityExplanatory",
+          "code": "A.11",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ParentCompanyBusinessActivityOfAssetreferencedTokenIssuerSideExplanatory",
+          "code": "A.12",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NewlyEstablishedAssetreferencedTokenIssuersIndicator",
+          "code": "A.13",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutAssetreferencedTokenIssuersFinancialConditionForPastThreeYearsExplanatory",
+          "code": "A.14",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutAssetreferencedTokenIssuersFinancialConditionSinceRegistrationExplanatory",
+          "code": "A.15",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:GovernanceArrangementsExplanatory",
+          "code": "A.16",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ExemptionFromAuthorisation",
+          "code": "A.17",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfExemptionsFromAuthorisationDomain"
+        },
+        {
+          "qname": "mica:AuthorisationAsIssuerOfAssetreferencedTokenExplanatory",
+          "code": "A.18",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AuthorisationAuthorityForAssetreferencedTokenIssuer",
+          "code": "A.19",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfAuthorisationAuthoritiesDomain"
+        },
+        {
+          "qname": "mica:CompetentAuthorityForCreditInstitutions",
+          "code": "A.20",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfCompetentAuthoritiesDomain"
+        },
+        {
+          "qname": "mica:IssuanceOfOtherTokenForAssetreferencedTokenIssuerIndicator",
+          "code": "A.21",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ActivitiesRelatedToOtherCryptoassetsIndicatorForAssetreferencedTokenIssuer",
+          "code": "A.22",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ConnectionBetweenAssetreferencedTokenIssuerAndEntityRunningDLTIndicator",
+          "code": "A.23",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfConnectionBetweenAssetreferencedTokenIssuerAndEntityRunningDLTExplanatory",
+          "code": "A.24",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutPersonsOtherThanAssetreferencedTokenIssuerOfferingToPublicOrSeekingAdmissionToTradingOfAssetreferencedToken",
+          "code": "AA.1",
+          "dataType": "lei:leiItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutPersonsOtherThanAssetreferencedTokenIssuerOfferingToPublicOrSeekingAdmissionToTradingOfAssetreferencedTokenAnotherIdentifier",
+          "code": "AA.1.2",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ReasonForOfferingAssetreferencedTokenExplanatory",
+          "code": "AA.2",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:OtherPersonsDrawingUpAssetreferencedTokenWhitePaper",
+          "code": "AA.3",
+          "dataType": "lei:leiItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:OtherPersonsDrawingUpAssetreferencedTokenWhitePaperAnotherIdentifier",
+          "code": "AA.3.1",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ReasonForDrawingAssetreferencedTokenWhitePaperExplanatory",
+          "code": "AA.4",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenName",
+          "code": "B.1",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenAbbreviation",
+          "code": "B.2",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:TypeOfPersonInvolvedInImplementationOfAssetreferencedToken",
+          "code": "",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfPersonTypesDomain"
+        },
+        {
+          "qname": "mica:NameOfPersonInvolvedInImplementationOfAssetreferencedToken",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:BusinessAddressOfPersonInvolvedInImplementationOfAssetreferencedToken",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DomicileOfCompanyOfPersonInvolvedInImplementationOfAssetreferencedToken",
+          "code": "",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "country:CountryDomain"
+        },
+        {
+          "qname": "mica:ThirdpartyRolesExplanatory",
+          "code": "B.4",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfPastMilestonesForAssetreferencedTokenExplanatory",
+          "code": "",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfFutureMilestonesForAssetreferencedTokenExplanatory",
+          "code": "",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ResourceAllocationForAssetreferencedTokenExplanatory",
+          "code": "B.6",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenTypeOfWhitePaper",
+          "code": "B.7",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:AssetreferencedTokenWhitePaper"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenTypeOfSubmission",
+          "code": "B.8",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfSubmissionTypesDomain"
+        },
+        {
+          "qname": "mica:DescriptionOfAssetreferencedTokenCharacteristicsExplanatory",
+          "code": "B.9",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenIssuersWebsite",
+          "code": "B.10",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenOfferStartingDate",
+          "code": "B.11",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenWhitePaperPublicationDate",
+          "code": "B.12",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:InformationAboutOtherServicesProvidedByAssetreferencedTokenIssuerExplanatory",
+          "code": "B.13",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutLanguagesUsedInAssetreferencedTokenWhitePaper",
+          "code": "B.14",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenDigitalTokenIdentifierCode",
+          "code": "B.15",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenFunctionallyFungibleGroupDigitalTokenIdentifier",
+          "code": "B.16",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenPersonalDataFlagIndicator",
+          "code": "B.17",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:LEIEligibilityIndicatorForAssetreferencedToken",
+          "code": "B.18",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenHomeMemberState",
+          "code": "B.19",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfHomeMemberStatesDomain"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenHostMemberStates",
+          "code": "B.20",
+          "dataType": "enum2:enumerationSetItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfHostMemberStatesDomain"
+        },
+        {
+          "qname": "mica:PublicOfferingOrAdmissionToTradingForAssetreferencedToken",
+          "code": "C.1",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfIndicatorsIfPublicOfferingOrAdmissionToTradingDomain"
+        },
+        {
+          "qname": "mica:FundraisingTargetForAssetreferencedTokenExpressedInCurrency",
+          "code": "",
+          "dataType": "xbrli:monetaryItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:FundraisingTargetForAssetreferencedTokenExpressedInUnits",
+          "code": "",
+          "dataType": "xbrli:decimalItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:FundraisingTargetForAssetreferencedTokenExpressedInUnitsDigitalTokenIdentifier",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:MinimumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInCurrency",
+          "code": "",
+          "dataType": "xbrli:monetaryItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:MinimumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInUnits",
+          "code": "",
+          "dataType": "xbrli:decimalItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:MinimumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInUnitsDigitalTokenIdentifier",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:MaximumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInCurrency",
+          "code": "",
+          "dataType": "xbrli:monetaryItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:MaximumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInUnits",
+          "code": "",
+          "dataType": "xbrli:decimalItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:MaximumSubscriptionGoalsForAssetReferencedTokenOfferExpressedInUnitsDigitalTokenIdentifier",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:OversubscriptionAcceptanceForAssetreferencedTokenIndicator",
+          "code": "C.5",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:OversubscriptionAllocationForAssetreferencedTokenExplanatory",
+          "code": "C.6",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenOfferingOrTradingQuantity",
+          "code": "C.7",
+          "dataType": "xbrli:integerItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:TargetedHoldersForAssetreferencedToken",
+          "code": "C.8",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfTargetedHoldersDomain"
+        },
+        {
+          "qname": "mica:HoldersRestrictionsForAssetreferencedTokenExplanatory",
+          "code": "C.9",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ReimbursementNoticeForAssetreferencedTokenOffer",
+          "code": "C.10",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:RefundTimelineForAssetreferencedTokenOfferExplanatory",
+          "code": "C.11",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutOfExplicitConsequencesExplanatory",
+          "code": "C.12",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutOfferPhasesExplanatory",
+          "code": "C.13",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DisclosureOfEarlyPurchaseDiscountForAssetreferencedTokenOfferExplanatory",
+          "code": "C.14",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:TimelimitedOfferForAssetreferencedTokenOfferIndicator",
+          "code": "C.15",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:SubscriptionPeriodBeginningForAssetreferencedTokenOffer",
+          "code": "C.16",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:SubscriptionPeriodEndForAssetreferencedTokenOffer",
+          "code": "C.17",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:InformationAboutAssetreferencedTokenPurchaseOrRedemptionPaymentExplanatory",
+          "code": "C.18",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenTransferExplanatory",
+          "code": "C.19",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenPurchasersTechnicalRequirementsExplanatory",
+          "code": "C.20",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NameOfOtherTokenServiceProviderForAssetreferencedToken",
+          "code": "C.21",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:OtherTokenServiceProviderIdentifierForAssetreferencedToken",
+          "code": "C.22",
+          "dataType": "lei:leiItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:PlacementFormForAssetreferencedToken",
+          "code": "C.23",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfPlacementFormsDomain"
+        },
+        {
+          "qname": "mica:TradingPlatformsNameForAssetreferencedToken",
+          "code": "C.24",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:TradingPlatformsIdentifierCodeForAssetreferencedToken",
+          "code": "C.25",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:TradingPlatformsAccessForAssetreferencedTokenExplanatory",
+          "code": "C.26",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InvolvedCostsForAssetreferencedTokenExplanatory",
+          "code": "C.27",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfOfferexpensesForAssetreferencedTokenExplanatory",
+          "code": "C.28",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutPotentialConflictsOfInterestForAssetreferencedTokenOfferExplanatory",
+          "code": "C.29",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ApplicableLawForAssetreferencedTokenOfferExplanatory",
+          "code": "C.30",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:CompetentCourtForAssetreferencedTokenOfferExplanatory",
+          "code": "C.31",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfAssetreferencedTokenFunctionalitiesExplanatory",
+          "code": "D.1",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:PlannedFunctionalUse",
+          "code": "D.2",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:InformationAboutPurchasersRightsAndObligationsExplanatory",
+          "code": "D.3",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutRightsExerciseProcedureExplanatory",
+          "code": "D.4",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutRightsAndObligationsModificationConditionsExplanatory",
+          "code": "D.5",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutFuturePublicOffersForAssetreferencedTokenExplanatory",
+          "code": "D.6",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:IssuerRetainedUnits",
+          "code": "D.7",
+          "dataType": "xbrli:integerItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NontradingRequestIndicatorRelatedToAssetreferencedToken",
+          "code": "D.8",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenPurchaseOrSaleModalitiesExplanatory",
+          "code": "D.9",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenTransferRestrictionsExplanatory",
+          "code": "D.10",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:SupplyAdjustmentProtocolsIndicatorForAssetReferencedToken",
+          "code": "D.11",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:SupplyAdjustmentMechanismsForAssetreferencedTokenExplanatory",
+          "code": "D.12",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenValuesProtectionSchemesIndicator",
+          "code": "D.13",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfAssetreferencedTokenValuesProtectionSchemesExplanatory",
+          "code": "D.14",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetreferencedTokenCompensationSchemesIndicator",
+          "code": "D.15",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfAssetreferencedTokenCompensationSchemesExplanatory",
+          "code": "D.16",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NatureAndEnforceabilityOfRightsExplanatory",
+          "code": "D.17",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ReferencedAssetsDescriptionExplanatory",
+          "code": "D.18",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ReferencedAssetsProportionsExplanatory",
+          "code": "D.19",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ValueclaimreserveInterrelationExplanatory",
+          "code": "D.20",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:TransparentClaimValuationExplanatory",
+          "code": "D.21",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:OtherDetailsAboutClaimAssetReferencedTokenRepresentsOverReferencedAssetsExplanatory",
+          "code": "D.22",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutLiquidityArrangementsExplanatory",
+          "code": "D.23",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutLiquidityProvidersExplanatory",
+          "code": "D.24",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ComplaintSubmissionContactForAssetreferencedToken",
+          "code": "D.25",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutComplaintsHandlingProceduresForAssetreferencedTokenExplanatory",
+          "code": "D.26",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutDisputeResolutionMechanismForAssetreferencedTokenExplanatory",
+          "code": "D.27",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutHolderRightsInDefaultOrInsolvencyExplanatory",
+          "code": "D.28",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutRightsInRecoveryPlanImplementationExplanatory",
+          "code": "D.29",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutRightsInRedemptionPlanImplementationExplanatory",
+          "code": "D.30",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutRedemptionFormExplanatory",
+          "code": "D.31",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:RedemptionFormOptionsIndicator",
+          "code": "D.32",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:TransferenceFormOptionsIndicator",
+          "code": "D.33",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutFormOfTransferenceExplanatory",
+          "code": "D.34",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:RedemptionCurrency",
+          "code": "D.35",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "instant",
+          "enumDomain": "currency:CurrencyDomain"
+        },
+        {
+          "qname": "mica:ApplicableLawForAssetreferencedTokenExplanatory",
+          "code": "D.36",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:CompetentCourtForAssetreferencedTokenExplanatory",
+          "code": "D.37",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DistributedLedgerTechnologyForAssetreferencedTokenExplanatory",
+          "code": "E.1",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ProtocolsAndTechnicalStandardsForAssetreferencedTokenExplanatory",
+          "code": "E.2",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutTechnologyUsedForAssetreferencedTokenExplanatory",
+          "code": "E.3",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ConsensusMechanismForAssetreferencedTokenExplanatory",
+          "code": "E.4",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:IncentiveMechanismsAndApplicableFeesForAssetreferencedTokenExplanatory",
+          "code": "E.5",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:UseOfDistributedLedgerTechnologyForAssetreferencedTokenIndicator",
+          "code": "E.6",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfDLTFunctionalityForAssetreferencedTokenExplanatory",
+          "code": "E.7",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AuditIndicatorForAssetreferencedToken",
+          "code": "E.8",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AuditOutcomeForAssetreferencedTokenExplanatory",
+          "code": "E.9",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfRisksRelatedToAssetReserveExplanatory",
+          "code": "F.1",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfIssuerrelatedRisksExplanatory",
+          "code": "F.2",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfOfferrelatedRisksExplanatory",
+          "code": "F.3",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfTokenrelatedRisksExplanatory",
+          "code": "F.4",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfRisksRelatedToOperationalisationOfAssetreferencedTokenProjectExplanatory",
+          "code": "F.5",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfTechnologyrelatedRisksExplanatory",
+          "code": "F.6",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:MitigationMeasuresForTechnologyRiskForAssetreferencedTokenExplanatory",
+          "code": "F.7",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ValueAlignmentMechanismExplanatory",
+          "code": "G.1",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AssetReserveDescriptionExplanatory",
+          "code": "G.2",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:TokenIssuanceAndRedemptionMechanismsExplanatory",
+          "code": "G.3",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InvestmentOfReserveOfAssetsIndicator",
+          "code": "G.4",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfReserveAssetInvestmentPolicyExplanatory",
+          "code": "G.5",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfReserveAssetCustodyArrangementsExplanatory",
+          "code": "G.6",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:CustodianServiceProvidersExplanatory",
+          "code": "G.7",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:CustodianServiceProvidersIdentification",
+          "code": "G.8",
+          "dataType": "lei:leiItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationOnAdverseImpactsOnClimateAndOtherEnvironmentrelatedAdverseImpactsForAssetreferencedTokenExplanatory",
+          "code": "H.1",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:Name",
+          "code": "S.1",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:RelevantLegalEntityIdentifier",
+          "code": "S.2",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NameOfCryptoAssetSustainability",
+          "code": "S.3",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ConsensusMechanismSustainabilityExplanatory",
+          "code": "S.4",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:IncentiveMechanismsAndApplicableFeesSustainabilityExplanatory",
+          "code": "S.5",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:BeginningOfPeriodToWhichDisclosedInformationRelates",
+          "code": "S.6",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:EndOfPeriodToWhichDisclosedInformationRelates",
+          "code": "S.7",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:EnergyConsumption",
+          "code": "S.8",
+          "dataType": "dtr-types:energyItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfEnergyConsumptionSourcesAndMethodologiesExplanatory",
+          "code": "S.9",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:RenewableEnergyConsumptionPercentage",
+          "code": "S.10",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EnergyIntensity",
+          "code": "S.11",
+          "dataType": "dtr-types:energyItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:Scope1DLTGHGEmissionsControlled",
+          "code": "S.12",
+          "dataType": "dtr-types:ghgEmissionsItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:Scope2DLTGHGEmissionsPurchased",
+          "code": "S.13",
+          "dataType": "dtr-types:ghgEmissionsItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:GHGIntensity",
+          "code": "S.14",
+          "dataType": "dtr-types:ghgEmissionsItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfKeyEnergySourcesAndMethodologiesExplanatory",
+          "code": "S.15",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfKeyGHGSourcesAndMethodologiesExplanatory",
+          "code": "S.16",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EnergyMixPercentage",
+          "code": "S.17",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EnergyUseReductionTargetAbsoluteValue",
+          "code": "",
+          "dataType": "dtr-types:energyItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EnergyUseReductionTargetPercentage",
+          "code": "",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:CarbonIntensity",
+          "code": "S.19",
+          "dataType": "xbrli:decimalItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:Scope3DLTGHGEmissionsValueChain",
+          "code": "S.20",
+          "dataType": "dtr-types:ghgEmissionsItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:GHGEmissionsReductionTargetsOrCommitmentsExplanatory",
+          "code": "S.21",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:GenerationOfWasteElectricalAndElectronicEquipmentWEEE",
+          "code": "S.22",
+          "dataType": "dtr-types:massItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NonrecycledWEEEratio",
+          "code": "S.23",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:GenerationOfHazardousWaste",
+          "code": "S.24",
+          "dataType": "dtr-types:massItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:GenerationOfWasteAllTypes",
+          "code": "S.25",
+          "dataType": "dtr-types:massItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NonrecycledWasteRatioAllTypes",
+          "code": "S.26",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:WasteIntensityAllTypes",
+          "code": "S.27",
+          "dataType": "dtr-types:massItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:WasteReductionTargetsOrCommitmentsAllTypesExplanatory",
+          "code": "S.28",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ImpactOfUseOfEquipmentOnNaturalResourcesExplanatory",
+          "code": "S.29",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NaturalResourcesUseReductionTargetsOrCommitmentsExplanatory",
+          "code": "S.30",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:WaterUse",
+          "code": "S.31",
+          "dataType": "dtr-types:volumeItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NonRecycledWaterRatio",
+          "code": "S.32",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:OtherEnergySourcesAndMethodologiesExplanatory",
+          "code": "S.33",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:OtherGHGSourcesAndMethodologiesExplanatory",
+          "code": "S.34",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:WasteSourcesAndMethodologiesExplanatory",
+          "code": "S.35",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NaturalResourcesSourcesAndMethodologiesExplanatory",
+          "code": "S.36",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        }
+      ],
+      "enumDomains": {
+        "mica:ListOfPersonTypesDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#Advisor",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#DevelopmentTeam",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CryptoassetServiceProvider",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#OtherPersonInvolvedInImplementation"
+        ],
+        "mica:ListOfHostMemberStatesDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AustriaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BelgiumMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BulgariaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CroatiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CyprusMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CzechiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#DenmarkMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EstoniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinlandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FranceMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#GermanyMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#GreeceMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#HungaryMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#IcelandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#IrelandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ItalyMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LatviaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LiechtensteinMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LithuaniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LuxembourgMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#MaltaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NetherlandsMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NorwayMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#PolandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#PortugalMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#RomaniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SlovakiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SloveniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SpainMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SwedenMemberState"
+        ],
+        "mica:ListOfCompetentAuthoritiesDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AustrianFinancialMarketAuthorityFMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CommissionbancairefinanciereetdesassurancesCBFA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinancialServicesandMarketsAuthorityFSMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NationalBankofBelgiumNBB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BulgarianNationalBankBNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinancialSupervisionCommissionFSC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofCyprusCBC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CyprusSecuritiesandExchangeCommissionCySEC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CzechNationalBankCNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FederalFinancialSupervisoryAuthorityBaFin",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#Bundesbank",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#Finanstilsynet",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EstonianFinancialSupervisionandResolutionAuthorityEFSRA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BancodeEspana",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ComisionNacionaldelMercadodeValoresCNMV",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EuropeanBankingAuthorityEBA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EuropeanSecuritiesandMarketsAuthorityESMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankingSupervisionOfficeBSO",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinanssivalvontaFIN-FSA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AutoritedeControlePrudentieletdeResolutionACPR",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AutoritedesMarchesFinanciersAMF",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankofGreece",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#HellenicCapitalMarketCommissionHCMC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CroatianFinancialServicesSupervisoryAgencyHANFA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CroatianNationalBankHNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofHungaryMNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofIrelandCBI",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#IcelandFinancialSupervisoryAuthorityFME",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofIceland",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BancadItalia",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CommissioneNazionaleperleSocietaelaBorsaCONSOB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinanzmarktaufsichtFMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankofLithuaniaLSC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CommissiondeSurveillanceduSecteurFinancierCSSF",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LatvijasBanka",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#MaltaFinancialServicesAuthorityMFSA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NetherlandsAuthorityfortheFinancialMarketsAFM",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#DeNederlandscheBankDNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CreditSupervisoryAuthority",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NorwegianFinancialSupervisoryAuthorityFinanstilsynet",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#PolishFinancialSupervisoryAuthorityKNF",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BancodePortugal",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ComissaodoMercadodeValoresMobiliariosCMVM",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NationalBankofRomaniaBNR",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#RomanianFinancialSupervisoryAuthority",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinansinspektionenFI",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankaSlovenije",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SecuritiesMarketAgencyATVP",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NationalBankofSlovakiaNBS"
+        ],
+        "mica:ListOfAuthorisationAuthoritiesDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AustrianFinancialMarketAuthorityFMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CommissionbancairefinanciereetdesassurancesCBFA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinancialServicesandMarketsAuthorityFSMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NationalBankofBelgiumNBB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BulgarianNationalBankBNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinancialSupervisionCommissionFSC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofCyprusCBC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CyprusSecuritiesandExchangeCommissionCySEC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CzechNationalBankCNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FederalFinancialSupervisoryAuthorityBaFin",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#Bundesbank",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#Finanstilsynet",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EstonianFinancialSupervisionandResolutionAuthorityEFSRA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BancodeEspana",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ComisionNacionaldelMercadodeValoresCNMV",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EuropeanBankingAuthorityEBA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EuropeanSecuritiesandMarketsAuthorityESMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankingSupervisionOfficeBSO",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinanssivalvontaFIN-FSA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AutoritedeControlePrudentieletdeResolutionACPR",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AutoritedesMarchesFinanciersAMF",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankofGreece",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#HellenicCapitalMarketCommissionHCMC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CroatianFinancialServicesSupervisoryAgencyHANFA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CroatianNationalBankHNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofHungaryMNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofIrelandCBI",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#IcelandFinancialSupervisoryAuthorityFME",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofIceland",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BancadItalia",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CommissioneNazionaleperleSocietaelaBorsaCONSOB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinanzmarktaufsichtFMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankofLithuaniaLSC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CommissiondeSurveillanceduSecteurFinancierCSSF",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LatvijasBanka",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#MaltaFinancialServicesAuthorityMFSA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NetherlandsAuthorityfortheFinancialMarketsAFM",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#DeNederlandscheBankDNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CreditSupervisoryAuthority",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NorwegianFinancialSupervisoryAuthorityFinanstilsynet",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#PolishFinancialSupervisoryAuthorityKNF",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BancodePortugal",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ComissaodoMercadodeValoresMobiliariosCMVM",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NationalBankofRomaniaBNR",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#RomanianFinancialSupervisoryAuthority",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinansinspektionenFI",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankaSlovenije",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SecuritiesMarketAgencyATVP",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NationalBankofSlovakiaNBS"
+        ],
+        "mica:ListOfSubmissionTypesDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NewTypeOfSubmission",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ModifyTypeOfSubmission",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ErrorTypeOfSubmission",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CorrectionTypeOfSubmission"
+        ],
+        "mica:ListOfIndicatorsIfPublicOfferingOrAdmissionToTradingDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AdmissionToTrading",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#OfferToPublic"
+        ],
+        "mica:ListOfExemptionsFromAuthorisationDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NoExemptionExemptionFromAuthorisation",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ExemptionInAccordanceWithArticle17ExemptionFromAuthorisation",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ExemptionInAccordanceWithArticle16ExemptionFromAuthorisation"
+        ],
+        "mica:ListOfTargetedHoldersDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ProfessionalInvestors",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#RetailInvestors",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AllTypesOfInvestors"
+        ],
+        "mica:ListOfPlacementFormsDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#WithAFirmCommitmentBasisPlacementForm",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#WithoutAFirmCommitmentBasisPlacementForm",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NotApplicablePlacementForm"
+        ],
+        "mica:ListOfHomeMemberStatesDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AustriaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BelgiumMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BulgariaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CroatiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CyprusMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CzechiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#DenmarkMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EstoniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinlandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FranceMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#GermanyMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#GreeceMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#HungaryMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#IcelandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#IrelandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ItalyMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LatviaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LiechtensteinMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LithuaniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LuxembourgMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#MaltaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NetherlandsMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NorwayMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#PolandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#PortugalMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#RomaniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SlovakiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SloveniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SpainMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SwedenMemberState"
+        ]
+      }
+    },
+    "EMT": {
+      "table": 4,
+      "concepts": [
+        {
+          "qname": "mica:TableOfContentForEmoneyTokenWhitePaper",
+          "code": "I.00",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DateOfNotificationForEmoneyTokenWhitePaper",
+          "code": "I.01",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:StatementOnIssuerResponsibilityForWhitePaperContent",
+          "code": "I.02",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ComplianceStatementOnInformationAccuracy",
+          "code": "I.03",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:WarningOnSummaryLimitationsAndOfferConditionsForEmoneyTokenWhitePaper",
+          "code": "I.04",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ClarificationRegardingEmoneyTokenOfferTerms",
+          "code": "I.05",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:CharacteristicsOfEmoneyTokenExplanatory",
+          "code": "I.06",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:RightOfRedemptionForEmoneyTokenWhitePaperExplanatory",
+          "code": "I.07",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:KeyInformationAboutOfferToPublicAndOrAdmissionToTradingForEmoneyTokenWhitePaperExplanatory",
+          "code": "I.08",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersStatutoryName",
+          "code": "A.1",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersTradingName",
+          "code": "A.2",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersLegalForm",
+          "code": "A.3",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersRegisteredAddress",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersRegisteredCountry",
+          "code": "",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "country:CountryDomain"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersRegisteredCountrySubdivision",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersHeadOffice",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersHeadOfficeCountry",
+          "code": "",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "country:CountryDomain"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersHeadOfficeCountrySubdivision",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersRegistrationDate",
+          "code": "A.6",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersLegalEntityIdentifier",
+          "code": "A.7",
+          "dataType": "lei:leiItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersAnotherIdentifierRequiredPursuantToApplicableLaw",
+          "code": "A.8",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersContactNumber",
+          "code": "A.9",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersEmailAddress",
+          "code": "A.10",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersResponseTimeDays",
+          "code": "A.11",
+          "dataType": "xbrli:integerItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:IdentificationOfEmoneyTokenIssuersParentCompany",
+          "code": "A.12",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:IdentityOfIssuersManagementBodyMemberForEmoneyToken",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:BusinessAddressOfIssuersManagementBodyMemberForEmoneyToken",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:FunctionOfIssuersManagementBodyMemberForEmoneyToken",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersBusinessActivityExplanatory",
+          "code": "A.14",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ParentCompanyBusinessActivityOfEmoneyTokenIssuerSideExplanatory",
+          "code": "A.15",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutPotentialConflictsOfInterestForEmoneyTokenExplanatory",
+          "code": "A.16",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:IssuanceOfOtherTokenForEmoneyTokenIssuerIndicator",
+          "code": "A.17",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ActivitiesRelatedToOtherCryptoassetsIndicatorForEmoneyTokenIssuer",
+          "code": "A.18",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ConnectionBetweenEmoneyTokenIssuerAndEntityRunningDLTIndicator",
+          "code": "A.19",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfConnectionBetweenEmoneyTokenIssuerAndEntityRunningDLTExplanatory",
+          "code": "A.20",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NewlyEstablishedEmoneyTokenIssuersIndicator",
+          "code": "A.21",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutEmoneyTokenIssuersFinancialConditionForPastThreeYearsExplanatory",
+          "code": "A.22",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutEmoneyTokenIssuersFinancialConditionSinceRegistrationExplanatory",
+          "code": "A.23",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ExemptionFromAuthorisationIndicatorForEmoneyTokenIssuer",
+          "code": "A.24",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenAuthorisationExplanatory",
+          "code": "A.25",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AuthorisationAuthorityForEmoneyTokenIssuer",
+          "code": "A.26",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfAuthorisationAuthoritiesDomain"
+        },
+        {
+          "qname": "mica:InformationAboutPersonsOtherThanEmoneyTokenIssuerOfferingToPublicOrSeekingAdmissionToTradingOfEmoneyToken",
+          "code": "A.27",
+          "dataType": "lei:leiItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutPersonsOtherThanEmoneyTokenIssuerOfferingToPublicOrSeekingAdmissionToTradingOfEmoneyTokenAnotherIdentifier",
+          "code": "A.28",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ReasonForOfferingEmoneyTokenExplanatory",
+          "code": "A.29",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokensName",
+          "code": "B.1",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokensAbbreviation",
+          "code": "B.2",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:TypeOfPersonInvolvedInImplementationOfEmoneyToken",
+          "code": "",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfPersonTypesDomain"
+        },
+        {
+          "qname": "mica:NameOfPersonInvolvedInImplementationOfEmoneyToken",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:BusinessAddressOfPersonInvolvedInImplementationOfEmoneyToken",
+          "code": "",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DomicileOfCompanyOfPersonInvolvedInImplementationOfEmoneyToken",
+          "code": "",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "country:CountryDomain"
+        },
+        {
+          "qname": "mica:EmoneyTokenTypeOfWhitePaper",
+          "code": "B.4",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:EmoneyTokenWhitePaper"
+        },
+        {
+          "qname": "mica:EmoneyTokenTypeOfSubmission",
+          "code": "B.5",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfSubmissionTypesDomain"
+        },
+        {
+          "qname": "mica:DescriptionOfEmoneyTokenCharacteristicsExplanatory",
+          "code": "B.6",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenIssuersWebsite",
+          "code": "B.7",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenOfferStartingDate",
+          "code": "B.8",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:EmoneyTokenWhitePaperPublicationDate",
+          "code": "B.9",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:InformationAboutOtherServicesProvidedByEmoneyTokenIssuerExplanatory",
+          "code": "B.10",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutLanguagesUsedInEmoneyTokenWhitePaper",
+          "code": "B.11",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenDigitalTokenIdentifierCode",
+          "code": "B.12",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenFunctionallyFungibleGroupDigitalTokenIdentifier",
+          "code": "B.13",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenPersonalDataFlagIndicator",
+          "code": "B.14",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:LEIEligibilityIndicatorForEmoneyToken",
+          "code": "B.15",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EmoneyTokenHomeMemberState",
+          "code": "B.16",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfHomeMemberStatesDomain"
+        },
+        {
+          "qname": "mica:EmoneyTokenHostMemberStates",
+          "code": "B.17",
+          "dataType": "enum2:enumerationSetItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfHostMemberStatesDomain"
+        },
+        {
+          "qname": "mica:PublicOfferingOrAdmissionToTradingForEmoneyToken",
+          "code": "C.1",
+          "dataType": "enum2:enumerationItemType",
+          "periodType": "duration",
+          "enumDomain": "mica:ListOfIndicatorsIfPublicOfferingOrAdmissionToTradingDomain"
+        },
+        {
+          "qname": "mica:NumberOfUnits",
+          "code": "C.2",
+          "dataType": "xbrli:integerItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:TradingplatformsNameForEmoneyToken",
+          "code": "C.3",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:TradingPlatformsMarketIdentifierCodeForEmoneyToken",
+          "code": "C.4",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ApplicableLawForEmoneyTokenOfferExplanatory",
+          "code": "C.5",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:CompetentCourtForEmoneyTokenOfferExplanatory",
+          "code": "C.6",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutHoldersRightsAndObligationsExplanatory",
+          "code": "D.1",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutConditionsOfModificationsOfRightsAndObligationsExplanatory",
+          "code": "D.2",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfRightsOfHoldersExplanatory",
+          "code": "D.3",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:RightsInImplementationOfRecoveryPlanExplanatory",
+          "code": "D.4",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:RightsInImplementationOfRedemptionPlanExplanatory",
+          "code": "D.5",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ComplaintSubmissionContactForEmoneyToken",
+          "code": "D.6",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutComplaintsHandlingProceduresForEmoneyTokenExplanatory",
+          "code": "D.7",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutDisputeResolutionMechanismForEmoneyTokenExplanatory",
+          "code": "D.8",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:TokenValueProtectionSchemesIndicator",
+          "code": "D.9",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfTokenValuesProtectionSchemesExplanatory",
+          "code": "D.10",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:CompensationSchemesIndicator",
+          "code": "D.11",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfCompensationSchemesExplanatory",
+          "code": "D.12",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ApplicableLawForEmoneyTokenExplanatory",
+          "code": "D.13",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:CompetentCourtForEmoneyTokenExplanatory",
+          "code": "D.14",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DistributedLedgerTechnologyForEmoneyTokenExplanatory",
+          "code": "E.1",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ProtocolsAndTechnicalStandardsForEmoneyTokenExplanatory",
+          "code": "E.2",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutTechnologyUsedForEmoneyTokenExplanatory",
+          "code": "E.3",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutPurchasersTechnicalRequirementsExplanatory",
+          "code": "E.4",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ConsensusMechanismForEmoneyTokenExplanatory",
+          "code": "E.5",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:IncentiveMechanismsAndApplicableFeesForEmoneyTokenExplanatory",
+          "code": "E.6",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:UseOfDistributedLedgerTechnologyForEmoneyTokenIndicator",
+          "code": "E.7",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfDLTFunctionalityForEmoneyTokenExplanatory",
+          "code": "E.8",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AuditIndicatorForEmoneyToken",
+          "code": "E.9",
+          "dataType": "xbrli:booleanItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:AuditOutcomeForEmoneyTokenExplanatory",
+          "code": "E.10",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutIssuerrelatedRisksExplanatory",
+          "code": "F.1",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutTokenrelatedRisksExplanatory",
+          "code": "F.2",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutTechnologyrelatedRisksExplanatory",
+          "code": "F.3",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationAboutMitigationMeasuresForTechnologyRiskForEmoneyTokenExplanatory",
+          "code": "F.4",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:InformationOnAdverseImpactsOnClimateAndOtherEnvironmentrelatedAdverseImpactsForEmoneyTokenExplanatory",
+          "code": "G.1",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:Name",
+          "code": "S.1",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:RelevantLegalEntityIdentifier",
+          "code": "S.2",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NameOfCryptoAssetSustainability",
+          "code": "S.3",
+          "dataType": "xbrli:stringItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ConsensusMechanismSustainabilityExplanatory",
+          "code": "S.4",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:IncentiveMechanismsAndApplicableFeesSustainabilityExplanatory",
+          "code": "S.5",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:BeginningOfPeriodToWhichDisclosedInformationRelates",
+          "code": "S.6",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:EndOfPeriodToWhichDisclosedInformationRelates",
+          "code": "S.7",
+          "dataType": "xbrli:dateItemType",
+          "periodType": "instant"
+        },
+        {
+          "qname": "mica:EnergyConsumption",
+          "code": "S.8",
+          "dataType": "dtr-types:energyItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfEnergyConsumptionSourcesAndMethodologiesExplanatory",
+          "code": "S.9",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:RenewableEnergyConsumptionPercentage",
+          "code": "S.10",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EnergyIntensity",
+          "code": "S.11",
+          "dataType": "dtr-types:energyItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:Scope1DLTGHGEmissionsControlled",
+          "code": "S.12",
+          "dataType": "dtr-types:ghgEmissionsItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:Scope2DLTGHGEmissionsPurchased",
+          "code": "S.13",
+          "dataType": "dtr-types:ghgEmissionsItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:GHGIntensity",
+          "code": "S.14",
+          "dataType": "dtr-types:ghgEmissionsItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfKeyEnergySourcesAndMethodologiesExplanatory",
+          "code": "S.15",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:DescriptionOfKeyGHGSourcesAndMethodologiesExplanatory",
+          "code": "S.16",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EnergyMixPercentage",
+          "code": "S.17",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EnergyUseReductionTargetAbsoluteValue",
+          "code": "",
+          "dataType": "dtr-types:energyItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:EnergyUseReductionTargetPercentage",
+          "code": "",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:CarbonIntensity",
+          "code": "S.19",
+          "dataType": "xbrli:decimalItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:Scope3DLTGHGEmissionsValueChain",
+          "code": "S.20",
+          "dataType": "dtr-types:ghgEmissionsItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:GHGEmissionsReductionTargetsOrCommitmentsExplanatory",
+          "code": "S.21",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:GenerationOfWasteElectricalAndElectronicEquipmentWEEE",
+          "code": "S.22",
+          "dataType": "dtr-types:massItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NonrecycledWEEEratio",
+          "code": "S.23",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:GenerationOfHazardousWaste",
+          "code": "S.24",
+          "dataType": "dtr-types:massItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:GenerationOfWasteAllTypes",
+          "code": "S.25",
+          "dataType": "dtr-types:massItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NonrecycledWasteRatioAllTypes",
+          "code": "S.26",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:WasteIntensityAllTypes",
+          "code": "S.27",
+          "dataType": "dtr-types:massItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:WasteReductionTargetsOrCommitmentsAllTypesExplanatory",
+          "code": "S.28",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:ImpactOfUseOfEquipmentOnNaturalResourcesExplanatory",
+          "code": "S.29",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NaturalResourcesUseReductionTargetsOrCommitmentsExplanatory",
+          "code": "S.30",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:WaterUse",
+          "code": "S.31",
+          "dataType": "dtr-types:volumeItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NonRecycledWaterRatio",
+          "code": "S.32",
+          "dataType": "dtr-types:percentItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:OtherEnergySourcesAndMethodologiesExplanatory",
+          "code": "S.33",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:OtherGHGSourcesAndMethodologiesExplanatory",
+          "code": "S.34",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:WasteSourcesAndMethodologiesExplanatory",
+          "code": "S.35",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        },
+        {
+          "qname": "mica:NaturalResourcesSourcesAndMethodologiesExplanatory",
+          "code": "S.36",
+          "dataType": "dtr-types:textBlockItemType",
+          "periodType": "duration"
+        }
+      ],
+      "enumDomains": {
+        "mica:ListOfHostMemberStatesDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AustriaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BelgiumMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BulgariaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CroatiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CyprusMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CzechiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#DenmarkMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EstoniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinlandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FranceMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#GermanyMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#GreeceMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#HungaryMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#IcelandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#IrelandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ItalyMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LatviaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LiechtensteinMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LithuaniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LuxembourgMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#MaltaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NetherlandsMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NorwayMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#PolandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#PortugalMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#RomaniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SlovakiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SloveniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SpainMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SwedenMemberState"
+        ],
+        "mica:ListOfPersonTypesDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#Advisor",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#DevelopmentTeam",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CryptoassetServiceProvider",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#OtherPersonInvolvedInImplementation"
+        ],
+        "mica:ListOfSubmissionTypesDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NewTypeOfSubmission",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ModifyTypeOfSubmission",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ErrorTypeOfSubmission",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CorrectionTypeOfSubmission"
+        ],
+        "mica:ListOfIndicatorsIfPublicOfferingOrAdmissionToTradingDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AdmissionToTrading",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#OfferToPublic"
+        ],
+        "mica:ListOfHomeMemberStatesDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AustriaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BelgiumMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BulgariaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CroatiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CyprusMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CzechiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#DenmarkMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EstoniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinlandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FranceMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#GermanyMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#GreeceMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#HungaryMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#IcelandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#IrelandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ItalyMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LatviaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LiechtensteinMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LithuaniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LuxembourgMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#MaltaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NetherlandsMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NorwayMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#PolandMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#PortugalMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#RomaniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SlovakiaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SloveniaMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SpainMemberState",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SwedenMemberState"
+        ],
+        "mica:ListOfAuthorisationAuthoritiesDomain": [
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AustrianFinancialMarketAuthorityFMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CommissionbancairefinanciereetdesassurancesCBFA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinancialServicesandMarketsAuthorityFSMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NationalBankofBelgiumNBB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BulgarianNationalBankBNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinancialSupervisionCommissionFSC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofCyprusCBC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CyprusSecuritiesandExchangeCommissionCySEC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CzechNationalBankCNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FederalFinancialSupervisoryAuthorityBaFin",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#Bundesbank",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#Finanstilsynet",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EstonianFinancialSupervisionandResolutionAuthorityEFSRA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BancodeEspana",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ComisionNacionaldelMercadodeValoresCNMV",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EuropeanBankingAuthorityEBA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#EuropeanSecuritiesandMarketsAuthorityESMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankingSupervisionOfficeBSO",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinanssivalvontaFIN-FSA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AutoritedeControlePrudentieletdeResolutionACPR",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#AutoritedesMarchesFinanciersAMF",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankofGreece",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#HellenicCapitalMarketCommissionHCMC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CroatianFinancialServicesSupervisoryAgencyHANFA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CroatianNationalBankHNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofHungaryMNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofIrelandCBI",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#IcelandFinancialSupervisoryAuthorityFME",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CentralBankofIceland",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BancadItalia",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CommissioneNazionaleperleSocietaelaBorsaCONSOB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinanzmarktaufsichtFMA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankofLithuaniaLSC",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CommissiondeSurveillanceduSecteurFinancierCSSF",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#LatvijasBanka",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#MaltaFinancialServicesAuthorityMFSA",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NetherlandsAuthorityfortheFinancialMarketsAFM",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#DeNederlandscheBankDNB",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#CreditSupervisoryAuthority",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NorwegianFinancialSupervisoryAuthorityFinanstilsynet",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#PolishFinancialSupervisoryAuthorityKNF",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BancodePortugal",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#ComissaodoMercadodeValoresMobiliariosCMVM",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NationalBankofRomaniaBNR",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#RomanianFinancialSupervisoryAuthority",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#FinansinspektionenFI",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#BankaSlovenije",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#SecuritiesMarketAgencyATVP",
+          "https://www.esma.europa.eu/taxonomy/2025-03-31/mica/#NationalBankofSlovakiaNBS"
+        ]
+      }
+    }
+  },
+  "currencyCodes": [
+    "ADP",
+    "AED",
+    "AFA",
+    "AFN",
+    "ALK",
+    "ALL",
+    "AMD",
+    "ANG",
+    "AOA",
+    "AOK",
+    "AON",
+    "AOR",
+    "ARA",
+    "ARP",
+    "ARS",
+    "ARY",
+    "ATS",
+    "AUD",
+    "AWG",
+    "AYM",
+    "AZM",
+    "AZN",
+    "BAD",
+    "BAM",
+    "BBD",
+    "BDT",
+    "BEC",
+    "BEF",
+    "BEL",
+    "BGJ",
+    "BGK",
+    "BGL",
+    "BGN",
+    "BHD",
+    "BIF",
+    "BMD",
+    "BND",
+    "BOB",
+    "BOP",
+    "BRB",
+    "BRC",
+    "BRE",
+    "BRL",
+    "BRN",
+    "BRR",
+    "BSD",
+    "BTN",
+    "BUK",
+    "BWP",
+    "BYB",
+    "BYN",
+    "BYR",
+    "BZD",
+    "CAD",
+    "CDF",
+    "CHC",
+    "CHF",
+    "CLP",
+    "CNY",
+    "COP",
+    "CRC",
+    "CSD",
+    "CSJ",
+    "CSK",
+    "CUC",
+    "CUP",
+    "CVE",
+    "CYP",
+    "CZK",
+    "DDM",
+    "DEM",
+    "DJF",
+    "DKK",
+    "DOP",
+    "DZD",
+    "ECS",
+    "ECV",
+    "EEK",
+    "EGP",
+    "ERN",
+    "ESA",
+    "ESB",
+    "ESP",
+    "ETB",
+    "EUR",
+    "FIM",
+    "FJD",
+    "FKP",
+    "FRF",
+    "GBP",
+    "GEK",
+    "GEL",
+    "GHC",
+    "GHP",
+    "GHS",
+    "GIP",
+    "GMD",
+    "GNE",
+    "GNF",
+    "GNS",
+    "GQE",
+    "GRD",
+    "GTQ",
+    "GWE",
+    "GWP",
+    "GYD",
+    "HKD",
+    "HNL",
+    "HRD",
+    "HRK",
+    "HTG",
+    "HUF",
+    "IDR",
+    "IEP",
+    "ILP",
+    "ILR",
+    "ILS",
+    "INR",
+    "IQD",
+    "IRR",
+    "ISJ",
+    "ISK",
+    "ITL",
+    "JMD",
+    "JOD",
+    "JPY",
+    "KES",
+    "KGS",
+    "KHR",
+    "KMF",
+    "KPW",
+    "KRW",
+    "KWD",
+    "KYD",
+    "KZT",
+    "LAJ",
+    "LAK",
+    "LBP",
+    "LKR",
+    "LRD",
+    "LSL",
+    "LSM",
+    "LTL",
+    "LTT",
+    "LUC",
+    "LUF",
+    "LUL",
+    "LVL",
+    "LVR",
+    "LYD",
+    "MAD",
+    "MDL",
+    "MGA",
+    "MGF",
+    "MKD",
+    "MLF",
+    "MMK",
+    "MNT",
+    "MOP",
+    "MRO",
+    "MRU",
+    "MTL",
+    "MTP",
+    "MUR",
+    "MVQ",
+    "MVR",
+    "MWK",
+    "MXN",
+    "MXP",
+    "MYR",
+    "MZE",
+    "MZM",
+    "MZN",
+    "NAD",
+    "NGN",
+    "NIC",
+    "NIO",
+    "NLG",
+    "NOK",
+    "NPR",
+    "NZD",
+    "OMR",
+    "PAB",
+    "PEH",
+    "PEI",
+    "PEN",
+    "PES",
+    "PGK",
+    "PHP",
+    "PKR",
+    "PLN",
+    "PLZ",
+    "PTE",
+    "PYG",
+    "QAR",
+    "RHD",
+    "ROK",
+    "ROL",
+    "RON",
+    "RSD",
+    "RUB",
+    "RUR",
+    "RWF",
+    "SAR",
+    "SBD",
+    "SCR",
+    "SDD",
+    "SDG",
+    "SDP",
+    "SEK",
+    "SGD",
+    "SHP",
+    "SIT",
+    "SKK",
+    "SLE",
+    "SLL",
+    "SOS",
+    "SRD",
+    "SRG",
+    "SSP",
+    "STD",
+    "STN",
+    "SUR",
+    "SVC",
+    "SYP",
+    "SZL",
+    "THB",
+    "TJR",
+    "TJS",
+    "TMM",
+    "TMT",
+    "TND",
+    "TOP",
+    "TPE",
+    "TRL",
+    "TRY",
+    "TTD",
+    "TWD",
+    "TZS",
+    "UAH",
+    "UAK",
+    "UGS",
+    "UGW",
+    "UGX",
+    "USD",
+    "USS",
+    "UYN",
+    "UYP",
+    "UYU",
+    "UYW",
+    "UZS",
+    "VEB",
+    "VED",
+    "VEF",
+    "VES",
+    "VNC",
+    "VND",
+    "VUV",
+    "WST",
+    "XAD",
+    "XAF",
+    "XCD",
+    "XCG",
+    "XEU",
+    "XOF",
+    "XPF",
+    "XSU",
+    "YDD",
+    "YER",
+    "YUD",
+    "YUM",
+    "YUN",
+    "ZAL",
+    "ZAR",
+    "ZMK",
+    "ZMW",
+    "ZRN",
+    "ZRZ",
+    "ZWC",
+    "ZWD",
+    "ZWG",
+    "ZWL",
+    "ZWN",
+    "ZWR"
+  ],
+  "countryCodes": [
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AL",
+    "AM",
+    "AN",
+    "AO",
+    "AQ",
+    "AR",
+    "AS",
+    "AT",
+    "AU",
+    "AW",
+    "AX",
+    "AZ",
+    "BA",
+    "BB",
+    "BD",
+    "BE",
+    "BF",
+    "BG",
+    "BH",
+    "BI",
+    "BJ",
+    "BL",
+    "BM",
+    "BN",
+    "BO",
+    "BQ",
+    "BR",
+    "BS",
+    "BT",
+    "BU",
+    "BV",
+    "BW",
+    "BY",
+    "BZ",
+    "CA",
+    "CC",
+    "CD",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CK",
+    "CL",
+    "CM",
+    "CN",
+    "CO",
+    "CR",
+    "CS",
+    "CU",
+    "CV",
+    "CW",
+    "CX",
+    "CY",
+    "CZ",
+    "DE",
+    "DJ",
+    "DK",
+    "DM",
+    "DO",
+    "DZ",
+    "EC",
+    "EE",
+    "EG",
+    "EH",
+    "ER",
+    "ES",
+    "ET",
+    "FI",
+    "FJ",
+    "FK",
+    "FM",
+    "FO",
+    "FR",
+    "GA",
+    "GB",
+    "GD",
+    "GE",
+    "GF",
+    "GG",
+    "GH",
+    "GI",
+    "GL",
+    "GM",
+    "GN",
+    "GP",
+    "GQ",
+    "GR",
+    "GS",
+    "GT",
+    "GU",
+    "GW",
+    "GY",
+    "HK",
+    "HM",
+    "HN",
+    "HR",
+    "HT",
+    "HU",
+    "ID",
+    "IE",
+    "IL",
+    "IM",
+    "IN",
+    "IO",
+    "IQ",
+    "IR",
+    "IS",
+    "IT",
+    "JE",
+    "JM",
+    "JO",
+    "JP",
+    "KE",
+    "KG",
+    "KH",
+    "KI",
+    "KM",
+    "KN",
+    "KP",
+    "KR",
+    "KW",
+    "KY",
+    "KZ",
+    "LA",
+    "LB",
+    "LC",
+    "LI",
+    "LK",
+    "LR",
+    "LS",
+    "LT",
+    "LU",
+    "LV",
+    "LY",
+    "MA",
+    "MC",
+    "MD",
+    "ME",
+    "MF",
+    "MG",
+    "MH",
+    "MK",
+    "ML",
+    "MM",
+    "MN",
+    "MO",
+    "MP",
+    "MQ",
+    "MR",
+    "MS",
+    "MT",
+    "MU",
+    "MV",
+    "MW",
+    "MX",
+    "MY",
+    "MZ",
+    "NA",
+    "NC",
+    "NE",
+    "NF",
+    "NG",
+    "NI",
+    "NL",
+    "NO",
+    "NP",
+    "NR",
+    "NT",
+    "NU",
+    "NZ",
+    "OM",
+    "PA",
+    "PE",
+    "PF",
+    "PG",
+    "PH",
+    "PK",
+    "PL",
+    "PM",
+    "PN",
+    "PR",
+    "PS",
+    "PT",
+    "PW",
+    "PY",
+    "QA",
+    "RE",
+    "RO",
+    "RS",
+    "RU",
+    "RW",
+    "SA",
+    "SB",
+    "SC",
+    "SD",
+    "SE",
+    "SG",
+    "SH",
+    "SI",
+    "SJ",
+    "SK",
+    "SL",
+    "SM",
+    "SN",
+    "SO",
+    "SR",
+    "SS",
+    "ST",
+    "SV",
+    "SX",
+    "SY",
+    "SZ",
+    "TC",
+    "TD",
+    "TF",
+    "TG",
+    "TH",
+    "TJ",
+    "TK",
+    "TL",
+    "TM",
+    "TN",
+    "TO",
+    "TP",
+    "TR",
+    "TT",
+    "TV",
+    "TW",
+    "TZ",
+    "UA",
+    "UG",
+    "UM",
+    "US",
+    "UY",
+    "UZ",
+    "VA",
+    "VC",
+    "VE",
+    "VG",
+    "VI",
+    "VN",
+    "VU",
+    "WF",
+    "WS",
+    "YE",
+    "YT",
+    "YU",
+    "ZA",
+    "ZM",
+    "ZR",
+    "ZW"
+  ]
+}

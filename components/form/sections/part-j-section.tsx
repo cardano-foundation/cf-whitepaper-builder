@@ -1,402 +1,277 @@
 'use client'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
+import { bindField } from '@/lib/othr/form-binding'
+import { ENERGY_THRESHOLD_KWH, exceedsEnergyThreshold } from '@/lib/othr/rules'
+import type { PartJ } from '@/lib/types/whitepaper'
 
 import { DateField, MarkdownField, NumberField, TextField } from '../fields'
 import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
 
-export function PartJSection() {
-  const { data, updateSection } = useWhitepaper()
-  const { partJ } = data
+type NumberKey = {
+  [K in keyof PartJ]: PartJ[K] extends number | null ? K : never
+}[keyof PartJ]
+type TextKey = {
+  [K in keyof PartJ]: PartJ[K] extends string ? K : never
+}[keyof PartJ]
 
-  const handleUpdate = (field: keyof typeof partJ, value: unknown) => {
-    updateSection('partJ', { [field]: value })
-  }
+type JField =
+  | { kind: 'number'; key: NumberKey; unit: string; hint?: string }
+  | { kind: 'text'; key: TextKey; hint?: string }
+
+const SUPPLEMENTARY: JField[] = [
+  {
+    kind: 'number',
+    key: 'renewableEnergyConsumption',
+    unit: '%',
+    hint: 'Share of energy from renewable sources, as a percentage of the total energy used per calendar year.',
+  },
+  {
+    kind: 'number',
+    key: 'energyIntensity',
+    unit: 'kWh',
+    hint: 'Average energy used per validated transaction.',
+  },
+  {
+    kind: 'number',
+    key: 'scope1GHGEmissions',
+    unit: 'tCO2e',
+    hint: 'Scope 1 GHG emissions per calendar year.',
+  },
+  {
+    kind: 'number',
+    key: 'scope2GHGEmissions',
+    unit: 'tCO2e',
+    hint: 'Scope 2 GHG emissions per calendar year.',
+  },
+  {
+    kind: 'number',
+    key: 'ghgIntensity',
+    unit: 'kgCO2e',
+    hint: 'Average scope 1 and scope 2 GHG emissions per validated transaction.',
+  },
+  {
+    kind: 'text',
+    key: 'keyEnergyMethodology',
+    hint: 'Sources and methodologies for S.10 and S.11.',
+  },
+  {
+    kind: 'text',
+    key: 'keyGHGMethodology',
+    hint: 'Sources and methodologies for S.12 to S.14.',
+  },
+]
+
+// Table 4 of the Annex to Delegated Regulation (EU) 2025/422, in field order.
+const OPTIONAL: JField[] = [
+  {
+    kind: 'number',
+    key: 'energyMix',
+    unit: '%',
+    hint: 'Relative contribution of each primary energy source, as percentages.',
+  },
+  {
+    kind: 'number',
+    key: 'energyUseReductionAbsolute',
+    unit: 'kWh',
+    hint: 'Report S.18 either as an absolute reduction or as a percentage.',
+  },
+  { kind: 'number', key: 'energyUseReductionPercent', unit: '%' },
+  {
+    kind: 'number',
+    key: 'carbonIntensity',
+    unit: 'kgCO2e/kWh',
+    hint: 'Carbon intensity of the energy used.',
+  },
+  { kind: 'number', key: 'scope3GHGEmissions', unit: 'tCO2e' },
+  { kind: 'text', key: 'ghgReductionTargets' },
+  { kind: 'number', key: 'weeeGeneration', unit: 't' },
+  { kind: 'number', key: 'nonRecycledWEEERatio', unit: '%' },
+  { kind: 'number', key: 'hazardousWaste', unit: 't' },
+  { kind: 'number', key: 'wasteAllTypes', unit: 't' },
+  { kind: 'number', key: 'nonRecycledWasteRatio', unit: '%' },
+  { kind: 'number', key: 'wasteIntensity', unit: 'g per transaction' },
+  { kind: 'text', key: 'wasteReductionTargets' },
+  { kind: 'text', key: 'naturalResourcesImpact' },
+  { kind: 'text', key: 'naturalResourcesReductionTargets' },
+  { kind: 'number', key: 'waterUse', unit: 'm³' },
+  { kind: 'number', key: 'nonRecycledWaterRatio', unit: '%' },
+  {
+    kind: 'text',
+    key: 'otherEnergyMethodology',
+    hint: 'Required when S.17 or S.18 is reported.',
+  },
+  {
+    kind: 'text',
+    key: 'otherGHGMethodology',
+    hint: 'Required when S.19, S.20 or S.21 is reported.',
+  },
+  {
+    kind: 'text',
+    key: 'wasteMethodology',
+    hint: 'Required when any of S.22 to S.28 is reported.',
+  },
+  {
+    kind: 'text',
+    key: 'naturalResourcesMethodology',
+    hint: 'Required when any of S.29 to S.32 is reported.',
+  },
+]
+
+const THRESHOLD = ENERGY_THRESHOLD_KWH.toLocaleString('en')
+
+export function PartJSection() {
+  const { data, updateSection, getFieldState } = useWhitepaper()
+  const { partJ } = data
+  const field = (key: string, label?: string) =>
+    bindField(getFieldState, key, label)
+  const aboveThreshold = exceedsEnergyThreshold(data)
+
+  const renderField = (item: JField) =>
+    item.kind === 'number' ? (
+      <NumberField
+        key={item.key}
+        {...field(`partJ.${item.key}`)}
+        value={partJ[item.key]}
+        onChange={(value) => updateSection('partJ', { [item.key]: value })}
+        unit={item.unit}
+        max={item.unit === '%' ? 100 : undefined}
+        hint={item.hint}
+      />
+    ) : (
+      <MarkdownField
+        key={item.key}
+        {...field(`partJ.${item.key}`)}
+        value={partJ[item.key]}
+        onChange={(value) => updateSection('partJ', { [item.key]: value })}
+        hint={item.hint}
+        rows={3}
+      />
+    )
 
   return (
     <SectionWrapper sectionId="partJ">
       <div className="space-y-8">
         <MarkdownField
-          label="J.1 Adverse impacts on climate and other environment-related adverse impacts"
-          fieldId="partJ-adverseImpacts"
+          {...field('partJ.adverseImpacts')}
           value={partJ.adverseImpacts}
-          onChange={(value) => handleUpdate('adverseImpacts', value)}
-          required
-          placeholder="Describe the adverse environmental impacts..."
-          rows={4}
+          onChange={(value) =>
+            updateSection('partJ', { adverseImpacts: value })
+          }
+          hint="Optional introduction. The sustainability indicators below (Delegated Regulation (EU) 2025/422) are reported as their own fields."
+          rows={3}
         />
 
-        {/* Mandatory information */}
-        <Subsection title="Mandatory information on principal adverse impacts">
-          <div className="border-primary/30 bg-primary/5 dark:border-primary/20 dark:bg-primary/10 mb-4 rounded-lg border p-4">
-            <p className="text-foreground/80 text-sm">
-              General information about adverse impacts of the consensus
-              mechanism used.
-            </p>
-          </div>
-
+        <Subsection title="Mandatory information on principal adverse impacts (S.1 to S.9)">
           <FieldGrid columns={2}>
             <TextField
-              label="S.1 Name"
-              fieldId="partJ-sustainabilityName"
+              {...field('partJ.sustainabilityName')}
               value={partJ.sustainabilityName}
-              onChange={(value) => handleUpdate('sustainabilityName', value)}
-              placeholder="Name for sustainability reporting"
-            />
-            <TextField
-              label="S.2 Relevant legal entity identifier"
-              fieldId="partJ-sustainabilityLEI"
-              value={partJ.sustainabilityLEI}
-              onChange={(value) => handleUpdate('sustainabilityLEI', value)}
-              placeholder="LEI"
-            />
-          </FieldGrid>
-
-          <FieldGrid columns={2}>
-            <TextField
-              label="S.3 Name of the crypto-asset"
-              fieldId="partJ-cryptoAssetName"
-              value={partJ.cryptoAssetNameSustainability}
               onChange={(value) =>
-                handleUpdate('cryptoAssetNameSustainability', value)
+                updateSection('partJ', { sustainabilityName: value })
               }
-              placeholder="Crypto-asset name"
+              hint="The name reported in A.1, B.2 or C.1."
             />
             <TextField
-              label="S.4 Consensus mechanism"
-              fieldId="partJ-consensusMechanism"
-              value={partJ.consensusMechanism}
-              onChange={(value) => handleUpdate('consensusMechanism', value)}
-              required
-              placeholder="e.g., Proof of Stake"
+              {...field('partJ.sustainabilityLEI')}
+              value={partJ.sustainabilityLEI}
+              onChange={(value) =>
+                updateSection('partJ', { sustainabilityLEI: value })
+              }
+              hint="The identifier reported in A.6 or A.7, B.7 or B.8, or C.6 or C.7."
             />
           </FieldGrid>
-
           <TextField
-            label="S.5 Incentive mechanisms and applicable fees"
-            fieldId="partJ-incentives"
-            value={partJ.incentiveMechanisms}
-            onChange={(value) => handleUpdate('incentiveMechanisms', value)}
-            placeholder="Describe incentive mechanisms"
-          />
-
-          <FieldGrid columns={2}>
-            <DateField
-              label="S.6 Beginning of period to which disclosed information relates"
-              fieldId="partJ-periodStart"
-              value={partJ.periodStart}
-              onChange={(value) => handleUpdate('periodStart', value)}
-            />
-            <DateField
-              label="S.7 End of period to which disclosed information relates"
-              fieldId="partJ-periodEnd"
-              value={partJ.periodEnd}
-              onChange={(value) => handleUpdate('periodEnd', value)}
-            />
-          </FieldGrid>
-        </Subsection>
-
-        {/* Mandatory key indicator */}
-        <Subsection title="Mandatory key indicator">
-          <NumberField
-            label="S.8 Energy consumption"
-            fieldId="partJ-energyConsumption"
-            value={partJ.energyConsumption}
-            onChange={(value) => handleUpdate('energyConsumption', value)}
-            unit="kWh"
-            placeholder="Energy consumption"
+            {...field('partJ.cryptoAssetNameSustainability')}
+            value={partJ.cryptoAssetNameSustainability}
+            onChange={(value) =>
+              updateSection('partJ', { cryptoAssetNameSustainability: value })
+            }
+            hint="The name of the crypto-asset as reported in D.2, where relevant."
           />
           <MarkdownField
-            label="S.9 Energy consumption sources and methodologies"
-            fieldId="partJ-energyMethodology"
+            {...field('partJ.consensusMechanism')}
+            value={partJ.consensusMechanism}
+            onChange={(value) =>
+              updateSection('partJ', { consensusMechanism: value })
+            }
+            hint="The consensus mechanism as reported in H.4, including the features used to validate transactions and maintain the integrity of the ledger."
+            rows={3}
+          />
+          <MarkdownField
+            {...field('partJ.incentiveMechanisms')}
+            value={partJ.incentiveMechanisms}
+            onChange={(value) =>
+              updateSection('partJ', { incentiveMechanisms: value })
+            }
+            hint="As reported in H.5; a cross-reference to H.5 is allowed."
+            rows={3}
+          />
+          <FieldGrid columns={2}>
+            <DateField
+              {...field('partJ.periodStart')}
+              value={partJ.periodStart}
+              onChange={(value) =>
+                updateSection('partJ', { periodStart: value })
+              }
+            />
+            <DateField
+              {...field('partJ.periodEnd')}
+              value={partJ.periodEnd}
+              onChange={(value) => updateSection('partJ', { periodEnd: value })}
+              min={partJ.periodStart || undefined}
+            />
+          </FieldGrid>
+          <NumberField
+            {...field('partJ.energyConsumption')}
+            value={partJ.energyConsumption}
+            onChange={(value) =>
+              updateSection('partJ', { energyConsumption: value })
+            }
+            unit="kWh"
+            maxFractionDigits={5}
+            hint={`Total energy used per calendar year for validating transactions and maintaining the ledger. Above ${THRESHOLD} kWh, the supplementary indicators S.10 to S.16 become mandatory (Article 4(2) of Delegated Regulation (EU) 2025/422).`}
+          />
+          <MarkdownField
+            {...field('partJ.energyConsumptionMethodology')}
             value={partJ.energyConsumptionMethodology}
             onChange={(value) =>
-              handleUpdate('energyConsumptionMethodology', value)
+              updateSection('partJ', { energyConsumptionMethodology: value })
             }
-            placeholder="Describe sources and methodologies used..."
+            hint="Sources and methodologies used for S.8."
             rows={3}
           />
         </Subsection>
 
-        {/* Supplementary key indicators */}
-        <Subsection title="Supplementary information on principal adverse impacts">
-          <FieldGrid columns={2}>
-            <NumberField
-              label="S.10 Renewable energy consumption"
-              fieldId="partJ-renewableEnergy"
-              value={partJ.renewableEnergyConsumption}
-              onChange={(value) =>
-                handleUpdate('renewableEnergyConsumption', value)
-              }
-              unit="%"
-              placeholder="Percentage"
-            />
-            <NumberField
-              label="S.11 Energy intensity"
-              fieldId="partJ-energyIntensity"
-              value={partJ.energyIntensity}
-              onChange={(value) => handleUpdate('energyIntensity', value)}
-              unit="kWh"
-              placeholder="Energy intensity"
-            />
-          </FieldGrid>
-
-          <FieldGrid columns={2}>
-            <NumberField
-              label="S.12 Scope 1 DLT GHG emissions - controlled"
-              fieldId="partJ-scope1"
-              value={partJ.scope1GHGEmissions}
-              onChange={(value) => handleUpdate('scope1GHGEmissions', value)}
-              unit="tCO2e"
-              placeholder="Emissions"
-            />
-            <NumberField
-              label="S.13 Scope 2 DLT GHG emissions - purchased"
-              fieldId="partJ-scope2"
-              value={partJ.scope2GHGEmissions}
-              onChange={(value) => handleUpdate('scope2GHGEmissions', value)}
-              unit="tCO2e"
-              placeholder="Emissions"
-            />
-          </FieldGrid>
-
-          <NumberField
-            label="S.14 GHG intensity"
-            fieldId="partJ-ghgIntensity"
-            value={partJ.ghgIntensity}
-            onChange={(value) => handleUpdate('ghgIntensity', value)}
-            unit="tCO2e"
-            placeholder="GHG intensity"
-          />
-
-          <FieldGrid columns={2}>
-            <MarkdownField
-              label="S.15 Key energy sources and methodologies"
-              fieldId="partJ-keyEnergyMethodology"
-              value={partJ.keyEnergyMethodology}
-              onChange={(value) => handleUpdate('keyEnergyMethodology', value)}
-              placeholder="Describe methodologies..."
-              rows={2}
-            />
-            <MarkdownField
-              label="S.16 Key GHG sources and methodologies"
-              fieldId="partJ-keyGHGMethodology"
-              value={partJ.keyGHGMethodology}
-              onChange={(value) => handleUpdate('keyGHGMethodology', value)}
-              placeholder="Describe methodologies..."
-              rows={2}
-            />
-          </FieldGrid>
-        </Subsection>
-
-        {/* Optional indicators */}
-        <Subsection title="Optional information on principal adverse impacts">
-          <FieldGrid columns={2}>
-            <NumberField
-              label="S.17 Energy mix"
-              fieldId="partJ-energyMix"
-              value={partJ.energyMix}
-              onChange={(value) => handleUpdate('energyMix', value)}
-              unit="%"
-              placeholder="Percentage"
-            />
-            <NumberField
-              label="S.19 Carbon intensity (kgCO2e/kWh)"
-              fieldId="partJ-carbonIntensity"
-              value={partJ.carbonIntensity}
-              onChange={(value) => handleUpdate('carbonIntensity', value)}
-              placeholder="Carbon intensity"
-            />
-          </FieldGrid>
-
-          <Subsection title="S.18 Energy use reduction">
-            <FieldGrid columns={2}>
-              <NumberField
-                label="Energy use reduction target (absolute value)"
-                fieldId="partJ-energyReductionAbsolute"
-                value={partJ.energyUseReductionAbsolute}
-                onChange={(value) =>
-                  handleUpdate('energyUseReductionAbsolute', value)
-                }
-                unit="kWh"
-                placeholder="Absolute reduction"
-              />
-              <NumberField
-                label="Energy use reduction target (percentage)"
-                fieldId="partJ-energyReductionPercent"
-                value={partJ.energyUseReductionPercent}
-                onChange={(value) =>
-                  handleUpdate('energyUseReductionPercent', value)
-                }
-                unit="%"
-                placeholder="Percentage reduction"
-              />
-            </FieldGrid>
-          </Subsection>
-
-          <NumberField
-            label="S.20 Scope 3 DLT GHG emissions - value chain"
-            fieldId="partJ-scope3"
-            value={partJ.scope3GHGEmissions}
-            onChange={(value) => handleUpdate('scope3GHGEmissions', value)}
-            unit="tCO2e"
-            placeholder="Emissions"
-          />
-
-          <MarkdownField
-            label="S.21 GHG emissions reduction targets or commitments"
-            fieldId="partJ-ghgReductionTargets"
-            value={partJ.ghgReductionTargets}
-            onChange={(value) => handleUpdate('ghgReductionTargets', value)}
-            placeholder="Describe GHG reduction targets..."
-            rows={3}
-          />
-
-          <FieldGrid columns={2}>
-            <NumberField
-              label="S.22 Generation of waste electrical and electronic equipment (WEEE)"
-              fieldId="partJ-weee"
-              value={partJ.weeeGeneration}
-              onChange={(value) => handleUpdate('weeeGeneration', value)}
-              unit="tonnes"
-              placeholder="WEEE generation"
-            />
-            <NumberField
-              label="S.23 Non-recycled WEEE ratio"
-              fieldId="partJ-nonRecycledWEEE"
-              value={partJ.nonRecycledWEEERatio}
-              onChange={(value) => handleUpdate('nonRecycledWEEERatio', value)}
-              unit="%"
-              placeholder="Percentage"
-            />
-          </FieldGrid>
-
-          <FieldGrid columns={2}>
-            <NumberField
-              label="S.24 Generation of hazardous waste"
-              fieldId="partJ-hazardousWaste"
-              value={partJ.hazardousWaste}
-              onChange={(value) => handleUpdate('hazardousWaste', value)}
-              unit="tonnes"
-              placeholder="Hazardous waste"
-            />
-            <NumberField
-              label="S.25 Generation of waste (all types)"
-              fieldId="partJ-wasteAll"
-              value={partJ.wasteAllTypes}
-              onChange={(value) => handleUpdate('wasteAllTypes', value)}
-              unit="tonnes"
-              placeholder="Total waste"
-            />
-          </FieldGrid>
-
-          <FieldGrid columns={2}>
-            <NumberField
-              label="S.26 Non-recycled waste ratio (all types)"
-              fieldId="partJ-nonRecycledWaste"
-              value={partJ.nonRecycledWasteRatio}
-              onChange={(value) => handleUpdate('nonRecycledWasteRatio', value)}
-              unit="%"
-              placeholder="Percentage"
-            />
-            <NumberField
-              label="S.27 Waste intensity (all types)"
-              fieldId="partJ-wasteIntensity"
-              value={partJ.wasteIntensity}
-              onChange={(value) => handleUpdate('wasteIntensity', value)}
-              unit="tonnes"
-              placeholder="Waste intensity"
-            />
-          </FieldGrid>
-
-          <MarkdownField
-            label="S.28 Waste reduction targets or commitments (all types)"
-            fieldId="partJ-wasteReductionTargets"
-            value={partJ.wasteReductionTargets}
-            onChange={(value) => handleUpdate('wasteReductionTargets', value)}
-            placeholder="Describe waste reduction targets..."
-            rows={3}
-          />
-
-          <FieldGrid columns={2}>
-            <MarkdownField
-              label="S.29 Impact of use of equipment on natural resources"
-              fieldId="partJ-naturalResourcesImpact"
-              value={partJ.naturalResourcesImpact}
-              onChange={(value) =>
-                handleUpdate('naturalResourcesImpact', value)
-              }
-              placeholder="Describe impact on natural resources..."
-              rows={3}
-            />
-            <MarkdownField
-              label="S.30 Natural resources use reduction targets or commitments"
-              fieldId="partJ-naturalResourcesTargets"
-              value={partJ.naturalResourcesReductionTargets}
-              onChange={(value) =>
-                handleUpdate('naturalResourcesReductionTargets', value)
-              }
-              placeholder="Describe reduction targets..."
-              rows={3}
-            />
-          </FieldGrid>
-
-          <FieldGrid columns={2}>
-            <NumberField
-              label="S.31 Water use"
-              fieldId="partJ-waterUse"
-              value={partJ.waterUse}
-              onChange={(value) => handleUpdate('waterUse', value)}
-              unit="m³"
-              placeholder="Water use"
-            />
-            <NumberField
-              label="S.32 Non-recycled water ratio"
-              fieldId="partJ-nonRecycledWater"
-              value={partJ.nonRecycledWaterRatio}
-              onChange={(value) => handleUpdate('nonRecycledWaterRatio', value)}
-              unit="%"
-              placeholder="Percentage"
-            />
-          </FieldGrid>
-        </Subsection>
-
-        {/* Sources and methodologies */}
-        <Subsection title="Sources and methodologies">
-          <MarkdownField
-            label="S.33 Other energy sources and methodologies"
-            fieldId="partJ-otherEnergyMethodology"
-            value={partJ.otherEnergyMethodology}
-            onChange={(value) => handleUpdate('otherEnergyMethodology', value)}
-            placeholder="Describe other energy sources and methodologies..."
-            rows={3}
-          />
-          <MarkdownField
-            label="S.34 Other GHG sources and methodologies"
-            fieldId="partJ-otherGHGMethodology"
-            value={partJ.otherGHGMethodology}
-            onChange={(value) => handleUpdate('otherGHGMethodology', value)}
-            placeholder="Describe other GHG sources and methodologies..."
-            rows={3}
-          />
-          <MarkdownField
-            label="S.35 Waste sources and methodologies"
-            fieldId="partJ-wasteMethodology"
-            value={partJ.wasteMethodology}
-            onChange={(value) => handleUpdate('wasteMethodology', value)}
-            placeholder="Describe waste sources and methodologies..."
-            rows={3}
-          />
-          <MarkdownField
-            label="S.36 Natural resources sources and methodologies"
-            fieldId="partJ-naturalResourcesMethodology"
-            value={partJ.naturalResourcesMethodology}
-            onChange={(value) =>
-              handleUpdate('naturalResourcesMethodology', value)
+        <Subsection title="Supplementary key indicators (S.10 to S.16)">
+          <p
+            className={
+              aboveThreshold
+                ? 'text-sm font-medium text-amber-700 dark:text-amber-400'
+                : 'text-muted-foreground text-sm'
             }
-            placeholder="Describe natural resources sources and methodologies..."
-            rows={3}
-          />
+            role="status"
+          >
+            {aboveThreshold
+              ? `Mandatory: the energy consumption in S.8 exceeds ${THRESHOLD} kWh.`
+              : `Optional while the energy consumption in S.8 is ${THRESHOLD} kWh or less. If you report any of these indicators, also report its sources and methodologies.`}
+          </p>
+          <FieldGrid columns={2}>
+            {SUPPLEMENTARY.filter((item) => item.kind === 'number').map(
+              renderField
+            )}
+          </FieldGrid>
+          {SUPPLEMENTARY.filter((item) => item.kind === 'text').map(
+            renderField
+          )}
+        </Subsection>
+
+        <Subsection title="Optional indicators (S.17 to S.36)">
+          <p className="text-muted-foreground text-sm">
+            Optional. When you report an indicator, also report the matching
+            sources and methodologies (S.33 to S.36).
+          </p>
+          <div className="space-y-4">{OPTIONAL.map(renderField)}</div>
         </Subsection>
       </div>
     </SectionWrapper>

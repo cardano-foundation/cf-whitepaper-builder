@@ -1,4 +1,5 @@
 export { CommonFieldsSection } from './common-fields-section'
+export { RegulatoryCommonFieldsSection } from './regulatory-common-fields-section'
 export { GeneralInfoSection } from './general-info-section'
 export { SummarySection } from './summary-section'
 export { PartASection } from './part-a-section'
@@ -11,4 +12,3 @@ export { PartGSection } from './part-g-section'
 export { PartHSection } from './part-h-section'
 export { PartISection } from './part-i-section'
 export { PartJSection } from './part-j-section'
-

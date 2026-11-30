@@ -1,20 +1,18 @@
 'use client'
 
-import { type ReactNode } from 'react'
+import { type ReactNode, useId } from 'react'
+
 import { ChevronDown, ChevronUp } from 'lucide-react'
 
-import { cn } from '@/lib/utils'
-import { Progress } from '@/components/ui/progress'
 import { Button } from '@/components/ui/button'
-import {
-  useWhitepaper,
-  type SectionStats,
-} from '@/lib/context/whitepaper-context'
-import type { SectionId } from '@/lib/types/whitepaper'
-import { SECTIONS } from '@/lib/types/whitepaper'
+import { Progress } from '@/components/ui/progress'
+import { useWhitepaper } from '@/lib/context/whitepaper-context'
+import { getNavigationSections } from '@/lib/token-config'
+import type { NavigationSectionId } from '@/lib/types/token'
+import { cn } from '@/lib/utils'
 
 interface SectionWrapperProps {
-  sectionId: SectionId
+  sectionId: NavigationSectionId
   children: ReactNode
   isExpanded?: boolean
   onToggle?: () => void
@@ -26,50 +24,71 @@ export function SectionWrapper({
   isExpanded = true,
   onToggle,
 }: SectionWrapperProps) {
-  const { getSectionStats } = useWhitepaper()
+  const { data, getSectionStats } = useWhitepaper()
+  const contentId = useId()
   const stats = getSectionStats(sectionId)
-  const section = SECTIONS.find((s) => s.id === sectionId)
+  const section = getNavigationSections(data.tokenType).find(
+    (candidate) => candidate.id === sectionId
+  )
 
   if (!section) return null
+
+  const headingId = `section-${sectionId}-heading`
+  const isComplete = stats.filled >= stats.total
+  const statusText = `${stats.filled} of ${stats.total} required fields completed`
 
   return (
     <section
       id={`section-${sectionId}`}
-      className="scroll-mt-20 rounded-xl border border-border bg-card shadow-sm"
+      aria-labelledby={headingId}
+      className="border-border bg-card scroll-mt-4 rounded-xl border shadow-sm"
     >
       {/* Header */}
       <div
         className={cn(
-          'flex items-center justify-between border-b border-border p-4',
-          onToggle && 'cursor-pointer hover:bg-muted/50'
+          'border-border flex items-center justify-between border-b p-4',
+          onToggle && 'hover:bg-muted/50 cursor-pointer'
         )}
         onClick={onToggle}
       >
         <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-semibold text-card-foreground">
+          {/* Focus target for table-of-contents jumps */}
+          <h2
+            id={headingId}
+            tabIndex={-1}
+            data-section-heading=""
+            className="text-card-foreground focus-visible:ring-ring rounded-sm text-lg font-semibold focus:outline-none focus-visible:ring-2"
+          >
             {section.label}
           </h2>
-          <p className="text-sm text-muted-foreground">{section.description}</p>
+          <p className="text-muted-foreground text-sm">{section.description}</p>
         </div>
 
         <div className="flex items-center gap-4">
           {/* Progress indicator */}
           <div className="flex items-center gap-3">
-            <div className="hidden sm:block w-24">
-              <Progress value={stats.percentage} className="h-2" />
+            <div className="hidden w-24 sm:block">
+              <Progress
+                value={stats.percentage}
+                className="h-2"
+                aria-label={`${section.label} completion`}
+                getValueLabel={() => statusText}
+              />
             </div>
             <span
+              aria-hidden="true"
               className={cn(
                 'text-sm font-medium tabular-nums',
-                stats.percentage === 0
-                  ? 'text-muted-foreground'
-                  : stats.percentage === 100
-                    ? 'text-green-600 dark:text-green-400'
-                    : 'text-amber-600 dark:text-amber-400'
+                isComplete
+                  ? 'text-green-700 dark:text-green-400'
+                  : stats.filled === 0
+                    ? 'text-muted-foreground'
+                    : 'text-amber-700 dark:text-amber-400'
               )}
             >
               {stats.filled}/{stats.total}
             </span>
+            <span className="sr-only sm:hidden">{statusText}</span>
           </div>
 
           {/* Toggle button */}
@@ -77,12 +96,19 @@ export function SectionWrapper({
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8 text-muted-foreground"
+              className="text-muted-foreground h-8 w-8"
+              aria-expanded={isExpanded}
+              aria-controls={contentId}
+              aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${section.label}`}
+              onClick={(event) => {
+                event.stopPropagation()
+                onToggle()
+              }}
             >
               {isExpanded ? (
-                <ChevronUp className="h-4 w-4" />
+                <ChevronUp aria-hidden="true" className="h-4 w-4" />
               ) : (
-                <ChevronDown className="h-4 w-4" />
+                <ChevronDown aria-hidden="true" className="h-4 w-4" />
               )}
             </Button>
           )}
@@ -90,7 +116,11 @@ export function SectionWrapper({
       </div>
 
       {/* Content */}
-      {isExpanded && <div className="space-y-6 p-4 md:p-6">{children}</div>}
+      {isExpanded && (
+        <div id={contentId} className="space-y-6 p-4 md:p-6">
+          {children}
+        </div>
+      )}
     </section>
   )
 }
@@ -105,8 +135,8 @@ interface SubsectionProps {
 export function Subsection({ title, children, className }: SubsectionProps) {
   return (
     <div className={cn('space-y-4', className)}>
-      <h3 className="text-sm font-medium text-foreground">{title}</h3>
-      <div className="space-y-4 rounded-lg border border-border bg-muted/5 dark:bg-muted/20 p-4">
+      <h3 className="text-foreground text-sm font-medium">{title}</h3>
+      <div className="border-border bg-muted/5 dark:bg-muted/20 space-y-4 rounded-lg border p-4">
         {children}
       </div>
     </div>
