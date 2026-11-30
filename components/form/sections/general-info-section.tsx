@@ -1,109 +1,134 @@
 'use client'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
+import { bindField } from '@/lib/othr/form-binding'
+import {
+  STATEMENT_03,
+  STATEMENT_04,
+  STATEMENT_05,
+  STATEMENT_06,
+  getStatement02,
+} from '@/lib/othr/statements'
 import {
   RESPONSIBLE_PERSON_ROLES,
-  UTILITY_TOKEN_EXCHANGEABILITY_STATEMENT,
-  getResponsibilityStatement,
+  type ResponsiblePersonRole,
 } from '@/lib/types/whitepaper'
 
 import { BooleanField, DateField, FormField, SelectField } from '../fields'
 import { SectionWrapper } from '../section-wrapper'
 
-// Fixed legal statements
-const COMPLIANCE_STATEMENT = `This crypto-asset white paper complies with Title II of Regulation (EU) 2023/1114 of the European Parliament and of the Council and, to the best of the knowledge of the management body, the information presented in the crypto-asset white paper is fair, clear and not misleading and the crypto-asset white paper makes no omission likely to affect its import.`
-
-const POTENTIAL_RISKS_STATEMENT = `The crypto-asset referred to in this crypto-asset white paper may lose its value in part or in full, may not always be transferable and may not be liquid.`
-
-const COMPENSATION_STATEMENT = `The crypto-asset referred to in this white paper is not covered by the investor compensation schemes under Directive 97/9/EC of the European Parliament and of the Council or the deposit guarantee schemes under Directive 2014/49/EU of the European Parliament and of the Council.`
+const ROLE_PARTS: Record<ResponsiblePersonRole, string> = {
+  offeror: 'Part A is reported for the offeror; Part C is not used.',
+  admissionSeeker:
+    'Part A is reported for the person seeking admission to trading; Part C is not used.',
+  tradingPlatformOperator:
+    'Part C is reported for the operator of the trading platform; Part A is not used.',
+}
 
 export function GeneralInfoSection() {
-  const { data, updateSection } = useWhitepaper()
+  const { data, updateSection, getFieldState } = useWhitepaper()
   const { generalInfo } = data
-  const isUtilityToken = data.partD.utilityTokenClassification === true
-
-  const handleUpdate = (field: keyof typeof generalInfo, value: unknown) => {
-    updateSection('generalInfo', { [field]: value })
-  }
+  const utility = data.partD.utilityTokenClassification
+  const role = generalInfo.responsiblePersonRole
+  const statement02 = getStatement02(role)
 
   return (
     <SectionWrapper sectionId="generalInfo">
       <div className="space-y-6">
         <DateField
-          label="01 Date of notification"
-          fieldId="notificationDate"
+          {...bindField(getFieldState, 'generalInfo.notificationDate')}
           value={generalInfo.notificationDate}
-          onChange={(value) => handleUpdate('notificationDate', value)}
-          required
-          hint="The date when this white paper is notified to the competent authority"
+          onChange={(value) =>
+            updateSection('generalInfo', { notificationDate: value })
+          }
+          hint="The date on which this white paper is notified to the competent authority. It also dates the exported XBRL facts."
         />
 
         <div className="space-y-3">
           <SelectField
-            label="02 Statement in accordance with Article 6(3)"
-            fieldId="responsiblePersonRole"
-            value={generalInfo.responsiblePersonRole}
-            onChange={(value) => handleUpdate('responsiblePersonRole', value)}
+            {...bindField(
+              getFieldState,
+              'generalInfo.responsiblePersonRole',
+              '02 Who draws up this white paper?'
+            )}
+            value={role}
+            onChange={(value) =>
+              updateSection('generalInfo', {
+                responsiblePersonRole: value as ResponsiblePersonRole | '',
+              })
+            }
             options={RESPONSIBLE_PERSON_ROLES}
-            required
             placeholder="Select who is responsible for the white paper"
-            hint="The statement wording depends on whether you are the offeror, the person seeking admission to trading, or the operator of a trading platform"
+            hint="Your answer words statement 02 (Article 6(3) of Regulation (EU) 2023/1114) and decides whether Part A or Part C is reported. ESMA accepts exactly one of the two."
           />
-          {generalInfo.responsiblePersonRole && (
+          {role && (
+            <p className="text-muted-foreground text-sm" role="status">
+              {ROLE_PARTS[role]}
+            </p>
+          )}
+          {statement02 && (
             <div className="border-border bg-muted/5 dark:bg-muted/20 text-foreground/70 rounded-lg border p-4 text-sm leading-relaxed">
-              {getResponsibilityStatement(generalInfo.responsiblePersonRole)}
+              {statement02}
             </div>
           )}
         </div>
 
         <BooleanField
-          label="03 Compliance statement (Article 6(6))"
-          fieldId="complianceStatement"
-          value={generalInfo.complianceStatement}
-          onChange={(value) => handleUpdate('complianceStatement', value)}
+          label="03 Compliance statement in accordance with Article 6(6)"
+          fieldId="generalInfo-complianceStatement"
+          value
+          onChange={() => {}}
           required
-          fixedText={COMPLIANCE_STATEMENT}
+          fixedText={STATEMENT_03}
         />
 
         <BooleanField
-          label="04 Statement about potential risks (Article 6(5)(a)(b)(c))"
-          fieldId="potentialRisksStatement"
-          value={generalInfo.potentialRisksStatement}
-          onChange={(value) => handleUpdate('potentialRisksStatement', value)}
+          label="04 Statement in accordance with Article 6(5), points (a), (b), (c)"
+          fieldId="generalInfo-potentialRisksStatement"
+          value
+          onChange={() => {}}
           required
-          fixedText={POTENTIAL_RISKS_STATEMENT}
+          fixedText={STATEMENT_04}
         />
 
-        {isUtilityToken ? (
+        {utility === true ? (
           <BooleanField
-            label="05 Statement about utility tokens (Article 6(5)(d))"
-            fieldId="utilityTokenStatement"
-            value={true}
+            label="05 Statement in accordance with Article 6(5), point (d)"
+            fieldId="generalInfo-regulatoryStatement"
+            value
             onChange={() => {}}
             required
-            fixedText={UTILITY_TOKEN_EXCHANGEABILITY_STATEMENT}
-            hint="Included because the crypto-asset is classified as a utility token in Part D (D.6)"
+            fixedText={STATEMENT_05}
+            hint="Included because the crypto-asset is classified as a utility token (D.6)."
           />
         ) : (
           <FormField
-            label="05 Statement about utility tokens (Article 6(5)(d))"
-            fieldId="utilityTokenStatement"
-            hint="Only applies if the crypto-asset is classified as a utility token in Part D (D.6)"
-            isFilled
+            label="05 Statement in accordance with Article 6(5), point (d)"
+            fieldId="generalInfo-regulatoryStatement"
+            hint="Applies only to utility tokens. It follows your answer to D.6 in Part D."
+            isFilled={utility === false}
+            labelMode="group"
           >
-            <div className="border-border text-muted-foreground rounded-lg border border-dashed p-4 text-sm">
-              Not applicable
-            </div>
+            {(control) => (
+              <div
+                {...control}
+                className="border-border text-muted-foreground rounded-lg border border-dashed p-4 text-sm"
+              >
+                {utility === false
+                  ? 'Not applicable: reported as "false" because the crypto-asset is not a utility token (D.6).'
+                  : 'Answer D.6 Utility token classification in Part D first.'}
+              </div>
+            )}
           </FormField>
         )}
 
         <BooleanField
-          label="06 Statement about compensation (Article 6(5)(e)(f))"
-          fieldId="compensationStatement"
-          value={generalInfo.compensationStatement}
-          onChange={(value) => handleUpdate('compensationStatement', value)}
+          label="06 Statement in accordance with Article 6(5), points (e) and (f)"
+          fieldId="generalInfo-compensationStatement"
+          value
+          onChange={() => {}}
           required
-          fixedText={COMPENSATION_STATEMENT}
+          fixedText={STATEMENT_06}
         />
       </div>
     </SectionWrapper>

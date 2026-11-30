@@ -2,7 +2,7 @@
 
 import { Fragment } from 'react'
 
-import { Plus, Trash2 } from 'lucide-react'
+import { FlaskConical, Plus, Trash2 } from 'lucide-react'
 
 import {
   BooleanField,
@@ -19,29 +19,82 @@ import {
   SectionWrapper,
   Subsection,
 } from '@/components/form/section-wrapper'
+import {
+  ROW_HEADING_ATTRIBUTE,
+  ROW_HEADING_CLASS,
+  useRowRemovalFocus,
+} from '@/components/form/sections/use-row-removal-focus'
 import { Button } from '@/components/ui/button'
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 import {
+  SCALED_UNIT_LABELS,
   getRepeatableCountKey,
+  getRepeatableItemCount,
   getTokenFieldOptions,
   getTokenFieldStorageKey,
-  getTokenOptionSet,
   getTokenSchema,
 } from '@/lib/token-config'
 import {
+  ENERGY_THRESHOLD_HINT,
+  getRegulatoryFieldWarnings,
   getRegulatoryTokenFieldError,
+  isEnergyThresholdField,
   isRegulatoryTokenFieldRequired,
 } from '@/lib/token-validation'
 import type {
+  RegulatoryTokenType,
   TokenFieldGroup,
   TokenFieldSchema,
   TokenFieldValue,
+  TokenOption,
 } from '@/lib/types/token'
 
-function fieldHint(field: TokenFieldSchema): string | undefined {
+const NUMBER_UNITS: Partial<Record<TokenFieldSchema['type'], string>> = {
+  percent: '%',
+  energy: 'kWh',
+  ghgEmissions: 'tCO2e',
+  mass: 'tonnes',
+  volume: 'm³',
+}
+
+/** Keeps a stored currency selectable even if it is no longer in the list. */
+function currencyOptions(
+  field: TokenFieldSchema,
+  selected: string
+): TokenOption[] {
+  const options = getTokenFieldOptions(field)
+  if (!selected || options.some((option) => option.code === selected)) {
+    return options
+  }
+  return [
+    { code: selected, name: `${selected} (no longer listed)` },
+    ...options,
+  ]
+}
+
+function fieldHint(
+  field: TokenFieldSchema,
+  tokenType: RegulatoryTokenType | 'OTHR',
+  storageKey: string,
+  values: Record<string, TokenFieldValue>
+): string | undefined {
   const details = [field.description]
   if (!field.required && field.requirement) {
     details.push(`Conditional rule: ${field.requirement}`)
+  }
+  if (tokenType !== 'OTHR' && isEnergyThresholdField(tokenType, field.id)) {
+    details.push(ENERGY_THRESHOLD_HINT)
+  }
+  // ESMA warning rules never block completion; the hint says what ESMA
+  // expects, and the export dialog lists the same warnings.
+  if (tokenType !== 'OTHR') {
+    for (const warning of getRegulatoryFieldWarnings(
+      tokenType,
+      storageKey,
+      values
+    )) {
+      details.push(`Warning: ${warning}`)
+    }
   }
   return details.filter(Boolean).join(' ') || undefined
 }
@@ -69,7 +122,7 @@ function RegulatoryField({
 }) {
   const { data, updateVariantField } = useWhitepaper()
   const value = data.variantFields[storageKey]
-  const hint = fieldHint(field)
+  const hint = fieldHint(field, data.tokenType, storageKey, data.variantFields)
   const required =
     data.tokenType === 'OTHR'
       ? field.required
@@ -78,7 +131,7 @@ function RegulatoryField({
           field,
           data.variantFields
         )
-  const error = getRegulatoryTokenFieldError(field, value, data.variantFields)
+  const error = getRegulatoryTokenFieldError(field, value)
   const update = (nextValue: TokenFieldValue) =>
     updateVariantField(storageKey, nextValue)
 
@@ -149,7 +202,7 @@ function RegulatoryField({
     case 'enumerationSet':
       return (
         <MultiSelectField
-          label={field.label.replace(/\s+#1$/, '')}
+          label={field.label}
           fieldId={storageKey}
           value={stringArrayValue(value)}
           onChange={update}
@@ -172,7 +225,10 @@ function RegulatoryField({
           rows={5}
         />
       )
-    case 'monetary':
+    case 'monetary': {
+      const unitKey = `${storageKey}__unit`
+      const unit =
+        stringValue(data.variantFields[unitKey]) || field.defaultUnit || 'EUR'
       return (
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(12rem,0.55fr)]">
           <NumberField
@@ -183,34 +239,26 @@ function RegulatoryField({
             required={required}
             hint={hint}
             error={error}
-            step={0.01}
+            min={0}
             placeholder="Amount"
           />
           <SelectField
             label="Currency"
-            fieldId={`${storageKey}__unit`}
-            value={
-              stringValue(data.variantFields[`${storageKey}__unit`]) || 'EUR'
-            }
-            onChange={(unit) => updateVariantField(`${storageKey}__unit`, unit)}
-            options={getTokenOptionSet('CurrencyCode')}
+            fieldId={unitKey}
+            value={unit}
+            onChange={(nextUnit) => updateVariantField(unitKey, nextUnit)}
+            options={currencyOptions(field, unit)}
           />
         </div>
       )
+    }
     case 'integer':
     case 'decimal':
     case 'percent':
     case 'energy':
     case 'ghgEmissions':
     case 'mass':
-    case 'volume': {
-      const units = {
-        percent: '%',
-        energy: 'kWh',
-        ghgEmissions: 'tCO2e',
-        mass: 'tonnes',
-        volume: 'm³',
-      } as const
+    case 'volume':
       return (
         <NumberField
           label={field.label}
@@ -220,16 +268,14 @@ function RegulatoryField({
           required={required}
           hint={hint}
           error={error}
-          isInteger={field.type === 'integer'}
-          step={field.type === 'integer' ? 1 : 0.0001}
+          integer={field.type === 'integer'}
+          min={0}
+          max={field.type === 'percent' ? 100 : undefined}
           unit={
-            field.type in units
-              ? units[field.type as keyof typeof units]
-              : undefined
+            SCALED_UNIT_LABELS[field.qname]?.input ?? NUMBER_UNITS[field.type]
           }
         />
       )
-    }
     default:
       return (
         <TextField
@@ -238,6 +284,7 @@ function RegulatoryField({
           value={stringValue(value)}
           onChange={update}
           required={required}
+          placeholder={field.placeholder}
           hint={hint}
           error={error}
         />
@@ -273,15 +320,12 @@ function RegulatoryFieldGrid({
 
 function RepeatableGroup({ group }: { group: TokenFieldGroup }) {
   const { data, updateVariantField } = useWhitepaper()
+  const { listRef, addRef, focusAfterRemoval } = useRowRemovalFocus()
   const repeatable = group.repeatable
   if (!repeatable) return null
 
   const countKey = getRepeatableCountKey(repeatable.key)
-  const storedCount = data.variantFields[countKey]
-  const count =
-    typeof storedCount === 'number'
-      ? Math.max(repeatable.minimumItems, storedCount)
-      : repeatable.initialItems
+  const count = getRepeatableItemCount(group, data.variantFields)
 
   const removeItem = (itemIndex: number) => {
     for (let index = itemIndex; index < count - 1; index++) {
@@ -306,18 +350,24 @@ function RepeatableGroup({ group }: { group: TokenFieldGroup }) {
       }
     }
     updateVariantField(countKey, count - 1)
+    // Keep focus in the list instead of dropping it to <body> (WCAG 2.4.3).
+    focusAfterRemoval(itemIndex)
   }
 
   return (
     <Subsection title={group.title || repeatable.itemLabel}>
-      <div className="space-y-4">
+      <div ref={listRef} className="space-y-4">
         {Array.from({ length: count }, (_, itemIndex) => (
           <div
             key={itemIndex}
             className="border-border bg-card rounded-lg border p-4 shadow-sm"
           >
             <div className="mb-4 flex items-center justify-between">
-              <p className="text-foreground text-sm font-medium">
+              <p
+                {...{ [ROW_HEADING_ATTRIBUTE]: '' }}
+                tabIndex={-1}
+                className={`text-foreground text-sm font-medium ${ROW_HEADING_CLASS}`}
+              >
                 {repeatable.itemLabel} #{itemIndex + 1}
               </p>
               {count > repeatable.minimumItems && (
@@ -326,6 +376,7 @@ function RepeatableGroup({ group }: { group: TokenFieldGroup }) {
                   variant="ghost"
                   size="sm"
                   onClick={() => removeItem(itemIndex)}
+                  aria-label={`Remove ${repeatable.itemLabel.toLowerCase()} #${itemIndex + 1}`}
                   className="text-muted-foreground hover:text-destructive"
                 >
                   <Trash2 className="mr-1.5 h-3.5 w-3.5" />
@@ -337,6 +388,7 @@ function RepeatableGroup({ group }: { group: TokenFieldGroup }) {
           </div>
         ))}
         <Button
+          ref={addRef}
           type="button"
           variant="outline"
           size="sm"
@@ -350,12 +402,52 @@ function RepeatableGroup({ group }: { group: TokenFieldGroup }) {
   )
 }
 
+/**
+ * Shown above every ART/EMT draft, including drafts opened from a file or a
+ * deep link that never passed through the template picker.
+ */
+export function RegulatoryBetaNotice({
+  tokenType,
+}: {
+  tokenType: RegulatoryTokenType
+}) {
+  const schema = getTokenSchema(tokenType)
+  if (!schema) return null
+  const headingId = `regulatory-beta-notice-${tokenType.toLowerCase()}`
+  return (
+    <section
+      aria-labelledby={headingId}
+      className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950 shadow-sm dark:border-amber-500/40 dark:bg-amber-950/30 dark:text-amber-100"
+    >
+      <h2
+        id={headingId}
+        className="flex items-center gap-2 text-base font-semibold"
+      >
+        <FlaskConical aria-hidden="true" className="h-4 w-4 shrink-0" />
+        Beta template: {schema.fullName.toLowerCase()} (Table{' '}
+        {schema.tableNumber})
+      </h2>
+      <div className="mt-2 space-y-2 text-sm leading-relaxed">
+        <p>
+          This template is still being validated, so the exported file may
+          contain errors that the form does not catch.
+        </p>
+        <p>
+          Before you file, check the exported file against ESMA&apos;s MiCA
+          taxonomy (version 2025-03-31) and confirm its content and format with
+          your national competent authority.
+        </p>
+      </div>
+    </section>
+  )
+}
+
 export function RegulatoryTokenForm() {
   const { data } = useWhitepaper()
   const schema = getTokenSchema(data.tokenType)
   if (!schema) return null
 
-  return schema.sections.map((section) => (
+  const sections = schema.sections.map((section) => (
     <SectionWrapper key={section.id} sectionId={section.id}>
       {section.groups.map((group, index) => (
         <Fragment key={`${section.id}-${index}`}>
@@ -377,4 +469,11 @@ export function RegulatoryTokenForm() {
       ))}
     </SectionWrapper>
   ))
+
+  return (
+    <>
+      <RegulatoryBetaNotice tokenType={schema.tokenType} />
+      {sections}
+    </>
+  )
 }

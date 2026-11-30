@@ -1,68 +1,64 @@
 'use client'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
+import { bindField } from '@/lib/othr/form-binding'
+import { STATEMENT_07 } from '@/lib/othr/statements'
 
 import { BooleanField, MarkdownField } from '../fields'
 import { SectionWrapper } from '../section-wrapper'
 
-const WARNING_STATEMENT = `Warning
-
-This summary should be read as an introduction to the crypto-asset white paper.
-
-The prospective holder should base any decision to purchase this crypto-asset on the content of the crypto-asset white paper as a whole and not on the summary alone.
-
-The offer to the public of this crypto-asset does not constitute an offer or solicitation to purchase financial instruments and any such offer or solicitation can be made only by means of a prospectus or other offer documents pursuant to the applicable national law.
-
-This crypto-asset white paper does not constitute a prospectus as referred to in Regulation (EU) 2017/1129 of the European Parliament and of the Council or any other offer document pursuant to Union or national law.`
-
 export function SummarySection() {
-  const { data, updateSection } = useWhitepaper()
+  const { data, updateSection, getFieldState } = useWhitepaper()
   const { summary } = data
-
-  const handleUpdate = (field: keyof typeof summary, value: unknown) => {
-    updateSection('summary', { [field]: value })
-  }
+  const isUtility = data.partD.utilityTokenClassification === true
 
   return (
     <SectionWrapper sectionId="summary">
       <div className="space-y-6">
         <BooleanField
-          label="07 Warning (Article 6(7))"
-          fieldId="warningStatement"
-          value={summary.warningStatement}
-          onChange={(value) => handleUpdate('warningStatement', value)}
+          label="07 Warning in accordance with Article 6(7), second subparagraph"
+          fieldId="summary-warningStatement"
+          value
+          onChange={() => {}}
           required
-          fixedText={WARNING_STATEMENT}
+          fixedText={STATEMENT_07}
+          hint="Prescribed text, reproduced exactly as in Implementing Regulation (EU) 2024/2984."
         />
 
         <MarkdownField
-          label="08 Characteristics of the crypto-asset"
-          fieldId="cryptoAssetCharacteristics"
+          {...bindField(getFieldState, 'summary.cryptoAssetCharacteristics')}
           value={summary.cryptoAssetCharacteristics}
           onChange={(value) =>
-            handleUpdate('cryptoAssetCharacteristics', value)
+            updateSection('summary', { cryptoAssetCharacteristics: value })
           }
-          required
+          hint="A brief, clear and non-technical description of the crypto-asset, including the rights and obligations of the purchaser and how they can be exercised or modified."
           placeholder="Describe the key characteristics of the crypto-asset..."
           rows={5}
         />
 
         <MarkdownField
-          label="09 Further information about utility tokens"
-          fieldId="utilityTokenInfo"
+          {...bindField(getFieldState, 'summary.utilityTokenInfo')}
           value={summary.utilityTokenInfo}
-          onChange={(value) => handleUpdate('utilityTokenInfo', value)}
-          placeholder="If applicable, provide further information about utility token features..."
+          onChange={(value) =>
+            updateSection('summary', { utilityTokenInfo: value })
+          }
+          hint={
+            isUtility
+              ? 'Quality and quantity of the goods or services the utility tokens give access to, and restrictions on transferability.'
+              : 'The ITS limits this field to utility tokens (D.6). ESMA’s validation nevertheless expects it in every white paper; if you leave it empty, the export lists a warning.'
+          }
+          placeholder="Information about the goods or services the utility tokens give access to..."
           rows={4}
         />
 
         <MarkdownField
-          label="10 Key information about the offer to the public or admission to trading"
-          fieldId="keyOfferInfo"
+          {...bindField(getFieldState, 'summary.keyOfferInfo')}
           value={summary.keyOfferInfo}
-          onChange={(value) => handleUpdate('keyOfferInfo', value)}
-          required
-          placeholder="Summarize key information about the public offer or admission to trading..."
+          onChange={(value) =>
+            updateSection('summary', { keyOfferInfo: value })
+          }
+          hint="A brief, non-technical description of the offer or the admission to trading: amount, subscription goals, issue price, fees, number of crypto-assets, prospective holders, phases, the CASP placing the crypto-assets and the trading platform, where applicable."
+          placeholder="Summarise the key information about the offer or admission to trading..."
           rows={4}
         />
       </div>

@@ -1,11 +1,22 @@
 'use client'
 
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
+import { CURRENCY_OPTIONS } from '@/lib/othr/currencies'
 import {
-  CURRENCIES,
+  type FieldStateReader,
+  appliesField,
+  bindField,
+  withRecommendation,
+} from '@/lib/othr/form-binding'
+import { STATEMENT_E15 } from '@/lib/othr/statements'
+import {
   PLACEMENT_FORMS,
   PUBLIC_OFFERING_TYPES,
+  type PartE,
+  type PlacementForm,
+  type PublicOfferingType,
   TARGETED_HOLDERS,
+  type TargetedHolders,
 } from '@/lib/types/whitepaper'
 
 import {
@@ -15,545 +26,559 @@ import {
   MarkdownField,
   NumberField,
   SelectField,
-  TextBlockField,
   TextField,
 } from '../fields'
 import { FieldGrid, SectionWrapper, Subsection } from '../section-wrapper'
+import { PartNotUsedNotice } from './part-a-section'
+
+type NumberKey = {
+  [K in keyof PartE]: PartE[K] extends number | null ? K : never
+}[keyof PartE]
+type StringKey = {
+  [K in keyof PartE]: PartE[K] extends string ? K : never
+}[keyof PartE]
+
+/** E.3, E.4, E.5, E.10: amount in currency, or amount in units with a DTI. */
+function AmountGroup({
+  title,
+  hint,
+  partE,
+  keys,
+  getFieldState,
+  onChange,
+}: {
+  title: string
+  hint: string
+  partE: PartE
+  keys: {
+    amount: NumberKey
+    currency: StringKey
+    units: NumberKey
+    dti: StringKey
+  }
+  getFieldState: FieldStateReader
+  onChange: (payload: Partial<PartE>) => void
+}) {
+  const amount = bindField(
+    getFieldState,
+    `partE.${keys.amount}`,
+    'Amount in an official currency'
+  )
+  return (
+    <Subsection title={title}>
+      <p className="text-muted-foreground text-sm">{hint}</p>
+      <FieldGrid columns={2}>
+        <NumberField
+          {...amount}
+          value={partE[keys.amount]}
+          onChange={(value) => onChange({ [keys.amount]: value })}
+          hint={withRecommendation(getFieldState, `partE.${keys.amount}`)}
+          maxFractionDigits={3}
+          placeholder="Amount"
+        />
+        <SelectField
+          label="Currency"
+          fieldId={`partE-${keys.currency}`}
+          value={partE[keys.currency]}
+          onChange={(value) => onChange({ [keys.currency]: value })}
+          options={CURRENCY_OPTIONS}
+          required={partE[keys.amount] !== null}
+          placeholder="Select currency"
+          clearable
+        />
+      </FieldGrid>
+      <FieldGrid columns={2}>
+        <NumberField
+          {...bindField(
+            getFieldState,
+            `partE.${keys.units}`,
+            'Amount in units of another crypto-asset'
+          )}
+          value={partE[keys.units]}
+          onChange={(value) => onChange({ [keys.units]: value })}
+          placeholder="Number of units"
+        />
+        <TextField
+          {...bindField(
+            getFieldState,
+            `partE.${keys.dti}`,
+            'Digital token identifier of that crypto-asset'
+          )}
+          value={partE[keys.dti]}
+          onChange={(value) => onChange({ [keys.dti]: value })}
+          placeholder="9-character DTI"
+          hint="ISO 24165 DTI. Units and DTI are reported together."
+        />
+      </FieldGrid>
+    </Subsection>
+  )
+}
 
 export function PartESection() {
-  const { data, updateSection } = useWhitepaper()
+  const { data, updateSection, getFieldState } = useWhitepaper()
   const { partE } = data
+  const field = (key: string, label?: string) =>
+    bindField(getFieldState, key, label)
+  const update = (payload: Partial<PartE>) => updateSection('partE', payload)
+  const recommended = (key: string, hint?: string) =>
+    withRecommendation(getFieldState, key, hint)
 
-  const handleUpdate = (field: keyof typeof partE, value: unknown) => {
-    updateSection('partE', { [field]: value })
-  }
+  const isOffer = appliesField(getFieldState, 'partE.issuePrice')
+  const hasType = partE.publicOfferingType !== ''
 
   return (
     <SectionWrapper sectionId="partE">
       <div className="space-y-8">
         <SelectField
-          label="E.1 Public offering or admission to trading"
-          fieldId="partE-offeringType"
+          {...field('partE.publicOfferingType')}
           value={partE.publicOfferingType}
-          onChange={(value) => handleUpdate('publicOfferingType', value)}
+          onChange={(value) =>
+            update({ publicOfferingType: value as PublicOfferingType | '' })
+          }
           options={PUBLIC_OFFERING_TYPES}
-          required
-          placeholder="Select type"
+          placeholder="Select offer to the public or admission to trading"
+          hint="The ITS allows one value. For an offer to the public that also seeks admission to trading, choose 'Offer to the public', answer G.9 with 'sought' and describe the trading platform in E.33 to E.36."
         />
 
         <MarkdownField
-          label="E.2 Reasons for public offer or admission to trading"
-          fieldId="partE-reasons"
+          {...field('partE.reasonsForOffer')}
           value={partE.reasonsForOffer}
-          onChange={(value) => handleUpdate('reasonsForOffer', value)}
-          required
-          placeholder="Explain the reasons for the public offer or seeking admission to trading..."
+          onChange={(value) => update({ reasonsForOffer: value })}
+          hint="Including the planned use of the funds or other crypto-assets collected."
+          placeholder="Explain the reasons for the offer or for seeking admission to trading..."
           rows={4}
         />
 
-        {/* Fundraising target */}
-        <Subsection title="E.3 Fundraising target">
-          <FieldGrid columns={2}>
-            <NumberField
-              label="Target expressed in currency"
-              fieldId="partE-targetCurrency"
-              value={partE.fundraisingTargetCurrency}
-              onChange={(value) =>
-                handleUpdate('fundraisingTargetCurrency', value)
-              }
-              placeholder="Amount"
-            />
-            <SelectField
-              label="Currency"
-              fieldId="partE-targetCurrencyCode"
-              value={partE.fundraisingTargetCurrencyCode}
-              onChange={(value) =>
-                handleUpdate('fundraisingTargetCurrencyCode', value)
-              }
-              options={CURRENCIES}
-            />
-          </FieldGrid>
-          <FieldGrid columns={2}>
-            <NumberField
-              label="Target expressed in units"
-              fieldId="partE-targetUnits"
-              value={partE.fundraisingTargetUnits}
-              onChange={(value) =>
-                handleUpdate('fundraisingTargetUnits', value)
-              }
-              placeholder="Number of units"
-            />
-            <TextField
-              label="Target expressed in digital token identifier"
-              fieldId="partE-targetTokenId"
-              value={partE.fundraisingTargetTokenId}
-              onChange={(value) =>
-                handleUpdate('fundraisingTargetTokenId', value)
-              }
-              placeholder="Token identifier"
-            />
-          </FieldGrid>
-        </Subsection>
+        {!hasType && (
+          <PartNotUsedNotice>
+            Choose E.1 to show the fields for an offer to the public or for an
+            admission to trading.
+          </PartNotUsedNotice>
+        )}
 
-        {/* Minimum subscription */}
-        <Subsection title="E.4 Minimum subscription goals">
-          <FieldGrid columns={2}>
-            <NumberField
-              label="Goals expressed in currency"
-              fieldId="partE-minCurrency"
-              value={partE.minSubscriptionCurrency}
-              onChange={(value) =>
-                handleUpdate('minSubscriptionCurrency', value)
+        {isOffer && (
+          <>
+            <AmountGroup
+              title="E.3 Fundraising target"
+              hint={
+                recommended(
+                  'partE.fundraisingTargetCurrency',
+                  'Where applicable, the amount the offer intends to raise.'
+                ) ?? ''
               }
-              placeholder="Amount"
+              partE={partE}
+              keys={{
+                amount: 'fundraisingTargetCurrency',
+                currency: 'fundraisingTargetCurrencyCode',
+                units: 'fundraisingTargetUnits',
+                dti: 'fundraisingTargetTokenId',
+              }}
+              getFieldState={getFieldState}
+              onChange={update}
             />
-            <SelectField
-              label="Currency"
-              fieldId="partE-minCurrencyCode"
-              value={partE.minSubscriptionCurrencyCode}
-              onChange={(value) =>
-                handleUpdate('minSubscriptionCurrencyCode', value)
-              }
-              options={CURRENCIES}
+            <AmountGroup
+              title="E.4 Minimum subscription goals"
+              hint="Where applicable, the minimum target subscription goal."
+              partE={partE}
+              keys={{
+                amount: 'minSubscriptionCurrency',
+                currency: 'minSubscriptionCurrencyCode',
+                units: 'minSubscriptionUnits',
+                dti: 'minSubscriptionTokenId',
+              }}
+              getFieldState={getFieldState}
+              onChange={update}
             />
-          </FieldGrid>
-          <FieldGrid columns={2}>
-            <NumberField
-              label="Goals expressed in units"
-              fieldId="partE-minUnits"
-              value={partE.minSubscriptionUnits}
-              onChange={(value) => handleUpdate('minSubscriptionUnits', value)}
-              placeholder="Number of units"
+            <AmountGroup
+              title="E.5 Maximum subscription goals"
+              hint="Where applicable, any maximum target subscription goal."
+              partE={partE}
+              keys={{
+                amount: 'maxSubscriptionCurrency',
+                currency: 'maxSubscriptionCurrencyCode',
+                units: 'maxSubscriptionUnits',
+                dti: 'maxSubscriptionTokenId',
+              }}
+              getFieldState={getFieldState}
+              onChange={update}
             />
-            <TextField
-              label="Goals expressed in digital token identifier"
-              fieldId="partE-minTokenId"
-              value={partE.minSubscriptionTokenId}
-              onChange={(value) =>
-                handleUpdate('minSubscriptionTokenId', value)
-              }
-              placeholder="Token identifier"
-            />
-          </FieldGrid>
-        </Subsection>
 
-        {/* Maximum subscription */}
-        <Subsection title="E.5 Maximum subscription goals">
-          <FieldGrid columns={2}>
-            <NumberField
-              label="Goals expressed in currency"
-              fieldId="partE-maxCurrency"
-              value={partE.maxSubscriptionCurrency}
+            <BooleanField
+              {...field('partE.oversubscriptionAcceptance')}
+              value={partE.oversubscriptionAcceptance}
               onChange={(value) =>
-                handleUpdate('maxSubscriptionCurrency', value)
+                update({ oversubscriptionAcceptance: value })
               }
-              placeholder="Amount"
+              hint={recommended(
+                'partE.oversubscriptionAcceptance',
+                'Whether oversubscriptions are accepted.'
+              )}
             />
-            <SelectField
-              label="Currency"
-              fieldId="partE-maxCurrencyCode"
-              value={partE.maxSubscriptionCurrencyCode}
-              onChange={(value) =>
-                handleUpdate('maxSubscriptionCurrencyCode', value)
-              }
-              options={CURRENCIES}
-            />
-          </FieldGrid>
-          <FieldGrid columns={2}>
-            <NumberField
-              label="Goals expressed in units"
-              fieldId="partE-maxUnits"
-              value={partE.maxSubscriptionUnits}
-              onChange={(value) => handleUpdate('maxSubscriptionUnits', value)}
-              placeholder="Number of units"
-            />
-            <TextField
-              label="Goals expressed in digital token identifier"
-              fieldId="partE-maxTokenId"
-              value={partE.maxSubscriptionTokenId}
-              onChange={(value) =>
-                handleUpdate('maxSubscriptionTokenId', value)
-              }
-              placeholder="Token identifier"
-            />
-          </FieldGrid>
-        </Subsection>
+            {appliesField(
+              getFieldState,
+              'partE.oversubscriptionAllocation'
+            ) && (
+              <MarkdownField
+                {...field('partE.oversubscriptionAllocation')}
+                value={partE.oversubscriptionAllocation}
+                onChange={(value) =>
+                  update({ oversubscriptionAllocation: value })
+                }
+                placeholder="Describe how oversubscriptions are allocated..."
+                rows={3}
+              />
+            )}
 
-        {/* Oversubscription */}
-        <FieldGrid columns={2}>
-          <BooleanField
-            label="E.6 Oversubscription acceptance"
-            fieldId="partE-oversubscription"
-            value={partE.oversubscriptionAcceptance}
-            onChange={(value) =>
-              handleUpdate('oversubscriptionAcceptance', value)
-            }
-            hint="Will oversubscription be accepted?"
-          />
-          <TextField
-            label="E.7 Oversubscription allocation"
-            fieldId="partE-oversubscriptionAllocation"
-            value={partE.oversubscriptionAllocation}
-            onChange={(value) =>
-              handleUpdate('oversubscriptionAllocation', value)
-            }
-            placeholder="Describe allocation method"
-          />
-        </FieldGrid>
+            <Subsection title="E.8 and E.9 Issue price">
+              <FieldGrid columns={3}>
+                <NumberField
+                  {...field('partE.issuePrice')}
+                  value={partE.issuePrice}
+                  onChange={(value) => update({ issuePrice: value })}
+                  maxFractionDigits={3}
+                  placeholder="Price"
+                />
+                <SelectField
+                  {...field(
+                    'partE.issuePriceCurrency',
+                    'E.9 Official currency'
+                  )}
+                  value={partE.issuePriceCurrency}
+                  onChange={(value) => update({ issuePriceCurrency: value })}
+                  options={CURRENCY_OPTIONS}
+                  placeholder="Select currency"
+                  clearable
+                />
+                <TextField
+                  {...field(
+                    'partE.issuePriceOtherToken',
+                    'E.9 or other crypto-asset (DTI)'
+                  )}
+                  value={partE.issuePriceOtherToken}
+                  onChange={(value) => update({ issuePriceOtherToken: value })}
+                  placeholder="9-character DTI"
+                  hint="When the price is set in another crypto-asset instead of a currency."
+                />
+              </FieldGrid>
+            </Subsection>
 
-        {/* Issue price */}
-        <Subsection title="Issue price details">
-          <FieldGrid columns={3}>
-            <NumberField
-              label="E.8 Issue price"
-              fieldId="partE-issuePrice"
-              value={partE.issuePrice}
-              onChange={(value) => handleUpdate('issuePrice', value)}
-              required
-              placeholder="Price"
+            <AmountGroup
+              title="E.10 Subscription fee"
+              hint={
+                recommended(
+                  'partE.subscriptionFeeCurrency',
+                  'Any applicable subscription fee.'
+                ) ?? ''
+              }
+              partE={partE}
+              keys={{
+                amount: 'subscriptionFeeCurrency',
+                currency: 'subscriptionFeeCurrencyCode',
+                units: 'subscriptionFeeUnits',
+                dti: 'subscriptionFeeTokenId',
+              }}
+              getFieldState={getFieldState}
+              onChange={update}
             />
-            <SelectField
-              label="E.9 Currency"
-              fieldId="partE-issuePriceCurrency"
-              value={partE.issuePriceCurrency}
-              onChange={(value) => handleUpdate('issuePriceCurrency', value)}
-              options={CURRENCIES}
-              required
-            />
-            <TextField
-              label="E.9 Other tokens"
-              fieldId="partE-issuePriceToken"
-              value={partE.issuePriceOtherToken}
-              onChange={(value) => handleUpdate('issuePriceOtherToken', value)}
-              placeholder="Token identifier"
-            />
-          </FieldGrid>
-        </Subsection>
 
-        {/* Subscription fee */}
-        <Subsection title="E.10 Subscription fee">
-          <FieldGrid columns={2}>
-            <NumberField
-              label="Fee expressed in currency"
-              fieldId="partE-feeCurrency"
-              value={partE.subscriptionFeeCurrency}
-              onChange={(value) =>
-                handleUpdate('subscriptionFeeCurrency', value)
-              }
-              placeholder="Amount"
+            <MarkdownField
+              {...field('partE.priceMethod')}
+              value={partE.priceMethod}
+              onChange={(value) => update({ priceMethod: value })}
+              placeholder="Explain how the offer price is determined..."
+              rows={3}
             />
-            <SelectField
-              label="Currency"
-              fieldId="partE-feeCurrencyCode"
-              value={partE.subscriptionFeeCurrencyCode}
-              onChange={(value) =>
-                handleUpdate('subscriptionFeeCurrencyCode', value)
-              }
-              options={CURRENCIES}
-            />
-          </FieldGrid>
-          <FieldGrid columns={2}>
-            <NumberField
-              label="Fee expressed in units"
-              fieldId="partE-feeUnits"
-              value={partE.subscriptionFeeUnits}
-              onChange={(value) => handleUpdate('subscriptionFeeUnits', value)}
-              placeholder="Number of units"
-            />
-            <TextField
-              label="Fee expressed in digital token identifier"
-              fieldId="partE-feeTokenId"
-              value={partE.subscriptionFeeTokenId}
-              onChange={(value) =>
-                handleUpdate('subscriptionFeeTokenId', value)
-              }
-              placeholder="Token identifier"
-            />
-          </FieldGrid>
-        </Subsection>
-
-        <MarkdownField
-          label="E.11 Offer price determination method"
-          fieldId="partE-priceMethod"
-          value={partE.priceMethod}
-          onChange={(value) => handleUpdate('priceMethod', value)}
-          required
-          placeholder="Describe how the offer price is determined"
-          rows={4}
-        />
+          </>
+        )}
 
         <NumberField
-          label="E.12 Total number of offered or traded other tokens"
-          fieldId="partE-totalTokens"
+          {...field('partE.totalOfferedTokens')}
           value={partE.totalOfferedTokens}
-          onChange={(value) => handleUpdate('totalOfferedTokens', value)}
-          required
-          isInteger
-          placeholder="Total number of tokens"
+          onChange={(value) => update({ totalOfferedTokens: value })}
+          integer
+          hint="Where applicable, the total number of crypto-assets to be offered or admitted to trading."
+          placeholder="Number of crypto-assets"
         />
 
         <FieldGrid columns={2}>
           <SelectField
-            label="E.13 Targeted holders"
-            fieldId="partE-targetedHolders"
+            {...field('partE.targetedHolders')}
             value={partE.targetedHolders}
-            onChange={(value) => handleUpdate('targetedHolders', value)}
+            onChange={(value) =>
+              update({ targetedHolders: value as TargetedHolders | '' })
+            }
             options={TARGETED_HOLDERS}
-            required
-            placeholder="Select target audience"
+            placeholder="Select targeted holders"
+            clearable
           />
-          <TextField
-            label="E.14 Holder restrictions"
-            fieldId="partE-holderRestrictions"
+          <MarkdownField
+            {...field('partE.holderRestrictions')}
             value={partE.holderRestrictions}
-            onChange={(value) => handleUpdate('holderRestrictions', value)}
-            placeholder="Any restrictions on holders"
-          />
-        </FieldGrid>
-
-        <BooleanField
-          label="E.15 Reimbursement notice"
-          fieldId="partE-reimbursementNotice"
-          value={partE.reimbursementNotice}
-          onChange={(value) => handleUpdate('reimbursementNotice', value)}
-          required
-        />
-
-        <FieldGrid columns={2}>
-          <TextBlockField
-            label="E.16 Refund mechanism"
-            fieldId="partE-refundMechanism"
-            value={partE.refundMechanism}
-            onChange={(value) => handleUpdate('refundMechanism', value)}
-            placeholder="Describe the refund mechanism..."
+            onChange={(value) => update({ holderRestrictions: value })}
+            hint="Any restriction on the type of holders."
+            placeholder="Describe restrictions on holders..."
             rows={3}
           />
-          <TextField
-            label="E.17 Refund timeline"
-            fieldId="partE-refundTimeline"
-            value={partE.refundTimeline}
-            onChange={(value) => handleUpdate('refundTimeline', value)}
-            placeholder="Timeline for refunds"
-          />
         </FieldGrid>
 
-        <MarkdownField
-          label="E.18 Offer phases"
-          fieldId="partE-offerPhases"
-          value={partE.offerPhases}
-          onChange={(value) => handleUpdate('offerPhases', value)}
-          placeholder="Describe the phases of the offer..."
-          rows={3}
-        />
-
-        <MarkdownField
-          label="E.19 Early purchase discount"
-          fieldId="partE-earlyDiscount"
-          value={partE.earlyPurchaseDiscount}
-          onChange={(value) => handleUpdate('earlyPurchaseDiscount', value)}
-          placeholder="Describe any early purchase discounts..."
-          rows={2}
-        />
-
-        <BooleanField
-          label="E.20 Time-limited offer"
-          fieldId="partE-timeLimited"
-          value={partE.timeLimitedOffer}
-          onChange={(value) => handleUpdate('timeLimitedOffer', value)}
-          required
-          hint="Is the offer time-limited?"
-        />
-
-        {partE.timeLimitedOffer && (
-          <FieldGrid columns={2}>
-            <DateField
-              label="E.21 Subscription period beginning"
-              fieldId="partE-subStart"
-              value={partE.subscriptionPeriodStart}
-              onChange={(value) =>
-                handleUpdate('subscriptionPeriodStart', value)
-              }
+        {isOffer && (
+          <>
+            <BooleanField
+              label="E.15 Reimbursement notice"
+              fieldId="partE-reimbursementNotice"
+              value
+              onChange={() => {}}
               required
+              fixedText={STATEMENT_E15}
+              hint="Prescribed text, included for every offer to the public."
             />
-            <DateField
-              label="E.22 Subscription period end"
-              fieldId="partE-subEnd"
-              value={partE.subscriptionPeriodEnd}
-              onChange={(value) => handleUpdate('subscriptionPeriodEnd', value)}
-              required
+
+            <FieldGrid columns={2}>
+              <MarkdownField
+                {...field('partE.refundMechanism')}
+                value={partE.refundMechanism}
+                onChange={(value) => update({ refundMechanism: value })}
+                placeholder="Describe the refund mechanism..."
+                rows={3}
+              />
+              <MarkdownField
+                {...field('partE.refundTimeline')}
+                value={partE.refundTimeline}
+                onChange={(value) => update({ refundTimeline: value })}
+                hint="When the refunds are expected to be completed."
+                placeholder="Expected refund timeline..."
+                rows={3}
+              />
+            </FieldGrid>
+
+            <MarkdownField
+              {...field('partE.offerPhases')}
+              value={partE.offerPhases}
+              onChange={(value) => update({ offerPhases: value })}
+              hint={recommended('partE.offerPhases')}
+              placeholder="Describe the phases of the offer..."
+              rows={3}
             />
-          </FieldGrid>
+
+            <MarkdownField
+              {...field('partE.earlyPurchaseDiscount')}
+              value={partE.earlyPurchaseDiscount}
+              onChange={(value) => update({ earlyPurchaseDiscount: value })}
+              hint={recommended(
+                'partE.earlyPurchaseDiscount',
+                'Discounted prices for early purchasers, why prices differ and the impact on other investors.'
+              )}
+              placeholder="Describe any early purchase discounts..."
+              rows={3}
+            />
+
+            <BooleanField
+              {...field('partE.timeLimitedOffer')}
+              value={partE.timeLimitedOffer}
+              onChange={(value) => update({ timeLimitedOffer: value })}
+              hint={recommended(
+                'partE.timeLimitedOffer',
+                'Whether the offer is time-limited.'
+              )}
+            />
+            {appliesField(getFieldState, 'partE.subscriptionPeriodStart') && (
+              <FieldGrid columns={2}>
+                <DateField
+                  {...field('partE.subscriptionPeriodStart')}
+                  value={partE.subscriptionPeriodStart}
+                  onChange={(value) =>
+                    update({ subscriptionPeriodStart: value })
+                  }
+                  hint={recommended('partE.subscriptionPeriodStart')}
+                />
+                <DateField
+                  {...field('partE.subscriptionPeriodEnd')}
+                  value={partE.subscriptionPeriodEnd}
+                  onChange={(value) => update({ subscriptionPeriodEnd: value })}
+                  min={partE.subscriptionPeriodStart || undefined}
+                  hint={recommended(
+                    'partE.subscriptionPeriodEnd',
+                    'Must be after the beginning (E.21).'
+                  )}
+                />
+              </FieldGrid>
+            )}
+
+            <MarkdownField
+              {...field('partE.safeguardingArrangements')}
+              value={partE.safeguardingArrangements}
+              onChange={(value) => update({ safeguardingArrangements: value })}
+              hint={recommended(
+                'partE.safeguardingArrangements',
+                'Arrangements to safeguard funds or crypto-assets (Article 10 of Regulation (EU) 2023/1114) during a time-limited offer or the withdrawal period.'
+              )}
+              placeholder="Describe the safeguarding arrangements..."
+              rows={3}
+            />
+
+            <FieldGrid columns={2}>
+              <MarkdownField
+                {...field('partE.paymentMethods')}
+                value={partE.paymentMethods}
+                onChange={(value) => update({ paymentMethods: value })}
+                placeholder="Accepted payment methods..."
+                rows={3}
+              />
+              <MarkdownField
+                {...field('partE.reimbursementMethods')}
+                value={partE.reimbursementMethods}
+                onChange={(value) => update({ reimbursementMethods: value })}
+                hint="How value is transferred to purchasers entitled to reimbursement."
+                placeholder="Reimbursement methods..."
+                rows={3}
+              />
+            </FieldGrid>
+
+            <MarkdownField
+              {...field('partE.rightOfWithdrawal')}
+              value={partE.rightOfWithdrawal}
+              onChange={(value) => update({ rightOfWithdrawal: value })}
+              hint={recommended(
+                'partE.rightOfWithdrawal',
+                'The right of withdrawal under Article 13 of Regulation (EU) 2023/1114.'
+              )}
+              placeholder="Describe the right of withdrawal..."
+              rows={3}
+            />
+
+            <FieldGrid columns={2}>
+              <MarkdownField
+                {...field('partE.transferOfTokens')}
+                value={partE.transferOfTokens}
+                onChange={(value) => update({ transferOfTokens: value })}
+                placeholder="How purchased crypto-assets are transferred to holders..."
+                rows={3}
+              />
+              <TextField
+                {...field('partE.transferSchedule')}
+                value={partE.transferSchedule}
+                onChange={(value) => update({ transferSchedule: value })}
+                placeholder="e.g. 2027-03-31"
+                hint="The ITS asks for a date (YYYY-MM-DD); the taxonomy accepts text, so you may describe the schedule."
+              />
+            </FieldGrid>
+
+            <MarkdownField
+              {...field('partE.purchaserRequirements')}
+              value={partE.purchaserRequirements}
+              onChange={(value) => update({ purchaserRequirements: value })}
+              placeholder="Technical requirements for purchasers to hold the crypto-assets..."
+              rows={3}
+            />
+
+            <Subsection title="Crypto-asset service provider placing the crypto-assets">
+              <FieldGrid columns={2}>
+                <TextField
+                  {...field('partE.caspName')}
+                  value={partE.caspName}
+                  onChange={(value) => update({ caspName: value })}
+                  placeholder="Name of the CASP"
+                />
+                <LEIField
+                  {...field('partE.caspIdentifier')}
+                  value={partE.caspIdentifier}
+                  onChange={(value) => update({ caspIdentifier: value })}
+                  hint="LEI of the CASP in charge of placing the crypto-assets."
+                />
+              </FieldGrid>
+              <SelectField
+                {...field('partE.placementForm')}
+                value={partE.placementForm}
+                onChange={(value) =>
+                  update({ placementForm: value as PlacementForm | '' })
+                }
+                options={PLACEMENT_FORMS}
+                placeholder="Select placement form"
+                clearable
+              />
+            </Subsection>
+          </>
+        )}
+
+        {hasType && (
+          <Subsection title="Trading platforms">
+            <p className="text-muted-foreground text-sm">
+              Required for an admission to trading; optional for an offer to the
+              public that also seeks admission to trading.
+            </p>
+            <FieldGrid columns={2}>
+              <TextField
+                {...field('partE.tradingPlatformName')}
+                value={partE.tradingPlatformName}
+                onChange={(value) => update({ tradingPlatformName: value })}
+                placeholder="Trading platform name"
+              />
+              <TextField
+                {...field('partE.tradingPlatformMIC')}
+                value={partE.tradingPlatformMIC}
+                onChange={(value) => update({ tradingPlatformMIC: value })}
+                placeholder="e.g. XEXA"
+                hint="Segment MIC (ISO 10383), 4 letters or digits."
+              />
+            </FieldGrid>
+            <MarkdownField
+              {...field('partE.tradingPlatformAccess')}
+              value={partE.tradingPlatformAccess}
+              onChange={(value) => update({ tradingPlatformAccess: value })}
+              hint={recommended(
+                'partE.tradingPlatformAccess',
+                'How investors can access the trading platforms.'
+              )}
+              placeholder="How investors can access the platform..."
+              rows={3}
+            />
+            <MarkdownField
+              {...field('partE.involvedCosts')}
+              value={partE.involvedCosts}
+              onChange={(value) => update({ involvedCosts: value })}
+              hint={recommended(
+                'partE.involvedCosts',
+                'Costs for investors to access the trading platforms.'
+              )}
+              placeholder="Costs involved in accessing the platform..."
+              rows={3}
+            />
+          </Subsection>
         )}
 
         <MarkdownField
-          label="E.23 Safeguarding arrangements for offered funds or other tokens"
-          fieldId="partE-safeguarding"
-          value={partE.safeguardingArrangements}
-          onChange={(value) => handleUpdate('safeguardingArrangements', value)}
-          required
-          placeholder="Describe safeguarding arrangements..."
+          {...field('partE.offerExpenses')}
+          value={partE.offerExpenses}
+          onChange={(value) => update({ offerExpenses: value })}
+          hint="Expenses related to the offer, in an official currency or other crypto-assets; use a table for several types."
+          placeholder="Describe the offer expenses..."
           rows={3}
         />
 
         <MarkdownField
-          label="E.24 Payment methods for other token purchase"
-          fieldId="partE-paymentMethods"
-          value={partE.paymentMethods}
-          onChange={(value) => handleUpdate('paymentMethods', value)}
-          required
-          placeholder="Describe accepted payment methods..."
-          rows={3}
-        />
-
-        <MarkdownField
-          label="E.25 Value transfer methods for reimbursement"
-          fieldId="partE-reimbursementMethods"
-          value={partE.reimbursementMethods}
-          onChange={(value) => handleUpdate('reimbursementMethods', value)}
-          placeholder="Describe value transfer methods..."
-          rows={3}
-        />
-
-        <MarkdownField
-          label="E.26 Right of withdrawal"
-          fieldId="partE-withdrawal"
-          value={partE.rightOfWithdrawal}
-          onChange={(value) => handleUpdate('rightOfWithdrawal', value)}
-          required
-          placeholder="Describe the right of withdrawal..."
+          {...field('partE.conflictsOfInterest')}
+          value={partE.conflictsOfInterest}
+          onChange={(value) => update({ conflictsOfInterest: value })}
+          hint="Potential conflicts of interest of the persons involved in the offer or admission to trading."
+          placeholder="Describe potential conflicts of interest..."
           rows={3}
         />
 
         <FieldGrid columns={2}>
-          <TextBlockField
-            label="E.27 Transfer of purchased other tokens"
-            fieldId="partE-transfer"
-            value={partE.transferOfTokens}
-            onChange={(value) => handleUpdate('transferOfTokens', value)}
-            required
-            placeholder="Describe the token transfer process..."
+          <MarkdownField
+            {...field('partE.applicableLaw')}
+            value={partE.applicableLaw}
+            onChange={(value) => update({ applicableLaw: value })}
+            hint="The law applicable to the offer to the public."
+            placeholder="Applicable law..."
             rows={3}
           />
-          <TextField
-            label="E.28 Transfer time schedule"
-            fieldId="partE-transferSchedule"
-            value={partE.transferSchedule}
-            onChange={(value) => handleUpdate('transferSchedule', value)}
-            placeholder="Timeline for token transfer"
-          />
-        </FieldGrid>
-
-        <TextBlockField
-          label="E.29 Purchaser's technical requirements"
-          fieldId="partE-techRequirements"
-          value={partE.purchaserRequirements}
-          onChange={(value) => handleUpdate('purchaserRequirements', value)}
-          placeholder="Describe technical requirements for purchasers..."
-          rows={3}
-        />
-
-        {/* CASP details */}
-        <Subsection title="Other token services provider characteristics">
-          <FieldGrid columns={2}>
-            <TextField
-              label="E.30 Other token service provider (CASP) name"
-              fieldId="partE-caspName"
-              value={partE.caspName}
-              onChange={(value) => handleUpdate('caspName', value)}
-              placeholder="Name of the CASP"
-            />
-            <LEIField
-              label="E.31 CASP identifier"
-              fieldId="partE-caspId"
-              value={partE.caspIdentifier}
-              onChange={(value) => handleUpdate('caspIdentifier', value)}
-            />
-          </FieldGrid>
-          <SelectField
-            label="E.32 Placement form"
-            fieldId="partE-placementForm"
-            value={partE.placementForm}
-            onChange={(value) => handleUpdate('placementForm', value)}
-            options={PLACEMENT_FORMS}
-            placeholder="Select placement form"
-          />
-        </Subsection>
-
-        {/* Trading platform */}
-        <Subsection title="Trading platforms characteristics">
-          <FieldGrid columns={2}>
-            <TextField
-              label="E.33 Trading platforms name"
-              fieldId="partE-platformName"
-              value={partE.tradingPlatformName}
-              onChange={(value) => handleUpdate('tradingPlatformName', value)}
-              placeholder="Name of trading platform"
-            />
-            <TextField
-              label="E.34 Trading platforms market identifier code (MIC)"
-              fieldId="partE-platformMIC"
-              value={partE.tradingPlatformMIC}
-              onChange={(value) => handleUpdate('tradingPlatformMIC', value)}
-              placeholder="4-letter MIC code"
-              maxLength={4}
-            />
-          </FieldGrid>
-          <TextField
-            label="E.35 Trading platforms access"
-            fieldId="partE-platformAccess"
-            value={partE.tradingPlatformAccess}
-            onChange={(value) => handleUpdate('tradingPlatformAccess', value)}
-            placeholder="Describe how to access the trading platform"
-          />
-        </Subsection>
-
-        <MarkdownField
-          label="E.36 Involved costs"
-          fieldId="partE-costs"
-          value={partE.involvedCosts}
-          onChange={(value) => handleUpdate('involvedCosts', value)}
-          required
-          placeholder="Describe all costs involved..."
-          rows={3}
-        />
-
-        <MarkdownField
-          label="E.37 Offer expenses"
-          fieldId="partE-expenses"
-          value={partE.offerExpenses}
-          onChange={(value) => handleUpdate('offerExpenses', value)}
-          placeholder="Describe offer-related expenses..."
-          rows={3}
-        />
-
-        <MarkdownField
-          label="E.38 Conflicts of interest"
-          fieldId="partE-conflicts"
-          value={partE.conflictsOfInterest}
-          onChange={(value) => handleUpdate('conflictsOfInterest', value)}
-          required
-          placeholder="Disclose any conflicts of interest..."
-          rows={3}
-        />
-
-        <FieldGrid columns={2}>
-          <TextBlockField
-            label="E.39 Applicable law"
-            fieldId="partE-law"
-            value={partE.applicableLaw}
-            onChange={(value) => handleUpdate('applicableLaw', value)}
-            required
-            placeholder="Applicable law governing the offer"
-            rows={2}
-          />
-          <TextBlockField
-            label="E.40 Competent court"
-            fieldId="partE-court"
+          <MarkdownField
+            {...field('partE.competentCourt')}
             value={partE.competentCourt}
-            onChange={(value) => handleUpdate('competentCourt', value)}
-            required
-            placeholder="Competent court for disputes"
-            rows={2}
+            onChange={(value) => update({ competentCourt: value })}
+            placeholder="Competent court..."
+            rows={3}
           />
         </FieldGrid>
       </div>
