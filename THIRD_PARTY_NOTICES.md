@@ -104,7 +104,7 @@ redistributing it.
 
 ## Partner logos
 
-The logos in `public/partners/` (LAWSIDE, CERHA HEMPEL, LEXR, Storm Partners
-and Lexify) are trademarks of their respective owners. They are shown on the
+The logos in `public/partners/` (LAWSIDE, CERHA HEMPEL, LEXR, Storm Partners,
+Lexify and MiCA Crypto Alliance) are trademarks of their respective owners. They are shown on the
 landing page to link to those firms and are not covered by this repository's
 licence. Remove or replace them if you run your own instance.
