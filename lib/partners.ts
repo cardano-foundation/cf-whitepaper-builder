@@ -20,12 +20,6 @@ export interface Partner {
    * wide wordmarks and compact marks need different heights to look equal.
    */
   logoClassName?: string
-  /**
-   * Share of the row this partner's card takes on wide screens, where all
-   * cards sit on one line: wider for long wordmarks, narrower for compact
-   * ones. Written as a full Tailwind class so the compiler can see it.
-   */
-  rowClassName?: string
 }
 
 export const PARTNERS: readonly Partner[] = [
@@ -36,7 +30,6 @@ export const PARTNERS: readonly Partner[] = [
     height: 184,
     href: 'https://lawside.ch/',
     logoClassName: 'max-h-[20px]',
-    rowClassName: 'md:flex-[1.05]',
   },
   {
     name: 'CERHA HEMPEL (Dr. Oliver Völkel)',
@@ -45,7 +38,6 @@ export const PARTNERS: readonly Partner[] = [
     height: 97,
     href: 'https://www.cerhahempel.com/lawyers/oliver-voelkel',
     logoClassName: 'max-h-[14px]',
-    rowClassName: 'md:flex-[1.5]',
   },
   {
     name: 'LEXR',
@@ -54,7 +46,6 @@ export const PARTNERS: readonly Partner[] = [
     height: 173,
     href: 'https://www.lexr.com/',
     logoClassName: 'max-h-[22px]',
-    rowClassName: 'md:flex-[0.8]',
   },
   {
     name: 'Storm Partners',
@@ -62,8 +53,7 @@ export const PARTNERS: readonly Partner[] = [
     width: 792,
     height: 195,
     href: 'https://storm.partners/',
-    logoClassName: 'max-h-[30px]',
-    rowClassName: 'md:flex-[1]',
+    logoClassName: 'max-h-[24px]',
   },
   {
     name: 'Lexify',
@@ -72,6 +62,13 @@ export const PARTNERS: readonly Partner[] = [
     height: 924,
     href: 'https://lexify.io/',
     logoClassName: 'max-h-[30px]',
-    rowClassName: 'md:flex-[1.05]',
+  },
+  {
+    name: 'MiCA Crypto Alliance',
+    logo: '/partners/mica-crypto-alliance.svg',
+    width: 292,
+    height: 88,
+    href: 'https://www.micacryptoalliance.com/',
+    logoClassName: 'max-h-[30px]',
   },
 ]

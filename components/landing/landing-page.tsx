@@ -135,17 +135,9 @@ function PartnersBox() {
           Need professional support? Find trusted providers.
         </p>
       </div>
-      {/* One row on wide screens, with each card sized to its logo; an even
-          grid on narrow ones. */}
-      <ul className="mt-4 flex flex-wrap justify-center gap-2.5 md:flex-nowrap">
+      <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
         {PARTNERS.map((partner) => (
-          <li
-            key={partner.name}
-            className={cn(
-              'w-[calc((100%-0.625rem)/2)] sm:w-[calc((100%-1.25rem)/3)] md:w-auto md:min-w-0 md:flex-1',
-              partner.rowClassName
-            )}
-          >
+          <li key={partner.name}>
             <a
               href={partner.href}
               target="_blank"
