@@ -1,8 +1,9 @@
-/* Landing hero art. Figma "Hero / Home" (621:3187): Hero Shape swirl + 680px
-   accent circle + grain; "Hero / Art" A (667:3891): photon disc, glass lens,
-   purple disc. Static and decorative. Assets: public/hero/ (from cardano.org
-   static/img/web2026/hero/). Theme via html[data-theme], so there is no flash.
-   Offsets are measured from the top of the landing <main>.
+/* Landing hero art, all vector: the Figma home hero (Cardano Web 2026 file,
+   landing "Hero": Hero Shape swirl + 680px accent ellipse + noise) and
+   "Hero / Art" A (photon disc, glass lens, purple disc). Static and
+   decorative. Only the grain is a file (public/hero/noise.svg). The theme
+   switches through tokens on html[data-theme], so there is no flash. Offsets
+   are measured from the top of the landing <main>.
 
    Imported by globals.css after the tokens. In `components`, so it sits above
    `base`. */
@@ -26,38 +27,151 @@
     mask-image: linear-gradient(to bottom, black 484px, transparent 844px);
   }
 
-  /* 1500px swirl, centred. The WebP is baked on a page colour that is 1-2 RGB
-     units off the token (lossy), so `darken` (Light) / `lighten` (Dark) keep the
-     token colour exactly where the asset is "background" and no square edge
-     shows. The radial mask cuts the grey centre disc of the Light asset (in Dark
-     it is page-coloured anyway), so the eye is clean in both themes. */
+  /* Figma "Hero Shape" (Cardano Web 2026, 311:5968), drawn as vectors: eight
+     1012px circles with angular gradients, at 50% group opacity, under a
+     350px centre disc in the page colour. Every value is a fraction of the
+     1899px Figma frame, so the shape scales with the box. The angular
+     gradients are the conic-gradient()s Figma's own SVG export writes. */
   .hero-art__shape {
+    --hero-arc-cobalt: #0023eb;
+    --hero-arc-lavender: #7d7aca;
+    --hero-arc-blue: #1935e4;
+    --hero-arc-indigo: #3246de;
+    --hero-arc-periwinkle: #4b58d7;
+    --hero-arc-iris: #6469d0;
     position: absolute;
     top: 100px;
     left: 50%;
     width: 1500px;
     height: 1500px;
     margin-left: -750px;
-    background: url('/hero/home-shape-light.webp') center / 100% 100% no-repeat;
-    mix-blend-mode: darken;
-    -webkit-mask-image: radial-gradient(
-      circle closest-side,
-      transparent 18.8%,
-      black 19.4%
-    );
-    mask-image: radial-gradient(
-      circle closest-side,
-      transparent 18.8%,
-      black 19.4%
+    opacity: 0.5;
+  }
+  .hero-art__arc {
+    position: absolute;
+    width: 53.272%;
+    height: 53.272%;
+    border-radius: var(--site-radius-pill);
+  }
+  .hero-art__arc:nth-child(1) {
+    /* Ellipse 588 */
+    left: 40.801%;
+    top: 23.364%;
+    background: conic-gradient(
+      from 70.48deg at 0% 50%,
+      color-mix(in srgb, var(--hero-arc-cobalt) 22.04%, transparent) 0deg,
+      transparent 65.53deg,
+      transparent 106.94deg,
+      color-mix(in srgb, var(--hero-arc-cobalt) 55.29%, transparent) 261.16deg,
+      color-mix(in srgb, var(--hero-arc-cobalt) 22.04%, transparent) 360deg
     );
   }
-  html[data-theme='dark'] .hero-art__shape {
-    background-image: url('/hero/home-shape-dark.webp');
-    mix-blend-mode: lighten;
+  .hero-art__arc:nth-child(2) {
+    /* Ellipse 589 */
+    left: 5.926%;
+    top: 23.363%;
+    background: conic-gradient(
+      from 250.48deg at 100% 50%,
+      color-mix(in srgb, var(--hero-arc-lavender) 39.86%, transparent) 0deg,
+      transparent 65.53deg,
+      transparent 106.94deg,
+      var(--hero-arc-lavender) 261.16deg,
+      color-mix(in srgb, var(--hero-arc-lavender) 39.86%, transparent) 360deg
+    );
+  }
+  .hero-art__arc:nth-child(3) {
+    /* Ellipse 590 */
+    left: 35.693%;
+    top: 11.033%;
+    background: conic-gradient(
+      from 25.48deg at 14.645% 85.355%,
+      color-mix(in srgb, var(--hero-arc-blue) 39.86%, transparent) 0deg,
+      transparent 65.53deg,
+      transparent 106.94deg,
+      var(--hero-arc-blue) 261.16deg,
+      color-mix(in srgb, var(--hero-arc-blue) 39.86%, transparent) 360deg
+    );
+  }
+  .hero-art__arc:nth-child(4) {
+    /* Ellipse 591 */
+    left: 11.033%;
+    top: 35.694%;
+    background: conic-gradient(
+      from 205.48deg at 85.355% 14.644%,
+      color-mix(in srgb, var(--hero-arc-indigo) 39.86%, transparent) 0deg,
+      transparent 65.53deg,
+      transparent 106.94deg,
+      var(--hero-arc-indigo) 261.16deg,
+      color-mix(in srgb, var(--hero-arc-indigo) 39.86%, transparent) 360deg
+    );
+  }
+  .hero-art__arc:nth-child(5) {
+    /* Ellipse 593 */
+    left: 23.363%;
+    top: 5.926%;
+    background: conic-gradient(
+      from 340.48deg at 50% 100%,
+      color-mix(in srgb, var(--hero-arc-periwinkle) 39.86%, transparent) 0deg,
+      transparent 65.53deg,
+      transparent 106.94deg,
+      var(--hero-arc-periwinkle) 261.16deg,
+      color-mix(in srgb, var(--hero-arc-periwinkle) 39.86%, transparent) 360deg
+    );
+  }
+  .hero-art__arc:nth-child(6) {
+    /* Ellipse 594 */
+    left: 23.364%;
+    top: 40.801%;
+    background: conic-gradient(
+      from 160.48deg at 50% 0%,
+      color-mix(in srgb, var(--hero-arc-blue) 39.86%, transparent) 0deg,
+      transparent 65.53deg,
+      transparent 106.94deg,
+      var(--hero-arc-blue) 261.16deg,
+      color-mix(in srgb, var(--hero-arc-blue) 39.86%, transparent) 360deg
+    );
+  }
+  .hero-art__arc:nth-child(7) {
+    /* Ellipse 596 */
+    left: 11.033%;
+    top: 11.033%;
+    background: conic-gradient(
+      from 295.48deg at 85.356% 85.356%,
+      color-mix(in srgb, var(--hero-arc-iris) 39.86%, transparent) 0deg,
+      transparent 65.53deg,
+      transparent 106.94deg,
+      var(--hero-arc-iris) 261.16deg,
+      color-mix(in srgb, var(--hero-arc-iris) 39.86%, transparent) 360deg
+    );
+  }
+  .hero-art__arc:nth-child(8) {
+    /* Ellipse 597 */
+    left: 35.693%;
+    top: 35.695%;
+    background: conic-gradient(
+      from 115.48deg at 14.645% 14.645%,
+      color-mix(in srgb, var(--hero-arc-cobalt) 39.86%, transparent) 0deg,
+      transparent 65.53deg,
+      transparent 106.94deg,
+      var(--hero-arc-cobalt) 261.16deg,
+      color-mix(in srgb, var(--hero-arc-cobalt) 39.86%, transparent) 360deg
+    );
+  }
+  .hero-art__shape::after {
+    content: '';
+    position: absolute;
+    top: 40.776%;
+    left: 40.816%;
+    width: 18.452%;
+    height: 18.452%;
+    border-radius: var(--site-radius-pill);
+    background: var(--site-surface-page);
   }
 
-  /* 680px accent circle box; the asset is pre-blurred and spreads 177.51% past
-     the box on each side (cardano.org WelcomeHero geometry). */
+  /* Figma accent ellipse (1238:17126): a 680px purple circle with a 1207px
+     layer blur (SVG stdDeviation 603.55), as a radial gradient. The stops are
+     the blurred disc's computed falloff over the 3095px blur extent, which
+     spreads 177.51% past the 680px box on each side. */
   .hero-art__accent {
     position: absolute;
     top: 394px;
@@ -70,8 +184,20 @@
     content: '';
     position: absolute;
     inset: -177.51%;
-    background: url('/hero/home-accent-circle.webp') center / 100% 100%
-      no-repeat;
+    background: radial-gradient(
+      circle closest-side,
+      color-mix(in srgb, var(--site-purple) 14.68%, transparent) 0%,
+      color-mix(in srgb, var(--site-purple) 14.24%, transparent) 10%,
+      color-mix(in srgb, var(--site-purple) 13%, transparent) 20%,
+      color-mix(in srgb, var(--site-purple) 11.17%, transparent) 30%,
+      color-mix(in srgb, var(--site-purple) 9.03%, transparent) 40%,
+      color-mix(in srgb, var(--site-purple) 6.87%, transparent) 50%,
+      color-mix(in srgb, var(--site-purple) 4.92%, transparent) 60%,
+      color-mix(in srgb, var(--site-purple) 3.31%, transparent) 70%,
+      color-mix(in srgb, var(--site-purple) 2.1%, transparent) 80%,
+      color-mix(in srgb, var(--site-purple) 1.25%, transparent) 90%,
+      color-mix(in srgb, var(--site-purple) 0.7%, transparent) 100%
+    );
   }
 
   /* Hero / Art A cluster, tucked behind the action cards (desktop only). */
@@ -146,13 +272,15 @@
     );
   }
 
-  /* Grain: the Figma 40% noise overlay as cardano.org tuned it for the web. It
-     must stay inside .hero-art, above an opaque backdrop: outside an isolated
-     group with a page background, soft-light shows as flat grey. */
+  /* Grain: Figma's 40% noise layer is a bitmap, so this is procedural SVG
+     noise (public/hero/noise.svg, feTurbulence) tuned to the same grain size,
+     brightness and contrast; it renders sharp at any pixel density. It must
+     stay inside .hero-art, above an opaque backdrop: outside an isolated group
+     with a page background, soft-light shows as flat grey. */
   .hero-art__noise {
     position: absolute;
     inset: 0;
-    background: url('/hero/noise.webp') center / 520.8px 520.8px;
+    background: url('/hero/noise.svg') 0 0 / 260px 260px;
     mix-blend-mode: soft-light;
     opacity: 0.16;
   }
