@@ -8,62 +8,13 @@ licence reproduced below.
 Dependencies installed from npm (see `package.json`) are not vendored here and
 are distributed under their own licences, which you can find in each package.
 
-## React Bits: LightRays
-
-- File: `components/LightRays.tsx` (with `components/LightRays.css`)
-- Source: https://github.com/DavidHDev/react-bits,
-  `src/content/Backgrounds/LightRays/LightRays.jsx` and `LightRays.css`, as of
-  upstream commit `c83b5e7e026f003af33ff9ebc3d93afb5c86ad22`
-- Author: David Haz
-- Changes: ported to TypeScript; the render loop pauses while the canvas is off
-  screen or the tab is hidden, and on request (`paused`); reduced-motion users
-  get a still frame; the
-  device pixel ratio is capped at 1.5; WebGL failures and context loss are
-  reported to the caller so it can show a static background.
-
-The licence below is the upstream `LICENSE.md` at that commit. Later upstream
-versions of the licence add restrictions that concern the React Bits tools and
-sound library; they do not change the terms for the component used here.
-
-```text
-MIT + Commons Clause License Condition v1.0
-
-Copyright (c) 2025 David Haz
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, and distribute the Software **as part of an application, website, or product**, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-## Commons Clause Restriction
-
-You may use this Software, including for any commercial purpose, **so long as you do not sell, sublicense, or redistribute the components themselves-whether alone, in a bundle, or as a ported version.**
-
-## No Warranty
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-Note: the Commons Clause restriction means this file is not open source in the
-OSI sense. It may be used as part of this application, but it must not be
-sold, sublicensed or redistributed on its own. If that is a problem for a
-fork, replace the component with the static gradient the landing page already
-uses in light mode.
-
 ## shadcn/ui
 
-- Files: `components/ui/*.tsx` (alert, badge, button, checkbox, dialog,
-  dropdown-menu, input, label, progress, select, separator, sheet, textarea,
-  tooltip) and the `cn` helper in `lib/utils.ts`
+- Files: the shadcn/ui components in `components/ui/` (alert, badge, button,
+  checkbox, dialog, dropdown-menu, input, label, progress, select, separator,
+  sheet, textarea, tooltip) and the `cn` helper in `lib/utils.ts`.
+  `components/ui/tag.tsx` and `components/ui/status-dot.tsx` are not from
+  shadcn/ui; they are this project's own design-system primitives.
 - Source: https://github.com/shadcn-ui/ui (components added with the shadcn
   CLI, "new-york" style; see `components.json`)
 - Changes: adapted to this application (styling, accessibility and
@@ -93,6 +44,18 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Chivo font
+
+- File: `assets/fonts/Chivo-Light.ttf` (static Light instance, used only to
+  render the share image in `app/opengraph-image.tsx`)
+- Source: https://github.com/Omnibus-Type/Chivo (via Google Fonts)
+- Copyright 2019 The Chivo Project Authors
+- Licence: SIL Open Font License 1.1, full text in `assets/fonts/OFL.txt`
+
+The Chivo and Chivo Mono web fonts used by the site are downloaded and
+self-hosted by `next/font` at build time; they are not stored in this
+repository.
+
 ## ESMA MiCA taxonomy
 
 `lib/othr/table2-schema.ts` is generated from the MiCA XBRL taxonomy
@@ -108,3 +71,26 @@ The logos in `public/partners/` (LAWSIDE, CERHA HEMPEL, LEXR, Storm Partners,
 Lexify and MiCA Crypto Alliance) are trademarks of their respective owners. They are shown on the
 landing page to link to those firms and are not covered by this repository's
 licence. Remove or replace them if you run your own instance.
+
+## Cardano brand assets
+
+The Cardano logos and favicons in `public/brand/`, `public/favicon.ico`, the
+icons in `public/favicons/` and the Cardano mark drawn by `app/apple-icon.tsx`
+are trademarks of the Cardano Foundation. They are not covered by this
+repository's licence. Remove or replace them if you run your own instance.
+
+The landing hero images in `public/hero/` (`home-shape-light.webp`,
+`home-shape-dark.webp`, `home-accent-circle.webp`, `noise.webp`) are copied
+unchanged from the cardano.org website repository
+(https://github.com/cardano-foundation/cardano-org,
+`static/img/web2026/hero/`). They are Cardano Foundation brand artwork; the
+same applies to them.
+
+## cardano.org design tokens
+
+- File: `app/styles/tokens.css`
+- Source: a port of the design-token block in `src/css/custom.css` of the
+  cardano.org website repository
+  (https://github.com/cardano-foundation/cardano-org), taken through the
+  cips.cardano.org frontend, which adds a block of its own
+- Licence: Apache License 2.0, the same licence as this repository

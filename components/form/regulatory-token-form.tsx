@@ -360,13 +360,13 @@ function RepeatableGroup({ group }: { group: TokenFieldGroup }) {
         {Array.from({ length: count }, (_, itemIndex) => (
           <div
             key={itemIndex}
-            className="border-border bg-card rounded-lg border p-4 shadow-sm"
+            className="border-border bg-card rounded-lg border p-4"
           >
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex items-center justify-between gap-2">
               <p
                 {...{ [ROW_HEADING_ATTRIBUTE]: '' }}
                 tabIndex={-1}
-                className={`text-foreground text-sm font-medium ${ROW_HEADING_CLASS}`}
+                className={ROW_HEADING_CLASS}
               >
                 {repeatable.itemLabel} #{itemIndex + 1}
               </p>
@@ -377,9 +377,9 @@ function RepeatableGroup({ group }: { group: TokenFieldGroup }) {
                   size="sm"
                   onClick={() => removeItem(itemIndex)}
                   aria-label={`Remove ${repeatable.itemLabel.toLowerCase()} #${itemIndex + 1}`}
-                  className="text-muted-foreground hover:text-destructive"
+                  className="text-muted-foreground hover:text-foreground"
                 >
-                  <Trash2 className="mr-1.5 h-3.5 w-3.5" />
+                  <Trash2 aria-hidden="true" />
                   Remove
                 </Button>
               )}
@@ -394,7 +394,7 @@ function RepeatableGroup({ group }: { group: TokenFieldGroup }) {
           size="sm"
           onClick={() => updateVariantField(countKey, count + 1)}
         >
-          <Plus className="mr-1.5 h-3.5 w-3.5" />
+          <Plus aria-hidden="true" />
           Add {repeatable.itemLabel.toLowerCase()}
         </Button>
       </div>
@@ -417,17 +417,22 @@ export function RegulatoryBetaNotice({
   return (
     <section
       aria-labelledby={headingId}
-      className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950 shadow-sm dark:border-amber-500/40 dark:bg-amber-950/30 dark:text-amber-100"
+      // DS warning callout (same look as Alert variant="warning"): raised
+      // surface, warning rule on the left, the tone on the icon only.
+      className="border-border border-l-status-dot-warning bg-raised text-foreground rounded-lg border border-l-[3px] px-4 py-3"
     >
       <h2
         id={headingId}
-        className="flex items-center gap-2 text-base font-semibold"
+        className="text-body-sm flex items-center gap-2 font-semibold"
       >
-        <FlaskConical aria-hidden="true" className="h-4 w-4 shrink-0" />
+        <FlaskConical
+          aria-hidden="true"
+          className="text-status-dot-warning size-4 shrink-0"
+        />
         Beta template: {schema.fullName.toLowerCase()} (Table{' '}
         {schema.tableNumber})
       </h2>
-      <div className="mt-2 space-y-2 text-sm leading-relaxed">
+      <div className="text-body-sm text-muted-foreground mt-1 space-y-2 pl-6">
         <p>
           This template is still being validated, so the exported file may
           contain errors that the form does not catch.
@@ -452,7 +457,7 @@ export function RegulatoryTokenForm() {
       {section.groups.map((group, index) => (
         <Fragment key={`${section.id}-${index}`}>
           {group.heading && (
-            <h3 className="text-foreground text-base font-semibold">
+            <h3 className="text-body text-foreground font-semibold">
               {group.heading}
             </h3>
           )}

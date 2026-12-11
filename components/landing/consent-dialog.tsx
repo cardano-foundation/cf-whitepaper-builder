@@ -18,6 +18,13 @@ import {
 import { Label } from '@/components/ui/label'
 import { canPersistConsent, saveConsent } from '@/lib/consent'
 import { INTERNAL_LINKS } from '@/lib/links'
+import { cn } from '@/lib/utils'
+
+const panelClass = 'bg-raised rounded-lg border p-4'
+const panelHeadingClass = 'text-body-sm text-foreground mb-1.5 font-semibold'
+const checkRowClass = 'bg-card flex items-start gap-3 rounded-lg border p-4'
+const checkLabelClass =
+  'text-body-sm text-foreground block cursor-pointer font-light'
 
 interface ConsentDialogProps {
   open: boolean
@@ -78,9 +85,9 @@ function ConsentForm({
   return (
     <>
       <DialogHeader className="pb-4">
-        <DialogTitle className="flex items-center gap-2 text-lg">
+        <DialogTitle className="flex items-center justify-center gap-2.5 sm:justify-start">
           <AlertTriangle
-            className="h-5 w-5 text-amber-500"
+            className="text-status-dot-warning size-5 shrink-0"
             aria-hidden="true"
           />
           Important Information
@@ -92,11 +99,16 @@ function ConsentForm({
 
       {/* Only this part scrolls; the header and the footer stay in place. */}
       <div className="-mx-6 min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-6 pt-1 pb-4">
-        <div className="space-y-3 text-sm">
-          <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-4">
-            <h3 className="mb-1.5 font-semibold text-amber-700 dark:text-amber-400">
-              Regulatory Compliance
-            </h3>
+        <div className="text-body-sm space-y-3">
+          {/* Warning callout: the tone sits on the left rule, the text stays
+              primary / secondary (status colours are not AA as text). */}
+          <div
+            className={cn(
+              panelClass,
+              'border-l-status-dot-warning border-l-[3px]'
+            )}
+          >
+            <h3 className={panelHeadingClass}>Regulatory Compliance</h3>
             <p className="text-muted-foreground mb-2">
               This tool helps you prepare crypto-asset white papers in the XHTML
               and inline XBRL format set by Commission Implementing Regulation
@@ -117,10 +129,8 @@ function ConsentForm({
             </p>
           </div>
 
-          <div className="border-border bg-muted/50 rounded-lg border p-4">
-            <h3 className="text-foreground mb-1.5 font-semibold">
-              No Legal Advice
-            </h3>
+          <div className={panelClass}>
+            <h3 className={panelHeadingClass}>No Legal Advice</h3>
             <p className="text-muted-foreground mb-2">
               This tool is provided for informational and formatting purposes
               only. Nothing in this application or its output constitutes legal,
@@ -133,10 +143,8 @@ function ConsentForm({
             </p>
           </div>
 
-          <div className="border-border bg-muted/50 rounded-lg border p-4">
-            <h3 className="text-foreground mb-1.5 font-semibold">
-              Data Responsibility
-            </h3>
+          <div className={panelClass}>
+            <h3 className={panelHeadingClass}>Data Responsibility</h3>
             <p className="text-muted-foreground mb-2">
               Your white paper content stays in your browser. It is kept in this
               tab and saved automatically to the tab&apos;s session storage,
@@ -153,19 +161,15 @@ function ConsentForm({
         </div>
 
         <div className="space-y-3">
-          <div className="border-border bg-muted/50 flex items-start gap-3 rounded-lg border p-4">
+          <div className={checkRowClass}>
             <Checkbox
               id={informationId}
               checked={informationAccepted}
               onCheckedChange={(checked) =>
                 setInformationAccepted(checked === true)
               }
-              className="mt-0.5"
             />
-            <Label
-              htmlFor={informationId}
-              className="text-muted-foreground cursor-pointer text-sm leading-relaxed font-normal"
-            >
+            <Label htmlFor={informationId} className={checkLabelClass}>
               I have read and understand the information above. I acknowledge
               and accept that my use of this tool, and any reliance on its
               generated output, is entirely at my own risk and under my sole
@@ -173,25 +177,21 @@ function ConsentForm({
             </Label>
           </div>
 
-          <div className="border-border bg-muted/50 flex items-start gap-3 rounded-lg border p-4">
+          <div className={checkRowClass}>
             <Checkbox
               id={specificTermsId}
               checked={specificTermsAccepted}
               onCheckedChange={(checked) =>
                 setSpecificTermsAccepted(checked === true)
               }
-              className="mt-0.5"
             />
-            <Label
-              htmlFor={specificTermsId}
-              className="text-muted-foreground cursor-pointer text-sm leading-relaxed font-normal"
-            >
+            <Label htmlFor={specificTermsId} className={checkLabelClass}>
               <span>
                 I have read and agree to the{' '}
                 <Link
                   href={INTERNAL_LINKS.specificTerms}
                   target="_blank"
-                  className="text-primary cursor-pointer underline underline-offset-2"
+                  className="text-accent-text cursor-pointer rounded-sm underline decoration-1 underline-offset-[0.2em] hover:decoration-2"
                   onClick={(e) => e.stopPropagation()}
                 >
                   Specific Terms &amp; Disclaimers
@@ -206,10 +206,16 @@ function ConsentForm({
         {storageBlocked && (
           <p
             role="note"
-            className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-3 text-xs text-amber-800 dark:text-amber-300"
+            className="bg-raised border-l-status-dot-warning text-body-xs text-foreground flex items-start gap-2 rounded-lg border border-l-[3px] p-3"
           >
-            Your browser blocks site storage, so your acceptance lasts only
-            until you reload the page; you will then be asked again.
+            <AlertTriangle
+              aria-hidden="true"
+              className="text-status-dot-warning mt-px size-3.5 shrink-0"
+            />
+            <span>
+              Your browser blocks site storage, so your acceptance lasts only
+              until you reload the page; you will then be asked again.
+            </span>
           </p>
         )}
       </div>
@@ -218,7 +224,7 @@ function ConsentForm({
         {!allAccepted && (
           <p
             id={hintId}
-            className="text-muted-foreground self-center text-xs sm:mr-auto"
+            className="text-body-xs text-muted-foreground self-center sm:mr-auto"
           >
             Tick both boxes to continue.
           </p>

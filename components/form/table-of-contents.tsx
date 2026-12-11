@@ -1,20 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useId, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 
-import {
-  ChevronLeft,
-  ChevronRight,
-  Circle,
-  CircleCheck,
-  CircleDot,
-  FileText,
-  Layers,
-  MessageSquare,
-} from 'lucide-react'
+import { ChevronLeft, ChevronRight, Layers, MessageSquare } from 'lucide-react'
 
 import { FeedbackDialog } from '@/components/feedback/feedback-dialog'
+import { SiteLockup } from '@/components/shared/site-lockup'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
@@ -25,6 +17,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
+import { StatusDot } from '@/components/ui/status-dot'
 import {
   Tooltip,
   TooltipContent,
@@ -40,6 +33,8 @@ import { getNavigationSections } from '@/lib/token-config'
 import type { NavigationSectionId } from '@/lib/types/token'
 import { cn } from '@/lib/utils'
 
+import { completionText, completionTone } from './section-status'
+
 /** Sections the table of contents can highlight, including Common Fields. */
 export type TocSectionId = NavigationSectionId | 'commonFields'
 
@@ -51,76 +46,61 @@ interface TableOfContentsProps {
   onMobileOpenChange?: (open: boolean) => void
 }
 
-function isSectionComplete(stats: SectionStats) {
-  return stats.filled >= stats.total
-}
-
-function StatusIcon({ stats }: { stats: SectionStats }) {
-  if (isSectionComplete(stats)) {
-    return (
-      <CircleCheck
-        aria-hidden="true"
-        className="h-4 w-4 text-green-700 dark:text-green-400"
-      />
-    )
-  }
-  if (stats.filled === 0) {
-    return (
-      <Circle aria-hidden="true" className="text-muted-foreground h-4 w-4" />
-    )
-  }
-  return (
-    <CircleDot
-      aria-hidden="true"
-      className="h-4 w-4 text-amber-700 dark:text-amber-400"
-    />
-  )
-}
-
-// -800 in light mode: the -700 shades fall below 4.5:1 on the active
-// item's bg-primary/10 tint.
-function statusColor(stats: SectionStats) {
-  if (isSectionComplete(stats)) {
-    return 'text-green-800 dark:text-green-400'
-  }
-  if (stats.filled === 0) return 'text-muted-foreground'
-  return 'text-amber-800 dark:text-amber-400'
-}
-
-function statusText(stats: SectionStats) {
-  return `${stats.filled} of ${stats.total} required fields completed`
-}
-
-function OverallProgress({ stats }: { stats: SectionStats }) {
+function OverallProgress({
+  stats,
+  label,
+}: {
+  stats: SectionStats
+  /** "Contents" label set above the progress (desktop text, sheet title). */
+  label: ReactNode
+}) {
   const labelId = useId()
+  const tone = completionTone(stats)
   return (
-    <div className="border-border border-b p-4">
-      <div className="mb-2 flex items-center justify-between text-sm">
-        <span id={labelId} className="text-muted-foreground">
+    <div className="border-border border-b px-4 py-4">
+      <div className="mb-3">{label}</div>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span id={labelId} className="text-body-sm text-muted-foreground">
           Overall progress
         </span>
-        <span className="text-foreground font-medium tabular-nums">
+        <span className="text-body-sm text-foreground flex items-center gap-2 font-semibold tabular-nums">
+          <StatusDot tone={tone} shape="shaped" />
           {stats.filled}/{stats.total}
         </span>
       </div>
       <Progress
         value={stats.total > 0 ? (stats.filled / stats.total) * 100 : 100}
         aria-labelledby={labelId}
-        getValueLabel={() => statusText(stats)}
+        getValueLabel={() => completionText(stats)}
+        indicatorClassName={
+          tone === 'success' ? 'bg-status-dot-success' : undefined
+        }
       />
-      <p className="text-muted-foreground mt-2 text-xs">
+      <p className="text-body-xs text-muted-foreground mt-2">
         {stats.filled} of {stats.total} required fields completed
       </p>
     </div>
   )
 }
 
-const linkClass = 'hover:text-foreground transition-colors'
+/** "Contents" label above the section list. */
+const contentsLabelClass = 'eyebrow text-body-xs text-muted-foreground'
+
+// Sidebar row: DS menu item. Hover = weak tint and accent text; the current
+// section = strong tint, semibold primary text (secondary text on the strong
+// tint is under 4.5:1 in Light, so the row's small text turns primary too).
+const ROW_CLASS =
+  'text-foreground ease-site w-full rounded-md text-left transition-colors duration-(--site-duration-fast) hover:bg-tint-weak hover:text-accent-text active:bg-tint-strong focus-visible:outline-offset-0'
+const ROW_ACTIVE_CLASS =
+  'bg-tint-strong hover:bg-tint-strong hover:text-foreground'
+
+const linkClass =
+  'rounded-sm underline-offset-[0.2em] hover:text-foreground hover:underline'
 
 /** Same links and labels as the site footer. */
 function SidebarLinks() {
   return (
-    <ul className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-1 text-xs">
+    <ul className="text-body-xs text-muted-foreground flex flex-wrap gap-x-3 gap-y-1">
       {LEGAL_LINKS.map((link) => (
         <li key={link.href}>
           {link.external ? (
@@ -174,7 +154,7 @@ function SectionList({
   const commonActive = activeSection === 'commonFields'
 
   return (
-    <ul className="space-y-1 p-2">
+    <ul className="space-y-0.5 p-2">
       <li>
         {collapsed ? (
           <Tooltip>
@@ -185,17 +165,16 @@ function SectionList({
                 aria-label="Common Fields"
                 aria-current={commonActive ? 'location' : undefined}
                 className={cn(
-                  'flex w-full items-center justify-center rounded-lg p-3 transition-colors',
-                  commonActive
-                    ? 'bg-primary/10 text-primary'
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  ROW_CLASS,
+                  'flex items-center justify-center p-3',
+                  commonActive && ROW_ACTIVE_CLASS
                 )}
               >
-                <Layers aria-hidden="true" className="h-4 w-4" />
+                <Layers aria-hidden="true" className="size-4" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="right">
-              <p className="text-sm font-medium">Common Fields</p>
+              <p className="font-semibold">Common Fields</p>
             </TooltipContent>
           </Tooltip>
         ) : (
@@ -204,38 +183,46 @@ function SectionList({
             onClick={onCommonFieldsClick}
             aria-current={commonActive ? 'location' : undefined}
             className={cn(
-              'grid w-full grid-cols-[16px_1fr] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
-              commonActive
-                ? 'bg-primary/10 text-primary'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              ROW_CLASS,
+              'group grid grid-cols-[16px_1fr] items-center gap-3 px-3 py-2',
+              commonActive && ROW_ACTIVE_CLASS
             )}
           >
             <span className="flex items-center justify-center">
-              <Layers aria-hidden="true" className="h-4 w-4" />
+              <Layers
+                aria-hidden="true"
+                className="text-muted-foreground group-hover:text-accent-text size-4"
+              />
             </span>
             <span className="min-w-0">
               <span
                 className={cn(
-                  'block truncate text-sm font-medium',
-                  commonActive && 'text-foreground'
+                  'text-body-sm block truncate font-normal',
+                  commonActive && 'font-semibold'
                 )}
               >
                 Common Fields
               </span>
-              <span className="text-muted-foreground block truncate text-xs">
+              <span
+                className={cn(
+                  'text-body-xs block truncate',
+                  commonActive ? 'text-foreground' : 'text-muted-foreground'
+                )}
+              >
                 Shared entity, legal &amp; tech fields
               </span>
             </span>
           </button>
         )}
       </li>
-      <li role="separator" aria-hidden="true" className="mx-2">
+      <li role="separator" aria-hidden="true" className="mx-2 py-1">
         <div className="border-border border-b" />
       </li>
 
       {sections.map((section) => {
         const stats = getSectionStats(section.id)
         const isActive = activeSection === section.id
+        const tone = completionTone(stats)
 
         if (collapsed) {
           return (
@@ -245,25 +232,25 @@ function SectionList({
                   <button
                     type="button"
                     onClick={() => onSectionClick(section.id)}
-                    aria-label={`${section.shortLabel}: ${statusText(stats)}`}
+                    aria-label={`${section.shortLabel}: ${completionText(stats)}`}
                     aria-current={isActive ? 'location' : undefined}
                     className={cn(
-                      'flex w-full items-center justify-center rounded-lg p-3 transition-colors',
-                      isActive
-                        ? 'bg-primary/10 text-primary'
-                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                      ROW_CLASS,
+                      'flex h-10 items-center justify-center',
+                      isActive && ROW_ACTIVE_CLASS
                     )}
                   >
-                    <StatusIcon stats={stats} />
+                    {/* No visible label here: the dot's shape carries the
+                        tone; the name and count are in the tooltip and the
+                        accessible name. */}
+                    <StatusDot tone={tone} shape="shaped" />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">
-                  <div className="text-sm">
-                    <p className="font-medium">{section.shortLabel}</p>
-                    <p className="text-xs">
-                      {stats.filled}/{stats.total} fields
-                    </p>
-                  </div>
+                  <p className="font-semibold">{section.shortLabel}</p>
+                  <p className="tabular-nums">
+                    {stats.filled}/{stats.total} fields
+                  </p>
                 </TooltipContent>
               </Tooltip>
             </li>
@@ -277,39 +264,43 @@ function SectionList({
               onClick={() => onSectionClick(section.id)}
               aria-current={isActive ? 'location' : undefined}
               className={cn(
-                'grid w-full grid-cols-[16px_1fr_auto] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
-                isActive
-                  ? 'bg-primary/10 text-primary'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                ROW_CLASS,
+                'grid grid-cols-[16px_1fr_auto] items-center gap-3 px-3 py-2',
+                isActive && ROW_ACTIVE_CLASS
               )}
             >
               <span className="flex items-center justify-center">
-                <StatusIcon stats={stats} />
+                <StatusDot tone={tone} shape="shaped" />
               </span>
               <span className="min-w-0">
                 <span
                   className={cn(
-                    'block truncate text-sm font-medium',
-                    isActive && 'text-foreground'
+                    'text-body-sm block truncate font-normal',
+                    isActive && 'font-semibold'
                   )}
                 >
                   {section.shortLabel}
                 </span>
-                <span className="text-muted-foreground block truncate text-xs">
+                <span
+                  className={cn(
+                    'text-body-xs block truncate',
+                    isActive ? 'text-foreground' : 'text-muted-foreground'
+                  )}
+                >
                   {section.description}
                 </span>
               </span>
-              <span className="w-12 text-right">
+              <span className="w-10 text-right">
                 <span
                   className={cn(
-                    'text-xs font-medium tabular-nums',
-                    statusColor(stats)
+                    'text-body-xs tabular-nums',
+                    isActive ? 'text-foreground' : 'text-muted-foreground'
                   )}
                   aria-hidden="true"
                 >
                   {stats.filled}/{stats.total}
                 </span>
-                <span className="sr-only">{statusText(stats)}</span>
+                <span className="sr-only">{completionText(stats)}</span>
               </span>
             </button>
           </li>
@@ -360,22 +351,19 @@ export function TableOfContents({
         <TooltipProvider delayDuration={0}>
           <div
             className={cn(
-              'border-border bg-card relative flex h-full flex-shrink-0 flex-col border-r transition-[width] duration-300',
+              'border-border bg-page ease-site relative flex h-full shrink-0 flex-col border-r transition-[width] duration-(--site-duration-base)',
               isCollapsed ? 'w-16' : 'w-80'
             )}
           >
-            <div className="border-border flex items-center justify-between border-b p-4">
-              {!isCollapsed && (
-                <div className="flex items-center gap-2">
-                  <FileText
-                    aria-hidden="true"
-                    className="text-primary h-5 w-5"
-                  />
-                  <span className="text-foreground font-semibold">
-                    Contents
-                  </span>
-                </div>
+            <div
+              className={cn(
+                'border-border flex min-h-[69px] items-center justify-between gap-2 border-b',
+                isCollapsed ? 'px-2' : 'pr-2 pl-4'
               )}
+            >
+              {/* Not a link: leaving the editor goes through the header's
+                  Home button, which asks before discarding work. */}
+              {!isCollapsed && <SiteLockup twoLine />}
               <Button
                 variant="ghost"
                 size="icon"
@@ -386,24 +374,29 @@ export function TableOfContents({
                 aria-expanded={!isCollapsed}
                 aria-controls={desktopListId}
                 className={cn(
-                  'text-muted-foreground hover:text-foreground h-8 w-8',
+                  'text-muted-foreground hover:text-foreground shrink-0',
                   isCollapsed && 'mx-auto'
                 )}
               >
                 {isCollapsed ? (
-                  <ChevronRight aria-hidden="true" className="h-4 w-4" />
+                  <ChevronRight aria-hidden="true" />
                 ) : (
-                  <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+                  <ChevronLeft aria-hidden="true" />
                 )}
               </Button>
             </div>
 
-            {!isCollapsed && <OverallProgress stats={totalStats} />}
+            {!isCollapsed && (
+              <OverallProgress
+                stats={totalStats}
+                label={<p className={contentsLabelClass}>Contents</p>}
+              />
+            )}
 
             <nav
               id={desktopListId}
               aria-label="Sections"
-              className="flex-1 overflow-y-auto"
+              className="relative flex-1 overflow-y-auto"
             >
               <SectionList
                 collapsed={isCollapsed}
@@ -423,9 +416,12 @@ export function TableOfContents({
                       onClick={() => setShowFeedback(true)}
                       data-focus-fallback="feedback"
                       aria-label="Send feedback"
-                      className="text-muted-foreground hover:bg-muted hover:text-foreground flex w-full items-center justify-center rounded-lg p-3 transition-colors"
+                      className={cn(
+                        ROW_CLASS,
+                        'text-muted-foreground flex items-center justify-center p-3'
+                      )}
                     >
-                      <MessageSquare aria-hidden="true" className="h-4 w-4" />
+                      <MessageSquare aria-hidden="true" className="size-4" />
                     </button>
                   </TooltipTrigger>
                   <TooltipContent side="right">Send feedback</TooltipContent>
@@ -440,7 +436,7 @@ export function TableOfContents({
                   onClick={() => setShowFeedback(true)}
                   data-focus-fallback="feedback"
                 >
-                  <MessageSquare aria-hidden="true" className="h-4 w-4" />
+                  <MessageSquare aria-hidden="true" />
                   Send feedback
                 </Button>
                 <SidebarLinks />
@@ -456,7 +452,7 @@ export function TableOfContents({
         <SheetContent
           side="left"
           closeLabel="Close contents"
-          className="bg-card w-80 max-w-[85vw] gap-0 p-0 md:hidden"
+          className="bg-page w-80 max-w-[85vw] gap-0 p-0 max-[374px]:max-w-[calc(100vw-1rem)] md:hidden"
           onCloseAutoFocus={(event) => {
             const action = afterDrawerCloseRef.current
             if (!action) return
@@ -465,19 +461,28 @@ export function TableOfContents({
             action()
           }}
         >
-          <SheetHeader className="border-border border-b pr-12">
-            <SheetTitle className="flex items-center gap-2">
-              <FileText aria-hidden="true" className="text-primary h-5 w-5" />
-              Contents
-            </SheetTitle>
-            <SheetDescription className="sr-only">
-              Jump to a section of the white paper.
-            </SheetDescription>
-          </SheetHeader>
+          <div className="border-border flex min-h-[69px] items-center border-b pr-14 pl-4">
+            {/* The sheet is wider below 375px (with the lockup's smaller
+                logo there), so the lockup clears the close button. */}
+            <SiteLockup twoLine />
+          </div>
 
-          <OverallProgress stats={totalStats} />
+          <OverallProgress
+            stats={totalStats}
+            label={
+              <SheetHeader className="gap-0 p-0">
+                <SheetTitle className={contentsLabelClass}>Contents</SheetTitle>
+                <SheetDescription className="sr-only">
+                  Jump to a section of the white paper.
+                </SheetDescription>
+              </SheetHeader>
+            }
+          />
 
-          <nav aria-label="Sections" className="flex-1 overflow-y-auto">
+          <nav
+            aria-label="Sections"
+            className="relative flex-1 overflow-y-auto"
+          >
             <TooltipProvider>
               <SectionList
                 collapsed={false}
@@ -498,7 +503,7 @@ export function TableOfContents({
               className="w-full"
               onClick={() => closeDrawerThen(() => setShowFeedback(true))}
             >
-              <MessageSquare aria-hidden="true" className="h-4 w-4" />
+              <MessageSquare aria-hidden="true" />
               Send feedback
             </Button>
             <SidebarLinks />

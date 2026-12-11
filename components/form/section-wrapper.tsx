@@ -6,10 +6,13 @@ import { ChevronDown, ChevronUp } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
+import { StatusPill } from '@/components/ui/status-dot'
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 import { getNavigationSections } from '@/lib/token-config'
 import type { NavigationSectionId } from '@/lib/types/token'
 import { cn } from '@/lib/utils'
+
+import { completionText, completionTone } from './section-status'
 
 interface SectionWrapperProps {
   sectionId: NavigationSectionId
@@ -34,20 +37,22 @@ export function SectionWrapper({
   if (!section) return null
 
   const headingId = `section-${sectionId}-heading`
-  const isComplete = stats.filled >= stats.total
-  const statusText = `${stats.filled} of ${stats.total} required fields completed`
+  const tone = completionTone(stats)
+  const statusText = completionText(stats)
 
   return (
     <section
       id={`section-${sectionId}`}
       aria-labelledby={headingId}
-      className="border-border bg-card scroll-mt-4 rounded-xl border shadow-sm"
+      className="border-border bg-card scroll-mt-4 rounded-xl border"
     >
       {/* Header */}
       <div
         className={cn(
-          'border-border flex items-center justify-between border-b p-4',
-          onToggle && 'hover:bg-muted/50 cursor-pointer'
+          'flex items-center justify-between gap-4 rounded-t-xl p-4 md:px-6',
+          isExpanded ? 'border-border border-b' : 'rounded-b-xl',
+          onToggle &&
+            'hover:bg-tint-weak ease-site cursor-pointer transition-colors duration-(--site-duration-fast)'
         )}
         onClick={onToggle}
       >
@@ -57,37 +62,37 @@ export function SectionWrapper({
             id={headingId}
             tabIndex={-1}
             data-section-heading=""
-            className="text-card-foreground focus-visible:ring-ring rounded-sm text-lg font-semibold focus:outline-none focus-visible:ring-2"
+            className="text-h5 text-card-foreground rounded-sm"
           >
             {section.label}
           </h2>
-          <p className="text-muted-foreground text-sm">{section.description}</p>
+          <p className="text-body-sm text-muted-foreground mt-0.5">
+            {section.description}
+          </p>
         </div>
 
-        <div className="flex items-center gap-4">
-          {/* Progress indicator */}
+        <div className="flex items-center gap-3">
+          {/* Progress indicator: bar plus a status pill whose dot carries
+              the tone and whose label carries the count. */}
           <div className="flex items-center gap-3">
             <div className="hidden w-24 sm:block">
               <Progress
                 value={stats.percentage}
-                className="h-2"
                 aria-label={`${section.label} completion`}
                 getValueLabel={() => statusText}
+                indicatorClassName={
+                  tone === 'success' ? 'bg-status-dot-success' : undefined
+                }
               />
             </div>
-            <span
+            <StatusPill
+              tone={tone}
+              size="sm"
               aria-hidden="true"
-              className={cn(
-                'text-sm font-medium tabular-nums',
-                isComplete
-                  ? 'text-green-700 dark:text-green-400'
-                  : stats.filled === 0
-                    ? 'text-muted-foreground'
-                    : 'text-amber-700 dark:text-amber-400'
-              )}
+              className="tabular-nums"
             >
               {stats.filled}/{stats.total}
-            </span>
+            </StatusPill>
             <span className="sr-only sm:hidden">{statusText}</span>
           </div>
 
@@ -96,7 +101,7 @@ export function SectionWrapper({
             <Button
               variant="ghost"
               size="icon"
-              className="text-muted-foreground h-8 w-8"
+              className="text-muted-foreground hover:text-foreground"
               aria-expanded={isExpanded}
               aria-controls={contentId}
               aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${section.label}`}
@@ -106,9 +111,9 @@ export function SectionWrapper({
               }}
             >
               {isExpanded ? (
-                <ChevronUp aria-hidden="true" className="h-4 w-4" />
+                <ChevronUp aria-hidden="true" />
               ) : (
-                <ChevronDown aria-hidden="true" className="h-4 w-4" />
+                <ChevronDown aria-hidden="true" />
               )}
             </Button>
           )}
@@ -135,8 +140,8 @@ interface SubsectionProps {
 export function Subsection({ title, children, className }: SubsectionProps) {
   return (
     <div className={cn('space-y-4', className)}>
-      <h3 className="text-foreground text-sm font-medium">{title}</h3>
-      <div className="border-border bg-muted/5 dark:bg-muted/20 space-y-4 rounded-lg border p-4">
+      <h3 className="text-body text-foreground font-normal">{title}</h3>
+      <div className="border-border bg-page space-y-4 rounded-lg border p-4">
         {children}
       </div>
     </div>

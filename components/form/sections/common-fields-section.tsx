@@ -54,7 +54,7 @@ function TargetCheckboxes({
           />
           <Label
             htmlFor={`${groupId}-${target.id}`}
-            className="cursor-pointer text-sm font-normal"
+            className="text-body-sm cursor-pointer font-normal"
           >
             {target.label}
           </Label>
@@ -77,7 +77,7 @@ function ApplyButton({
     <Button type="button" size="sm" onClick={onClick} disabled={disabled}>
       {applied ? (
         <>
-          <Check className="mr-2 h-4 w-4" aria-hidden="true" />
+          <Check aria-hidden="true" />
           Applied
         </>
       ) : (
@@ -210,14 +210,14 @@ function CommonFieldsPanel() {
 
   return (
     <div className="space-y-6 p-4 md:p-6">
-      <p className="text-muted-foreground text-sm">
+      <p className="text-body-sm text-muted-foreground">
         The fields show the current values of the parts. Apply copies the
         non-empty fields to the selected parts; empty fields never overwrite
         what is already there.
       </p>
 
-      <div className="border-border bg-muted/5 dark:bg-muted/20 space-y-4 rounded-lg border p-4">
-        <h3 className="text-foreground text-sm font-medium">
+      <div className="border-border bg-page space-y-4 rounded-lg border p-4">
+        <h3 className="text-body text-foreground font-normal">
           Entity information
         </h3>
 
@@ -325,7 +325,7 @@ function CommonFieldsPanel() {
         />
 
         <div className="border-border flex flex-wrap items-center gap-4 border-t pt-4">
-          <span className="text-muted-foreground text-sm">Apply to:</span>
+          <span className="text-body-sm text-muted-foreground">Apply to:</span>
           <TargetCheckboxes
             groupId={`${groupId}-entity`}
             targets={targets}
@@ -346,8 +346,8 @@ function CommonFieldsPanel() {
         </div>
       </div>
 
-      <div className="border-border bg-muted/5 dark:bg-muted/20 space-y-4 rounded-lg border p-4">
-        <h3 className="text-foreground text-sm font-medium">
+      <div className="border-border bg-page space-y-4 rounded-lg border p-4">
+        <h3 className="text-body text-foreground font-normal">
           Applicable law and competent court
         </h3>
         <MarkdownField
@@ -365,7 +365,7 @@ function CommonFieldsPanel() {
           rows={3}
         />
         <div className="border-border flex flex-wrap items-center gap-4 border-t pt-4">
-          <span className="text-muted-foreground text-sm">Apply to:</span>
+          <span className="text-body-sm text-muted-foreground">Apply to:</span>
           <TargetCheckboxes
             groupId={`${groupId}-legal`}
             targets={[
@@ -389,8 +389,8 @@ function CommonFieldsPanel() {
         </div>
       </div>
 
-      <div className="border-border bg-muted/5 dark:bg-muted/20 space-y-4 rounded-lg border p-4">
-        <h3 className="text-foreground text-sm font-medium">
+      <div className="border-border bg-page space-y-4 rounded-lg border p-4">
+        <h3 className="text-body text-foreground font-normal">
           Consensus and incentive mechanisms
         </h3>
         <MarkdownField
@@ -408,7 +408,7 @@ function CommonFieldsPanel() {
           rows={2}
         />
         <div className="border-border flex flex-wrap items-center gap-4 border-t pt-4">
-          <span className="text-muted-foreground text-sm">Apply to:</span>
+          <span className="text-body-sm text-muted-foreground">Apply to:</span>
           <TargetCheckboxes
             groupId={`${groupId}-tech`}
             targets={[
@@ -459,24 +459,24 @@ export function CommonFieldsSection({
     <section
       id="section-commonFields"
       aria-labelledby={`${contentId}-title`}
-      className="border-primary/20 bg-card scroll-mt-20 rounded-xl border shadow-sm"
+      className="border-border bg-card scroll-mt-20 rounded-xl border"
     >
       <div
-        className={`hover:bg-muted/50 flex cursor-pointer items-center justify-between p-4 ${isExpanded ? 'border-primary/20 border-b' : ''}`}
+        className={`hover:bg-tint-weak ease-site flex cursor-pointer items-center justify-between gap-4 rounded-t-xl p-4 transition-colors duration-(--site-duration-fast) md:px-6 ${isExpanded ? 'border-border border-b' : 'rounded-b-xl'}`}
         onClick={() => setIsExpanded((value) => !value)}
       >
         <div className="min-w-0 flex-1">
           <h2
             id={`${contentId}-title`}
-            className="text-card-foreground text-lg font-semibold"
+            className="text-h5 text-card-foreground flex items-center gap-2"
           >
             <Layers
-              className="text-primary mr-2 inline-block h-4 w-4"
+              className="text-accent-text size-5 shrink-0"
               aria-hidden="true"
             />
             Common Fields
           </h2>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-body-sm text-muted-foreground mt-0.5">
             Optional: fill in repeating fields once and apply them to selected
             sections
           </p>
@@ -485,7 +485,7 @@ export function CommonFieldsSection({
           type="button"
           variant="ghost"
           size="icon"
-          className="text-muted-foreground h-8 w-8"
+          className="text-muted-foreground hover:text-foreground shrink-0"
           aria-expanded={isExpanded}
           aria-controls={contentId}
           aria-label={
@@ -497,16 +497,16 @@ export function CommonFieldsSection({
           }}
         >
           {isExpanded ? (
-            <ChevronUp className="h-4 w-4" aria-hidden="true" />
+            <ChevronUp aria-hidden="true" />
           ) : (
-            <ChevronDown className="h-4 w-4" aria-hidden="true" />
+            <ChevronDown aria-hidden="true" />
           )}
         </Button>
       </div>
 
       <div
         id={contentId}
-        className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+        className={`ease-site grid transition-[grid-template-rows] duration-(--site-duration-slow) motion-reduce:transition-none ${isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
         inert={!isExpanded}
         aria-hidden={!isExpanded}
       >

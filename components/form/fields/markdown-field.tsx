@@ -100,6 +100,13 @@ const SHORTCUTS = new Map<string, MarkdownAction>(
 const TOOL_BUTTON_CLASS =
   'text-muted-foreground hover:text-foreground size-8 p-0 pointer-coarse:size-11'
 
+// Write / Preview segmented toggle. The pressed button is raised onto the
+// page surface with a hairline and shadow and primary text, not colour alone.
+const VIEW_BUTTON_CLASS =
+  'text-body-xs text-muted-foreground hover:text-foreground h-8 gap-1 border px-3 has-[>svg]:px-2.5 pointer-coarse:h-11'
+const VIEW_BUTTON_ON =
+  'border-border bg-page text-foreground hover:bg-page shadow-xs'
+
 function openPreviewLinkInNewTab(event: MouseEvent<HTMLElement>) {
   if (!(event.target instanceof Element)) return
   const anchor = event.target.closest('a')
@@ -191,7 +198,7 @@ export function MarkdownField({
     >
       {(control) => (
         <div>
-          <div className="border-input bg-muted/50 flex flex-wrap items-center gap-x-0.5 gap-y-1 rounded-t-md border border-b-0 px-1 py-1">
+          <div className="border-input bg-tint-weak flex flex-wrap items-center gap-x-0.5 gap-y-1 rounded-t-md border border-b-0 p-1">
             <div
               role="toolbar"
               aria-label={`Formatting for ${label}`}
@@ -248,12 +255,7 @@ export function MarkdownField({
                 variant="ghost"
                 size="sm"
                 aria-pressed={!preview}
-                className={cn(
-                  'h-8 gap-1 px-2 text-xs pointer-coarse:h-11',
-                  !preview
-                    ? 'bg-background text-foreground shadow-xs'
-                    : 'text-muted-foreground hover:text-foreground'
-                )}
+                className={cn(VIEW_BUTTON_CLASS, !preview && VIEW_BUTTON_ON)}
                 onClick={() => {
                   setPreview(false)
                   requestAnimationFrame(() => textareaRef.current?.focus())
@@ -268,12 +270,7 @@ export function MarkdownField({
                 size="sm"
                 aria-pressed={preview}
                 aria-controls={previewId}
-                className={cn(
-                  'h-8 gap-1 px-2 text-xs pointer-coarse:h-11',
-                  preview
-                    ? 'bg-background text-foreground shadow-xs'
-                    : 'text-muted-foreground hover:text-foreground'
-                )}
+                className={cn(VIEW_BUTTON_CLASS, preview && VIEW_BUTTON_ON)}
                 onClick={() => setPreview(true)}
               >
                 <Eye aria-hidden="true" className="size-3.5" />
@@ -287,11 +284,11 @@ export function MarkdownField({
               id={previewId}
               role="region"
               aria-label={`Preview of ${label}`}
-              className="markdown-preview border-input rounded-b-md border bg-transparent px-3 py-2 text-base break-words md:text-sm"
+              className="markdown-preview border-input bg-page text-foreground rounded-b-md border px-3 py-2 text-base font-normal break-words"
               style={{ minHeight: `${rows * 1.5 + 1}rem` }}
             >
               {formattingDropped && (
-                <p className="text-muted-foreground mb-2 text-xs">
+                <p className="text-body-xs text-muted-foreground mb-2">
                   Formatting is not shown because this text is too long or
                   complex; it will be exported as plain text.
                 </p>

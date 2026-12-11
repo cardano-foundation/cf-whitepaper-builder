@@ -87,7 +87,7 @@ export function PartFSection() {
               {(control) => (
                 <div
                   {...control}
-                  className="border-border text-foreground/80 rounded-md border px-3 py-2 text-sm"
+                  className="border-border bg-tint-weak text-foreground flex min-h-10 items-center rounded-md border px-3 py-2 text-base font-normal"
                 >
                   Other crypto-asset white paper (OTHR)
                 </div>

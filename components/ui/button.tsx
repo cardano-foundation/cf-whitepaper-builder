@@ -5,31 +5,62 @@ import { type VariantProps, cva } from 'class-variance-authority'
 
 import { cn } from '@/lib/utils'
 
+// cardano.org DS buttons: pill, Chivo Light, colours from semantic tokens.
+// Hover / press use the shared 10% / 20% state layer (globals.css), focus uses
+// the global :focus-visible outline. Use at most one `accent` per view.
+// The full DS set (as on cips.cardano.org) is kept on purpose, so new UI
+// picks a DS variant rather than styling its own; not every one is used yet.
 const buttonVariants = cva(
-  "cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring focus-visible:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent font-light whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        destructive:
-          'bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
-        outline:
-          'border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50',
+        // DS Primary: brand blue in both themes
+        default: 'state-layer border-brand bg-brand text-on-brand',
+        // DS Secondary: text colour as fill (Obsidian in Light, Clarity in Dark)
         secondary:
-          'bg-secondary text-secondary-foreground hover:bg-secondary/80',
+          'state-layer border-secondary bg-secondary text-secondary-foreground',
+        // DS Accent: Photon with Obsidian text in both themes
+        accent:
+          'state-layer border-(--site-photon) bg-(--site-photon) text-(--site-obsidian)',
+        // DS Outline: accent border and text (blue in Light, Photon in Dark)
+        outline:
+          'state-layer border-accent-text bg-transparent text-accent-text',
+        // DS Ghost: weak tint fill with accent border and text
+        tint: 'state-layer border-accent-text bg-tint-weak text-accent-text',
+        // shadcn ghost, borderless: icon buttons and quiet actions. The open
+        // fill keys on data-state, not aria-expanded, so a disclosure toggle
+        // does not look pressed at rest.
         ghost:
-          'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
-        link: 'text-primary underline-offset-4 hover:underline',
+          'bg-transparent transition-colors duration-(--site-duration-fast) ease-site hover:bg-tint-weak hover:text-foreground active:bg-tint-strong data-[state=open]:bg-tint-strong',
+        link: 'rounded-sm text-accent-text underline decoration-1 underline-offset-[0.2em] hover:decoration-2',
+        // Danger fill: white text in Light, Obsidian in Dark (globals.css).
+        // Hover / press tint away from the label (black in Light, white in
+        // Dark) so the text keeps 4.5:1: a label-colour layer drops Light
+        // hover to 4.0:1 and Dark press to 4.2:1.
+        destructive:
+          'state-layer border-destructive bg-destructive text-destructive-foreground [--state-layer-tint:var(--site-black)] dark:[--state-layer-tint:var(--site-white)]',
       },
       size: {
-        default: 'h-9 px-4 py-2 has-[>svg]:px-3',
-        sm: 'h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5',
-        lg: 'h-10 rounded-md px-6 has-[>svg]:px-4',
+        // DS button: 50px, Body Base
+        lg: 'h-[50px] px-6 text-body has-[>svg]:px-5',
+        default: 'h-10 px-5 text-base has-[>svg]:px-4',
+        // dense UI: toolbars, filters, popovers
+        sm: 'h-8 gap-1.5 px-3.5 text-body-sm has-[>svg]:px-3',
         icon: 'size-9',
-        'icon-sm': 'size-8',
+        'icon-sm': "size-7 [&_svg:not([class*='size-'])]:size-3.5",
         'icon-lg': 'size-10',
       },
     },
+    compoundVariants: [
+      { variant: 'link', size: 'lg', className: 'h-auto px-0 has-[>svg]:px-0' },
+      {
+        variant: 'link',
+        size: 'default',
+        className: 'h-auto px-0 has-[>svg]:px-0',
+      },
+      { variant: 'link', size: 'sm', className: 'h-auto px-0 has-[>svg]:px-0' },
+    ],
     defaultVariants: {
       variant: 'default',
       size: 'default',
