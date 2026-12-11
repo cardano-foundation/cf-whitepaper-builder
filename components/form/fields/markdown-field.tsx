@@ -4,12 +4,15 @@ import {
   type KeyboardEvent,
   type MouseEvent,
   useCallback,
+  useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
 
 import {
   Bold,
+  Ellipsis,
   Eye,
   Heading2,
   Heading3,
@@ -19,8 +22,15 @@ import {
   ListOrdered,
   Pencil,
 } from 'lucide-react'
+import { flushSync } from 'react-dom'
 
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { Textarea } from '@/components/ui/textarea'
 import {
   Tooltip,
@@ -102,10 +112,45 @@ const TOOL_BUTTON_CLASS =
 
 // Write / Preview segmented toggle. The pressed button is raised onto the
 // page surface with a hairline and shadow and primary text, not colour alone.
+// When the field is too narrow for the labels next to every formatting button
+// (26rem with a mouse, 31.5rem on touch, where the buttons are 44px), the
+// toggle shows icons only, as square buttons; the label stays for screen
+// readers. The container is the field's wrapper (`@container` below).
 const VIEW_BUTTON_CLASS =
-  'text-body-xs text-muted-foreground hover:text-foreground h-8 gap-1 border px-3 has-[>svg]:px-2.5 pointer-coarse:h-11'
+  'text-body-xs text-muted-foreground hover:text-foreground h-8 gap-1 border has-[>svg]:px-2.5 pointer-coarse:h-11 not-pointer-coarse:@max-[26rem]:w-8 not-pointer-coarse:@max-[26rem]:has-[>svg]:px-0 pointer-coarse:@max-[31.5rem]:w-11 pointer-coarse:@max-[31.5rem]:has-[>svg]:px-0'
+const VIEW_LABEL_CLASS =
+  'not-pointer-coarse:@max-[26rem]:sr-only pointer-coarse:@max-[31.5rem]:sr-only'
 const VIEW_BUTTON_ON =
   'border-border bg-page text-foreground hover:bg-page shadow-xs'
+
+/**
+ * How many formatting buttons fit in the toolbar row next to the view toggle.
+ * The rest go into a "More formatting" menu, so the row never wraps. Measured
+ * from the rendered button size, so it follows the touch size and text zoom.
+ */
+function countFittingTools(
+  row: HTMLElement,
+  toolbar: HTMLElement,
+  view: HTMLElement
+): number | null {
+  const rowStyle = getComputedStyle(row)
+  const content =
+    row.clientWidth -
+    (parseFloat(rowStyle.paddingLeft) || 0) -
+    (parseFloat(rowStyle.paddingRight) || 0)
+  const button = toolbar.querySelector('button')
+  const size = button?.getBoundingClientRect().width ?? 0
+  // Not laid out (hidden ancestor, or a test DOM): keep the last count.
+  if (content <= 0 || size <= 0) return null
+  const gap = parseFloat(getComputedStyle(toolbar).columnGap) || 0
+  const rowGap = parseFloat(rowStyle.columnGap) || 0
+  // Half a pixel of slack for subpixel widths.
+  const available = content - view.getBoundingClientRect().width - rowGap + 0.5
+  const slots = Math.floor((available + gap) / (size + gap))
+  if (slots >= TOOLBAR_ITEMS.length) return TOOLBAR_ITEMS.length
+  // One slot goes to the "More formatting" button.
+  return Math.max(0, slots - 1)
+}
 
 function openPreviewLinkInNewTab(event: MouseEvent<HTMLElement>) {
   if (!(event.target instanceof Element)) return
@@ -130,8 +175,100 @@ export function MarkdownField({
   const text = value ?? ''
   const [preview, setPreview] = useState(false)
   const [activeTool, setActiveTool] = useState(0)
+  const [fittingTools, setFittingTools] = useState(TOOLBAR_ITEMS.length)
+  const fittingRef = useRef(TOOLBAR_ITEMS.length)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuOpenRef = useRef(false)
+  const [moreTipOpen, setMoreTipOpen] = useState(false)
+  // Set when the closing menu hands focus back to its button, so that focus
+  // does not open the tooltip (it would stay up until focus moves on).
+  const suppressMoreTipRef = useRef(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const rowRef = useRef<HTMLDivElement>(null)
+  const toolbarRef = useRef<HTMLDivElement>(null)
+  const viewRef = useRef<HTMLDivElement>(null)
   const toolRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const moreRef = useRef<HTMLButtonElement>(null)
+  // Toolbar index to focus after a resize removed the focused button.
+  const refocusRef = useRef<number | null>(null)
+  // Set when a "More formatting" item runs, so closing the menu leaves focus
+  // in the textarea instead of returning it to the menu button.
+  const menuActionRef = useRef(false)
+
+  // Fold the formatting buttons that do not fit into the menu, before paint.
+  useLayoutEffect(() => {
+    const row = rowRef.current
+    const toolbar = toolbarRef.current
+    const view = viewRef.current
+    if (!row || !toolbar || !view || typeof ResizeObserver === 'undefined') {
+      return
+    }
+    const apply = (count: number) => {
+      const total = TOOLBAR_ITEMS.length
+      // Keep the roving tab stop, and keyboard focus, on a button that is
+      // still there: the menu button moves when the count changes, and goes
+      // (with an open menu) when everything fits.
+      const focused = document.activeElement
+      let tabStop: number | null = null
+      let refocus = false
+      if (menuOpenRef.current) {
+        tabStop = count < total ? count : total - 1
+        if (count === total) {
+          menuOpenRef.current = false
+          setMenuOpen(false)
+          refocus = true
+        }
+      } else if (focused instanceof HTMLElement && toolbar.contains(focused)) {
+        if (focused === moreRef.current) {
+          tabStop = count < total ? count : total - 1
+          refocus = true
+        } else {
+          const toolIndex = TOOLBAR_ITEMS.findIndex(
+            (item) => item.label === focused.getAttribute('aria-label')
+          )
+          if (toolIndex >= count) {
+            tabStop = count
+            refocus = true
+          }
+        }
+      }
+      if (tabStop !== null) setActiveTool(tabStop)
+      refocusRef.current = refocus ? tabStop : null
+      fittingRef.current = count
+      setFittingTools(count)
+    }
+    const update = (fromObserver: boolean) => {
+      const count = countFittingTools(row, toolbar, view)
+      if (count === null || count === fittingRef.current) return
+      // Fewer buttons: re-render inside the observer callback, which runs
+      // before paint, so a narrowing field never shows a frame of buttons
+      // spilling over the view toggle. More buttons: the old set already
+      // fits, and a normal update avoids closing an open menu (and its
+      // scroll lock) mid-callback, which would trip a ResizeObserver loop.
+      if (fromObserver && count < fittingRef.current)
+        flushSync(() => apply(count))
+      else apply(count)
+    }
+    update(false)
+    // The view toggle changes width at its container query breakpoints and
+    // when the web font loads, so it is observed as well as the row.
+    const observer = new ResizeObserver(() => update(true))
+    observer.observe(row)
+    observer.observe(view)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (refocusRef.current === null) return
+    toolRefs.current[refocusRef.current]?.focus()
+    refocusRef.current = null
+  }, [fittingTools])
+
+  const visibleTools = TOOLBAR_ITEMS.slice(0, fittingTools)
+  const menuTools = TOOLBAR_ITEMS.slice(fittingTools)
+  // Roving tab stop over the visible buttons, then the menu button.
+  const lastTool = visibleTools.length + (menuTools.length > 0 ? 1 : 0) - 1
+  const currentTool = Math.min(activeTool, lastTool)
 
   const applyAction = useCallback(
     (action: MarkdownAction) => {
@@ -168,12 +305,15 @@ export function MarkdownField({
 
   // Toolbar pattern: one tab stop, arrow keys move between buttons.
   const handleToolbarKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const last = TOOLBAR_ITEMS.length - 1
+    // Keys pressed in the "More formatting" menu bubble here through the
+    // React tree (the menu is portaled); they belong to the menu.
+    if (!event.currentTarget.contains(event.target as Node)) return
+    const last = lastTool
     let next: number | null = null
     if (event.key === 'ArrowRight')
-      next = activeTool === last ? 0 : activeTool + 1
+      next = currentTool === last ? 0 : currentTool + 1
     else if (event.key === 'ArrowLeft')
-      next = activeTool === 0 ? last : activeTool - 1
+      next = currentTool === 0 ? last : currentTool - 1
     else if (event.key === 'Home') next = 0
     else if (event.key === 'End') next = last
     if (next === null) return
@@ -197,16 +337,20 @@ export function MarkdownField({
       className={className}
     >
       {(control) => (
-        <div>
-          <div className="border-input bg-tint-weak flex flex-wrap items-center gap-x-0.5 gap-y-1 rounded-t-md border border-b-0 p-1">
+        <div className="@container">
+          <div
+            ref={rowRef}
+            className="border-input bg-tint-weak flex items-center gap-x-0.5 rounded-t-md border border-b-0 p-1"
+          >
             <div
+              ref={toolbarRef}
               role="toolbar"
               aria-label={`Formatting for ${label}`}
               aria-controls={fieldId}
               onKeyDown={handleToolbarKeyDown}
-              className="flex flex-wrap items-center gap-0.5"
+              className="flex min-w-0 items-center gap-0.5"
             >
-              {TOOLBAR_ITEMS.map((item, index) => {
+              {visibleTools.map((item, index) => {
                 const tip = item.shortcut
                   ? `${item.label} (Ctrl or Cmd + ${item.shortcut})`
                   : item.label
@@ -221,7 +365,7 @@ export function MarkdownField({
                         variant="ghost"
                         size="icon-sm"
                         className={TOOL_BUTTON_CLASS}
-                        tabIndex={index === activeTool ? 0 : -1}
+                        tabIndex={index === currentTool ? 0 : -1}
                         aria-label={item.label}
                         aria-keyshortcuts={
                           item.shortcut
@@ -243,12 +387,91 @@ export function MarkdownField({
                   </Tooltip>
                 )
               })}
+
+              {menuTools.length > 0 && (
+                <DropdownMenu
+                  open={menuOpen}
+                  onOpenChange={(open) => {
+                    menuOpenRef.current = open
+                    setMenuOpen(open)
+                  }}
+                >
+                  <Tooltip
+                    open={moreTipOpen}
+                    onOpenChange={(open) => {
+                      if (open && suppressMoreTipRef.current) {
+                        suppressMoreTipRef.current = false
+                        return
+                      }
+                      setMoreTipOpen(open)
+                    }}
+                  >
+                    <TooltipTrigger asChild>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          ref={(el) => {
+                            toolRefs.current[visibleTools.length] = el
+                            moreRef.current = el
+                          }}
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          className={TOOL_BUTTON_CLASS}
+                          tabIndex={
+                            visibleTools.length === currentTool ? 0 : -1
+                          }
+                          aria-label="More formatting"
+                          onFocus={() => setActiveTool(visibleTools.length)}
+                        >
+                          <Ellipsis aria-hidden="true" className="size-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent side="top">More formatting</TooltipContent>
+                  </Tooltip>
+                  <DropdownMenuContent
+                    align="start"
+                    onCloseAutoFocus={(event) => {
+                      if (menuActionRef.current) {
+                        menuActionRef.current = false
+                        event.preventDefault()
+                        return
+                      }
+                      // Focus goes back to the menu button; keep its tooltip
+                      // closed for that focus only.
+                      suppressMoreTipRef.current = true
+                      requestAnimationFrame(() => {
+                        suppressMoreTipRef.current = false
+                      })
+                    }}
+                  >
+                    {menuTools.map((item) => (
+                      <DropdownMenuItem
+                        key={item.label}
+                        aria-keyshortcuts={
+                          item.shortcut
+                            ? `Control+${item.shortcut} Meta+${item.shortcut}`
+                            : undefined
+                        }
+                        onSelect={() => {
+                          menuActionRef.current = true
+                          applyAction(item.action)
+                        }}
+                      >
+                        <item.icon aria-hidden="true" />
+                        {item.label}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
             </div>
 
             <div
+              ref={viewRef}
               role="group"
               aria-label={`Editor view for ${label}`}
-              className="ml-auto flex items-center gap-0.5"
+              className="ml-auto flex shrink-0 items-center gap-0.5"
             >
               <Button
                 type="button"
@@ -262,7 +485,7 @@ export function MarkdownField({
                 }}
               >
                 <Pencil aria-hidden="true" className="size-3.5" />
-                Write
+                <span className={VIEW_LABEL_CLASS}>Write</span>
               </Button>
               <Button
                 type="button"
@@ -274,7 +497,7 @@ export function MarkdownField({
                 onClick={() => setPreview(true)}
               >
                 <Eye aria-hidden="true" className="size-3.5" />
-                Preview
+                <span className={VIEW_LABEL_CLASS}>Preview</span>
               </Button>
             </div>
           </div>
