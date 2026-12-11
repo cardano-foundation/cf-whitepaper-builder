@@ -1,7 +1,6 @@
 /* Landing hero art, all vector: the Figma home hero (Cardano Web 2026 file,
-   landing "Hero": Hero Shape swirl + 680px accent ellipse + noise) and
-   "Hero / Art" A (photon disc, glass lens, purple disc). Static and
-   decorative. Only the grain is a file (public/hero/noise.png). The theme
+   landing "Hero": Hero Shape swirl + 680px accent ellipse + noise). Static
+   and decorative. Only the grain is a file (public/hero/noise.png). The theme
    switches through tokens on html[data-theme], so there is no flash. Offsets
    are measured from the top of the landing <main>.
 
@@ -31,7 +30,9 @@
      1012px circles with angular gradients, at 50% group opacity, under a
      350px centre disc in the page colour. Every value is a fraction of the
      1899px Figma frame, so the shape scales with the box. The angular
-     gradients are the conic-gradient()s Figma's own SVG export writes. */
+     gradients are the conic-gradient()s Figma's own SVG export writes. On
+     desktop it sits high, so only its lower arcs show, curving down around
+     the heading. */
   .hero-art__shape {
     --hero-arc-cobalt: #0023eb;
     --hero-arc-lavender: #7d7aca;
@@ -40,7 +41,7 @@
     --hero-arc-periwinkle: #4b58d7;
     --hero-arc-iris: #6469d0;
     position: absolute;
-    top: 100px;
+    top: -1050px;
     left: 50%;
     width: 1500px;
     height: 1500px;
@@ -200,78 +201,6 @@
     );
   }
 
-  /* Hero / Art A cluster, tucked behind the action cards (desktop only). */
-  .hero-art__disc {
-    position: absolute;
-    border-radius: var(--site-radius-pill);
-  }
-  .hero-art__disc--purple {
-    top: 564px;
-    left: calc(50% - 440px);
-    width: 132px;
-    height: 132px;
-    background: var(--site-purple);
-  }
-  .hero-art__disc--photon {
-    top: 308px;
-    left: calc(50% + 318px);
-    width: 148px;
-    height: 148px;
-    background: var(--site-photon);
-  }
-  /* Glass lens: a soft clarity radial fill with a 1px light gradient ring on
-     ::before. The ring is masked to the 1px padding, so its purple stop never
-     tints the fill (purple over photon turns brown): over the photon disc the
-     lens reads lighter than the photon. No backdrop-filter, so it stays cheap. */
-  .hero-art__disc--lens {
-    top: 276px;
-    left: calc(50% + 398px);
-    width: 104px;
-    height: 104px;
-    background: radial-gradient(
-      circle at 30% 25%,
-      color-mix(in srgb, var(--site-clarity) 45%, transparent),
-      color-mix(in srgb, var(--site-clarity) 8%, transparent) 70%
-    );
-  }
-  .hero-art__disc--lens::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: linear-gradient(
-      150deg,
-      var(--site-clarity),
-      color-mix(in srgb, var(--site-purple) 45%, transparent) 60%,
-      color-mix(in srgb, var(--site-clarity) 80%, transparent)
-    );
-    -webkit-mask:
-      linear-gradient(black 0 0) content-box,
-      linear-gradient(black 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(black 0 0) content-box,
-      linear-gradient(black 0 0);
-    mask-composite: exclude;
-  }
-  html[data-theme='dark'] .hero-art__disc--lens {
-    background: radial-gradient(
-      circle at 30% 25%,
-      color-mix(in srgb, var(--site-clarity) 26%, transparent),
-      color-mix(in srgb, var(--site-clarity) 6%, transparent) 65%,
-      color-mix(in srgb, var(--site-clarity) 2%, transparent)
-    );
-  }
-  html[data-theme='dark'] .hero-art__disc--lens::before {
-    background: linear-gradient(
-      150deg,
-      color-mix(in srgb, var(--site-clarity) 80%, transparent),
-      color-mix(in srgb, var(--site-clarity) 8%, transparent) 55%,
-      color-mix(in srgb, var(--site-clarity) 40%, transparent)
-    );
-  }
-
   /* Grain: the Figma noise layer (its own 1080px noise image, cropped to a
      512px tile) at 2x pixel density, so every grain is one device pixel on a
      Retina screen and stays sharp; procedural SVG noise renders soft in
@@ -287,8 +216,9 @@
     opacity: 0.1;
   }
 
-  /* Phones and tablets (DS Mobile range): smaller swirl behind the chips and the
-     first card; no grain (as cardano.org), no disc cluster (20px gutters). */
+  /* Phones and tablets (DS Mobile range): the swirl sits high as on desktop,
+     sized so its lower arcs end just below the chips while the eye stays above
+     the hero; no grain (as cardano.org). */
   @media (max-width: 996px) {
     .hero-art {
       height: 884px;
@@ -300,10 +230,10 @@
       mask-image: linear-gradient(to bottom, black 564px, transparent 884px);
     }
     .hero-art__shape {
-      top: 254px;
-      width: 640px;
-      height: 640px;
-      margin-left: -320px;
+      top: -720px;
+      width: 1200px;
+      height: 1200px;
+      margin-left: -600px;
     }
     .hero-art__accent {
       top: 444px;
@@ -311,18 +241,16 @@
       height: 286px;
       margin-left: -143px;
     }
-    .hero-art__disc,
     .hero-art__noise {
       display: none;
     }
   }
 
-  /* Tablets (two-column action cards, which hide the middle of the phone
-     swirl): a larger swirl whose eye sits below the cards, as on desktop, so
-     its arcs frame the chips and the cards. */
+  /* Tablets: a shorter hero, so a slightly smaller swirl ends below the
+     chips. */
   @media (min-width: 640px) and (max-width: 996px) {
     .hero-art__shape {
-      top: 190px;
+      top: -700px;
       width: 1100px;
       height: 1100px;
       margin-left: -550px;
