@@ -4,17 +4,22 @@ import { type VariantProps, cva } from 'class-variance-authority'
 
 import { cn } from '@/lib/utils'
 
+// DS callout: raised surface, radius lg, hairline border with a 3px left rule
+// in the status tone. The tone sits on the rule and the icon only; title and
+// text stay primary / secondary text (status colours are not AA as text in
+// Light). Success and warning use the darker status-dot tones, which keep 3:1
+// on the raised surface in Light. Put a lucide icon first so the tone is not
+// colour-only.
 const alertVariants = cva(
-  'relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-lg border px-4 py-3 text-sm has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-0.5 [&>svg]:text-current',
+  'bg-raised text-body-sm text-foreground relative grid w-full grid-cols-[0_1fr] items-start gap-y-1 rounded-lg border border-l-[3px] px-4 py-3 has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-0.5',
   {
     variants: {
       variant: {
-        default: 'bg-card text-card-foreground',
-        info: 'border-primary/30 bg-primary/5 text-foreground [&>svg]:text-primary',
-        warning:
-          'border-amber-500/40 bg-amber-500/10 text-foreground [&>svg]:text-amber-700 dark:[&>svg]:text-amber-400',
-        destructive:
-          'border-destructive/40 bg-destructive/5 text-foreground [&>svg]:text-destructive',
+        default: 'border-l-border [&>svg]:text-muted-foreground',
+        info: 'border-l-status-info [&>svg]:text-status-info',
+        success: 'border-l-status-dot-success [&>svg]:text-status-dot-success',
+        warning: 'border-l-status-dot-warning [&>svg]:text-status-dot-warning',
+        destructive: 'border-l-destructive [&>svg]:text-destructive',
       },
     },
     defaultVariants: {
@@ -42,7 +47,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="alert-title"
       className={cn(
-        'col-start-2 min-h-4 font-medium tracking-tight',
+        'text-body-sm text-foreground col-start-2 min-h-4 font-semibold',
         className
       )}
       {...props}
@@ -58,7 +63,7 @@ function AlertDescription({
     <div
       data-slot="alert-description"
       className={cn(
-        'text-muted-foreground col-start-2 grid justify-items-start gap-1 text-sm [&_p]:leading-relaxed',
+        'text-body-sm text-muted-foreground col-start-2 grid justify-items-start gap-1 [&_p]:leading-relaxed',
         className
       )}
       {...props}

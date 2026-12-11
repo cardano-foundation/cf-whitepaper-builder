@@ -62,12 +62,12 @@ export function GeneralInfoSection() {
             hint="Your answer words statement 02 (Article 6(3) of Regulation (EU) 2023/1114) and decides whether Part A or Part C is reported. ESMA accepts exactly one of the two."
           />
           {role && (
-            <p className="text-muted-foreground text-sm" role="status">
+            <p className="text-body-sm text-muted-foreground" role="status">
               {ROLE_PARTS[role]}
             </p>
           )}
           {statement02 && (
-            <div className="border-border bg-muted/5 dark:bg-muted/20 text-foreground/70 rounded-lg border p-4 text-sm leading-relaxed">
+            <div className="border-border bg-page text-body-sm text-muted-foreground rounded-lg border p-4">
               {statement02}
             </div>
           )}
@@ -112,7 +112,7 @@ export function GeneralInfoSection() {
             {(control) => (
               <div
                 {...control}
-                className="border-border text-muted-foreground rounded-lg border border-dashed p-4 text-sm"
+                className="border-border bg-page text-body-sm text-muted-foreground rounded-lg border border-dashed p-4"
               >
                 {utility === false
                   ? 'Not applicable: reported as "false" because the crypto-asset is not a utility token (D.6).'

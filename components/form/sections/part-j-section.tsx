@@ -1,5 +1,7 @@
 'use client'
 
+import { AlertTriangle } from 'lucide-react'
+
 import { useWhitepaper } from '@/lib/context/whitepaper-context'
 import { bindField } from '@/lib/othr/form-binding'
 import { ENERGY_THRESHOLD_KWH, exceedsEnergyThreshold } from '@/lib/othr/rules'
@@ -244,14 +246,22 @@ export function PartJSection() {
         </Subsection>
 
         <Subsection title="Supplementary key indicators (S.10 to S.16)">
+          {/* Mandatory: warning icon and semibold primary text (the warning
+              colour is not AA as text in Light). */}
           <p
             className={
               aboveThreshold
-                ? 'text-sm font-medium text-amber-700 dark:text-amber-400'
-                : 'text-muted-foreground text-sm'
+                ? 'text-body-sm text-foreground flex items-start gap-2 font-semibold'
+                : 'text-body-sm text-muted-foreground'
             }
             role="status"
           >
+            {aboveThreshold && (
+              <AlertTriangle
+                aria-hidden="true"
+                className="text-status-dot-warning mt-0.5 size-4 shrink-0"
+              />
+            )}
             {aboveThreshold
               ? `Mandatory: the energy consumption in S.8 exceeds ${THRESHOLD} kWh.`
               : `Optional while the energy consumption in S.8 is ${THRESHOLD} kWh or less. If you report any of these indicators, also report its sources and methodologies.`}
@@ -267,7 +277,7 @@ export function PartJSection() {
         </Subsection>
 
         <Subsection title="Optional indicators (S.17 to S.36)">
-          <p className="text-muted-foreground text-sm">
+          <p className="text-body-sm text-muted-foreground">
             Optional. When you report an indicator, also report the matching
             sources and methodologies (S.33 to S.36).
           </p>

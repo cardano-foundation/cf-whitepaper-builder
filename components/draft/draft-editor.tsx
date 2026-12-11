@@ -10,7 +10,7 @@ import {
   useState,
 } from 'react'
 
-import { AlertTriangle, Layers, Save } from 'lucide-react'
+import { AlertCircle, AlertTriangle, Layers, Save } from 'lucide-react'
 
 import { RegulatoryTokenForm } from '@/components/form/regulatory-token-form'
 import {
@@ -129,12 +129,23 @@ function getFileLabel(data: WhitepaperData): {
   }
 }
 
-/** A failed JSON save, shown inside the dialog that started it. */
+/**
+ * A failed JSON save, shown inside the dialog that started it (or above the
+ * form). Danger is not AA as text in Light: the icon carries the tone, the
+ * message stays primary text.
+ */
 function DialogSaveError({ message }: { message: string | null }) {
   if (!message) return null
   return (
-    <p role="alert" className="text-destructive text-sm">
-      {message}
+    <p
+      role="alert"
+      className="text-body-sm text-foreground flex items-start gap-2"
+    >
+      <AlertCircle
+        aria-hidden="true"
+        className="text-destructive mt-0.5 size-4 shrink-0"
+      />
+      <span>{message}</span>
     </p>
   )
 }
@@ -562,10 +573,10 @@ export function DraftEditor({
     : null
 
   return (
-    <div className="bg-background flex h-dvh">
+    <div className="bg-page flex h-dvh">
       <a
         href="#draft-main"
-        className="focus:bg-background focus:text-foreground sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-md focus:border focus:px-3 focus:py-2 focus:text-sm focus:shadow"
+        className="focus:bg-page focus:text-foreground focus:text-body-sm sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-full focus:border focus:px-4 focus:py-2 focus:shadow-md"
       >
         Skip to the form
       </a>
@@ -604,15 +615,12 @@ export function DraftEditor({
           aria-label="White paper form"
           /* relative: absolutely positioned descendants (sr-only text) must
              use main as their containing block, or they extend the outer
-             column's scrollable overflow. */
-          className="bg-muted/30 relative flex-1 overflow-y-auto focus:outline-none"
+             column's scrollable overflow. No outline: main is only focused
+             as the skip link's target, never operated. */
+          className="bg-page relative flex-1 overflow-y-auto outline-none"
         >
           <div className="mx-auto max-w-4xl space-y-6 p-4 md:p-6 md:pr-20">
-            {saveError && (
-              <p role="alert" className="text-destructive text-sm">
-                {saveError}
-              </p>
-            )}
+            <DialogSaveError message={saveError} />
             <DraftNotices
               tokenType={data.tokenType}
               restoredAt={restoredAt}
@@ -644,23 +652,28 @@ export function DraftEditor({
           </div>
         </main>
 
-        <Button
-          variant="outline"
-          inert={!showFloatingButton}
-          aria-hidden={!showFloatingButton}
+        {/* The drop shadow sits on a wrapper: the button's hover state
+            layer is drawn with box-shadow too. */}
+        <div
           className={cn(
-            'border-primary/30 bg-card hover:bg-primary/10 absolute right-4 bottom-6 z-10 hidden h-9 items-center gap-1.5 rounded-full px-3.5 shadow-lg transition-all md:flex',
+            'ease-site absolute right-4 bottom-6 z-10 hidden rounded-full shadow-md transition-[opacity,translate] duration-(--site-duration-base) md:block',
             showFloatingButton
               ? 'translate-y-0 opacity-100'
               : 'pointer-events-none translate-y-4 opacity-0'
           )}
-          onClick={scrollToCommonFields}
         >
-          <Layers aria-hidden="true" className="text-primary h-3.5 w-3.5" />
-          <span className="text-primary text-xs font-medium">
+          <Button
+            variant="outline"
+            size="sm"
+            inert={!showFloatingButton}
+            aria-hidden={!showFloatingButton}
+            className="bg-page"
+            onClick={scrollToCommonFields}
+          >
+            <Layers aria-hidden="true" />
             Common Fields
-          </span>
-        </Button>
+          </Button>
+        </div>
       </div>
 
       {/* Keyed by draft: a loaded draft starts with a fresh dialog state
@@ -684,12 +697,13 @@ export function DraftEditor({
 
       {/* Leave confirmation */}
       <Dialog open={showLeaveDialog} onOpenChange={setShowLeaveDialog}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent>
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
+            <DialogTitle>
+              {/* Inline icon: it stays with the text when the title wraps. */}
               <AlertTriangle
                 aria-hidden="true"
-                className="h-5 w-5 text-amber-600"
+                className="text-status-dot-warning mr-2 inline-block size-5 align-[-0.15em]"
               />
               Leave this draft?
             </DialogTitle>
@@ -713,7 +727,7 @@ export function DraftEditor({
               }}
               disabled={saveStatus === 'saving'}
             >
-              <Save aria-hidden="true" className="h-4 w-4" />
+              <Save aria-hidden="true" />
               Save and leave
             </Button>
             <Button
@@ -736,7 +750,7 @@ export function DraftEditor({
           if (!open) setPendingLoad(null)
         }}
       >
-        <DialogContent className="sm:max-w-md">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>Replace the current draft?</DialogTitle>
             <DialogDescription>
@@ -749,7 +763,7 @@ export function DraftEditor({
           </DialogHeader>
           {pendingLoadMeta &&
             pendingLoad?.data.tokenType !== data.tokenType && (
-              <p className="text-foreground text-sm">
+              <p className="text-body-sm text-foreground">
                 {/* OTHR, ART and EMT all take "an". */}
                 The file is an{' '}
                 <strong>
@@ -769,7 +783,7 @@ export function DraftEditor({
               onClick={() => void confirmPendingLoad(true)}
               disabled={saveStatus === 'saving'}
             >
-              <Save aria-hidden="true" className="h-4 w-4" />
+              <Save aria-hidden="true" />
               Save current draft first
             </Button>
             <Button
@@ -789,7 +803,7 @@ export function DraftEditor({
           if (!open) setPendingConfirm(null)
         }}
       >
-        <DialogContent className="sm:max-w-md">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>
               {pendingConfirm?.kind === 'start-new'
@@ -817,7 +831,7 @@ export function DraftEditor({
                 else restoreSuperseded()
               }}
             >
-              <Save aria-hidden="true" className="h-4 w-4" />
+              <Save aria-hidden="true" />
               Save first
             </Button>
             <Button
@@ -844,8 +858,12 @@ export function DraftEditor({
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-destructive flex items-center gap-2">
-              <AlertTriangle aria-hidden="true" className="h-5 w-5" />
+            <DialogTitle>
+              {/* Inline icon: it stays with the text when the title wraps. */}
+              <AlertTriangle
+                aria-hidden="true"
+                className="text-destructive mr-2 inline-block size-5 align-[-0.15em]"
+              />
               The draft could not be loaded
             </DialogTitle>
             <DialogDescription>{loadError}</DialogDescription>

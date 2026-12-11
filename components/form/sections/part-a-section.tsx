@@ -58,7 +58,7 @@ export function EntityAddressFields({
   const key = `${part}.${kind}`
   return (
     <Subsection title={title}>
-      <p className="text-muted-foreground text-sm">{noLeiHint}</p>
+      <p className="text-body-sm text-muted-foreground">{noLeiHint}</p>
       <TextField
         {...bindField(getFieldState, `${key}.address`, 'Address')}
         value={address.address}
@@ -108,7 +108,7 @@ export function ManagementBodyFields({
   const { listRef, addRef, focusAfterRemoval } = useRowRemovalFocus()
   return (
     <Subsection title={`${code} Members of the management body`}>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-body-sm text-muted-foreground">
         Identity, business address and function of each member of the management
         body (Article 3(1), point (27), of Regulation (EU) 2023/1114).
       </p>
@@ -116,13 +116,13 @@ export function ManagementBodyFields({
         {members.map((member, index) => (
           <fieldset
             key={member.id}
-            className="border-border bg-background rounded-lg border p-4"
+            className="border-border bg-page rounded-lg border p-4"
           >
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex items-center justify-between gap-2">
               <legend
                 {...{ [ROW_HEADING_ATTRIBUTE]: '' }}
                 tabIndex={-1}
-                className={`text-foreground text-sm font-medium ${ROW_HEADING_CLASS}`}
+                className={ROW_HEADING_CLASS}
               >
                 Member #{index + 1}
               </legend>
@@ -135,10 +135,10 @@ export function ManagementBodyFields({
                     onRemove(index)
                     focusAfterRemoval(index)
                   }}
-                  className="text-destructive hover:bg-destructive/10 h-8"
+                  className="text-muted-foreground hover:text-foreground"
                   aria-label={`Remove member #${index + 1}`}
                 >
-                  <Trash2 className="mr-1 h-4 w-4" aria-hidden="true" />
+                  <Trash2 aria-hidden="true" className="text-destructive" />
                   Remove
                 </Button>
               )}
@@ -193,9 +193,9 @@ export function ManagementBodyFields({
           type="button"
           variant="outline"
           onClick={onAdd}
-          className="text-muted-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary w-full border-dashed"
+          className="w-full border-dashed"
         >
-          <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
+          <Plus aria-hidden="true" />
           Add management body member
         </Button>
       </div>
@@ -207,7 +207,7 @@ export function ManagementBodyFields({
 export function PartNotUsedNotice({ children }: { children: ReactNode }) {
   return (
     <div
-      className="border-border bg-muted/5 dark:bg-muted/20 text-muted-foreground rounded-lg border border-dashed p-4 text-sm"
+      className="border-border bg-page text-body-sm text-muted-foreground rounded-lg border border-dashed p-4"
       role="note"
     >
       {children}

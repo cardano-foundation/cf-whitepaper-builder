@@ -39,7 +39,7 @@ export default function AppleIcon() {
             width: d * scale,
             height: d * scale,
             borderRadius: '50%',
-            background: BRAND_COLORS.markOnLight,
+            background: BRAND_COLORS.foregroundLight,
           }}
         />
       ))}

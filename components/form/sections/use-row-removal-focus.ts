@@ -6,8 +6,10 @@ import { useRef } from 'react'
 export const ROW_HEADING_ATTRIBUTE = 'data-row-heading'
 
 /** Classes for a row heading that receives focus programmatically. */
+// Repeatable-row heading ("Member #2"): Body Small semibold. It is a focus
+// target after a row is removed; the global :focus-visible outline shows it.
 export const ROW_HEADING_CLASS =
-  'focus-visible:ring-ring rounded-sm outline-none focus-visible:ring-2'
+  'text-body-sm text-foreground rounded-sm font-semibold'
 
 /**
  * Keeps keyboard and screen-reader users in place when a row of a

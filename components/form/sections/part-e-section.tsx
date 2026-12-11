@@ -66,7 +66,7 @@ function AmountGroup({
   )
   return (
     <Subsection title={title}>
-      <p className="text-muted-foreground text-sm">{hint}</p>
+      <p className="text-body-sm text-muted-foreground">{hint}</p>
       <FieldGrid columns={2}>
         <NumberField
           {...amount}
@@ -502,7 +502,7 @@ export function PartESection() {
 
         {hasType && (
           <Subsection title="Trading platforms">
-            <p className="text-muted-foreground text-sm">
+            <p className="text-body-sm text-muted-foreground">
               Required for an admission to trading; optional for an offer to the
               public that also seeks admission to trading.
             </p>

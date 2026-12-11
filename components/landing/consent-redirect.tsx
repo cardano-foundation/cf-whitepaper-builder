@@ -5,6 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 
 import { ShieldAlert } from 'lucide-react'
 
+import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { hasValidConsent } from '@/lib/consent'
 
@@ -50,23 +51,25 @@ export function ConsentRedirect() {
     <>
       <div role="status" aria-live="polite">
         {declined && (
-          <div className="mb-8 flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex items-start gap-2 text-amber-800 dark:text-amber-200">
-              <ShieldAlert
-                className="mt-0.5 h-4 w-4 flex-shrink-0"
-                aria-hidden="true"
-              />
-              The editor opens only after you accept the Important Information
-              and the Specific Terms &amp; Disclaimers.
-            </p>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => setDeclinedKey(null)}
-            >
-              Review and accept
-            </Button>
-          </div>
+          // Opaque raised callout (it sits over the landing hero art); the
+          // warning tone is on the left rule and the icon only.
+          <Alert variant="warning" className="mb-8">
+            <ShieldAlert aria-hidden="true" />
+            <div className="col-start-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p>
+                The editor opens only after you accept the Important Information
+                and the Specific Terms &amp; Disclaimers.
+              </p>
+              <Button
+                size="sm"
+                variant="outline"
+                className="self-start sm:self-auto"
+                onClick={() => setDeclinedKey(null)}
+              >
+                Review and accept
+              </Button>
+            </div>
+          </Alert>
         )}
       </div>
       <ConsentDialog

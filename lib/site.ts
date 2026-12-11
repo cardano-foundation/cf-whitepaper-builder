@@ -29,31 +29,30 @@ export const BASE_OPEN_GRAPH = {
 } as const
 
 /**
- * Brand colours from app/globals.css (oklch converted to sRGB hex). Keep in
- * sync when the theme tokens change.
+ * cardano.org base brand colours (app/styles/tokens.css: --site-cardano-blue,
+ * --site-clarity, --site-obsidian). Hex is needed where CSS variables cannot
+ * be read: viewport.themeColor, the manifest, app/apple-icon.tsx,
+ * app/opengraph-image.tsx and app/global-error.tsx. lib/site.test.ts checks
+ * them against tokens.css.
  */
 export const BRAND_COLORS = {
-  /** Light --primary, oklch(0.52 0.2 255); white text on it is 5.6:1. */
-  primary: '#0063d7',
-  /** Dark --primary, oklch(0.68 0.19 255). */
-  primaryOnDark: '#3698ff',
-  /** Light --background, oklch(0.99 0 0). */
-  backgroundLight: '#fcfcfc',
-  /** Dark --background, oklch(0.14 0.01 260). */
-  backgroundDark: '#07090d',
-  /** Light --foreground, oklch(0.15 0.01 260). */
-  foregroundLight: '#090b0f',
-  /** Dark --foreground, oklch(0.95 0.005 260). */
-  foregroundDark: '#eceff2',
-  /** Dark --muted-foreground, oklch(0.68 0.01 260). */
-  mutedOnDark: '#95989f',
-  /** Glyph colour of public/favicons/icon-dark.png (the mark on light UI). */
-  markOnLight: '#272727',
+  /** --site-cardano-blue (--site-surface-brand). Clarity on it: 9.7:1. */
+  primary: '#0033ad',
+  /** --site-clarity (--site-text-on-brand). */
+  onPrimary: '#fffaf3',
+  /** --site-clarity: Light page surface. */
+  backgroundLight: '#fffaf3',
+  /** --site-obsidian: Dark page surface. */
+  backgroundDark: '#000629',
+  /** --site-obsidian: Light text and the mark on light surfaces. */
+  foregroundLight: '#000629',
+  /** --site-clarity: Dark text. */
+  foregroundDark: '#fffaf3',
 } as const
 
 /**
- * The brand mark (the dot pattern of public/favicons/icon-*.png) as rings of
- * dots on a 32x32 grid centred at (16, 16), traced from the favicon so that
+ * The Cardano mark (as in public/brand/favicon*.ico) as rings of dots on a
+ * 32x32 grid centred at (16, 16), traced from the favicon so that
  * larger icons can be drawn as vectors instead of upscaling a 32px bitmap.
  * Each ring has six dots, the first at `startAngle` degrees (0 = right,
  * clockwise), 60 degrees apart.

@@ -274,7 +274,7 @@ function TargetCheckboxes({
             />
             <Label
               htmlFor={fieldId}
-              className="cursor-pointer text-sm font-normal"
+              className="text-body-sm cursor-pointer font-normal"
             >
               {target.label}
             </Label>
@@ -461,21 +461,24 @@ export function RegulatoryCommonFieldsSection({
   return (
     <section
       id="section-commonFields"
-      className="border-primary/20 bg-card scroll-mt-20 rounded-xl border shadow-sm"
+      className="border-border bg-card scroll-mt-20 rounded-xl border"
     >
       <div
         className={cn(
-          'hover:bg-muted/50 flex cursor-pointer items-center justify-between p-4',
-          isExpanded && 'border-primary/20 border-b'
+          'hover:bg-tint-weak ease-site flex cursor-pointer items-center justify-between gap-4 rounded-t-xl p-4 transition-colors duration-(--site-duration-fast) md:px-6',
+          isExpanded ? 'border-border border-b' : 'rounded-b-xl'
         )}
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <div className="min-w-0 flex-1">
-          <h2 className="text-card-foreground text-lg font-semibold">
-            <Layers className="text-primary mr-2 inline-block h-4 w-4" />
+          <h2 className="text-h5 text-card-foreground flex items-center gap-2">
+            <Layers
+              className="text-accent-text size-5 shrink-0"
+              aria-hidden="true"
+            />
             Common Fields
           </h2>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-body-sm text-muted-foreground mt-0.5">
             Optional: fill in repeating fields once and apply them to selected
             sections
           </p>
@@ -484,7 +487,7 @@ export function RegulatoryCommonFieldsSection({
           type="button"
           variant="ghost"
           size="icon"
-          className="text-muted-foreground h-8 w-8"
+          className="text-muted-foreground hover:text-foreground shrink-0"
           aria-label={
             isExpanded ? 'Collapse Common Fields' : 'Expand Common Fields'
           }
@@ -492,9 +495,9 @@ export function RegulatoryCommonFieldsSection({
           aria-controls="regulatory-common-fields-content"
         >
           {isExpanded ? (
-            <ChevronUp className="h-4 w-4" />
+            <ChevronUp aria-hidden="true" />
           ) : (
-            <ChevronDown className="h-4 w-4" />
+            <ChevronDown aria-hidden="true" />
           )}
         </Button>
       </div>
@@ -502,12 +505,12 @@ export function RegulatoryCommonFieldsSection({
       <div
         id="regulatory-common-fields-content"
         inert={!isExpanded}
-        className={`grid transition-[grid-template-rows] duration-300 ease-out ${isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+        className={`ease-site grid transition-[grid-template-rows] duration-(--site-duration-slow) motion-reduce:transition-none ${isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
       >
         <div className="overflow-hidden">
           <div className="space-y-6 p-4 md:p-6">
-            <div className="border-border bg-muted/5 dark:bg-muted/20 space-y-4 rounded-lg border p-4">
-              <h3 className="text-foreground text-sm font-medium">
+            <div className="border-border bg-page space-y-4 rounded-lg border p-4">
+              <h3 className="text-body text-foreground font-normal">
                 Entity and token information
               </h3>
 
@@ -563,7 +566,9 @@ export function RegulatoryCommonFieldsSection({
               </FieldGrid>
 
               <div className="border-border flex flex-wrap items-center gap-4 border-t pt-4">
-                <span className="text-muted-foreground text-sm">Apply to:</span>
+                <span className="text-body-sm text-muted-foreground">
+                  Apply to:
+                </span>
                 <TargetCheckboxes
                   groupId={`${tokenType}-entity`}
                   targets={[
@@ -592,7 +597,7 @@ export function RegulatoryCommonFieldsSection({
                 >
                   {entityApplied === 'applied' ? (
                     <>
-                      <Check className="mr-2 h-4 w-4" />
+                      <Check aria-hidden="true" />
                       Applied
                     </>
                   ) : (
@@ -602,8 +607,8 @@ export function RegulatoryCommonFieldsSection({
               </div>
             </div>
 
-            <div className="border-border bg-muted/5 dark:bg-muted/20 space-y-4 rounded-lg border p-4">
-              <h3 className="text-foreground text-sm font-medium">Legal</h3>
+            <div className="border-border bg-page space-y-4 rounded-lg border p-4">
+              <h3 className="text-body text-foreground font-normal">Legal</h3>
 
               <TextBlockField
                 label="Applicable law"
@@ -628,7 +633,9 @@ export function RegulatoryCommonFieldsSection({
               />
 
               <div className="border-border flex flex-wrap items-center gap-4 border-t pt-4">
-                <span className="text-muted-foreground text-sm">Apply to:</span>
+                <span className="text-body-sm text-muted-foreground">
+                  Apply to:
+                </span>
                 <TargetCheckboxes
                   groupId={`${tokenType}-legal`}
                   targets={config.legal.targets}
@@ -654,7 +661,7 @@ export function RegulatoryCommonFieldsSection({
                 >
                   {legalApplied === 'applied' ? (
                     <>
-                      <Check className="mr-2 h-4 w-4" />
+                      <Check aria-hidden="true" />
                       Applied
                     </>
                   ) : (
@@ -664,8 +671,8 @@ export function RegulatoryCommonFieldsSection({
               </div>
             </div>
 
-            <div className="border-border bg-muted/5 dark:bg-muted/20 space-y-4 rounded-lg border p-4">
-              <h3 className="text-foreground text-sm font-medium">
+            <div className="border-border bg-page space-y-4 rounded-lg border p-4">
+              <h3 className="text-body text-foreground font-normal">
                 Technology
               </h3>
 
@@ -700,7 +707,9 @@ export function RegulatoryCommonFieldsSection({
               />
 
               <div className="border-border flex flex-wrap items-center gap-4 border-t pt-4">
-                <span className="text-muted-foreground text-sm">Apply to:</span>
+                <span className="text-body-sm text-muted-foreground">
+                  Apply to:
+                </span>
                 <TargetCheckboxes
                   groupId={`${tokenType}-technology`}
                   targets={config.technology.targets}
@@ -726,7 +735,7 @@ export function RegulatoryCommonFieldsSection({
                 >
                   {technologyApplied === 'applied' ? (
                     <>
-                      <Check className="mr-2 h-4 w-4" />
+                      <Check aria-hidden="true" />
                       Applied
                     </>
                   ) : (

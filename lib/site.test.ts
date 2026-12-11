@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -127,10 +129,43 @@ describe('brand constants', () => {
     return (hi + 0.05) / (lo + 0.05)
   }
 
-  it('uses a primary that white text can sit on (WCAG AA)', () => {
-    expect(contrast('#ffffff', BRAND_COLORS.primary)).toBeGreaterThanOrEqual(
-      4.5
+  it('uses a primary that its text colour can sit on (WCAG AA)', () => {
+    expect(
+      contrast(BRAND_COLORS.onPrimary, BRAND_COLORS.primary)
+    ).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('meets WCAG AA for page text in both themes', () => {
+    expect(
+      contrast(BRAND_COLORS.foregroundLight, BRAND_COLORS.backgroundLight)
+    ).toBeGreaterThanOrEqual(4.5)
+    expect(
+      contrast(BRAND_COLORS.foregroundDark, BRAND_COLORS.backgroundDark)
+    ).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('matches the design tokens in app/styles/tokens.css', () => {
+    const tokens = readFileSync(
+      join(__dirname, '../app/styles/tokens.css'),
+      'utf8'
     )
+    // The first match is the :root base palette.
+    const token = (name: string) =>
+      tokens.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1]
+    const blue = token('site-cardano-blue')
+    const clarity = token('site-clarity')
+    const obsidian = token('site-obsidian')
+    expect(blue).toBeDefined()
+    expect(clarity).toBeDefined()
+    expect(obsidian).toBeDefined()
+    const same = (a: string, b: string | undefined) =>
+      expect(a.toLowerCase()).toBe(b?.toLowerCase())
+    same(BRAND_COLORS.primary, blue)
+    same(BRAND_COLORS.onPrimary, clarity)
+    same(BRAND_COLORS.backgroundLight, clarity)
+    same(BRAND_COLORS.foregroundDark, clarity)
+    same(BRAND_COLORS.backgroundDark, obsidian)
+    same(BRAND_COLORS.foregroundLight, obsidian)
   })
 
   it('draws the brand mark inside its 32x32 grid', () => {

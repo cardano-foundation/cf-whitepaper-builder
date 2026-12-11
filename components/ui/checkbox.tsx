@@ -15,7 +15,10 @@ function Checkbox({
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        'peer border-input dark:bg-input/30 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive relative size-4 shrink-0 cursor-pointer rounded-[4px] border shadow-xs transition-shadow outline-none before:absolute before:-inset-1.5 focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',
+        // DS checkbox: 24px (22px on Mobile), radius 6, 1.5px border at 3:1,
+        // brand fill when checked (the lighter primary in Dark, where Cardano
+        // Blue is under 3:1 on Obsidian). The ::before enlarges the hit area.
+        'peer border-input bg-card data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-on-brand aria-invalid:border-destructive ease-site relative size-6 shrink-0 cursor-pointer rounded-sm border-[1.5px] transition-colors duration-(--site-duration-fast) before:absolute before:-inset-1.5 disabled:cursor-not-allowed disabled:opacity-50 max-lg:size-[22px] dark:data-[state=checked]:border-(--ifm-color-primary) dark:data-[state=checked]:bg-(--ifm-color-primary) dark:data-[state=checked]:text-(--site-obsidian)',
         className
       )}
       {...props}
@@ -24,7 +27,7 @@ function Checkbox({
         data-slot="checkbox-indicator"
         className="grid place-content-center text-current transition-none"
       >
-        <CheckIcon className="size-3.5" />
+        <CheckIcon className="size-4" strokeWidth={2.5} aria-hidden="true" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )
