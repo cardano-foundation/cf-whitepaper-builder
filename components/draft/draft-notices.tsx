@@ -42,10 +42,10 @@ function DismissButton({
     <Button
       variant="ghost"
       size="icon"
-      className="text-muted-foreground hover:text-foreground absolute top-2 right-2 h-8 w-8"
+      className="text-muted-foreground hover:text-foreground absolute top-2 right-2 size-8"
       onClick={onClick}
     >
-      <X aria-hidden="true" className="h-4 w-4" />
+      <X aria-hidden="true" />
       <span className="sr-only">{label}</span>
     </Button>
   )

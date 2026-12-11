@@ -27,6 +27,8 @@ export default function GlobalError({
         <title>{`Something went wrong \u00B7 ${SITE_NAME}`}</title>
         <meta name="robots" content="noindex, nofollow" />
         <meta name="color-scheme" content="light dark" />
+        {/* Clarity / Obsidian page colours per OS scheme (no tokens here). */}
+        <style>{`body{background:${BRAND_COLORS.backgroundLight};color:${BRAND_COLORS.foregroundLight}}@media (prefers-color-scheme:dark){body{background:${BRAND_COLORS.backgroundDark};color:${BRAND_COLORS.foregroundDark}}}`}</style>
       </head>
       <body
         style={{
@@ -43,10 +45,17 @@ export default function GlobalError({
         }}
       >
         <main style={{ maxWidth: '28rem', textAlign: 'center' }} role="alert">
-          <h1 style={{ fontSize: '1.5rem', fontWeight: 600, margin: 0 }}>
+          <h1
+            style={{
+              fontSize: '2.25rem',
+              fontWeight: 300,
+              lineHeight: 1.15,
+              margin: 0,
+            }}
+          >
             Something went wrong
           </h1>
-          <p style={{ marginTop: '0.75rem', lineHeight: 1.6, opacity: 0.75 }}>
+          <p style={{ marginTop: '1rem', lineHeight: 1.65, opacity: 0.8 }}>
             The {SITE_NAME} hit an unexpected error. The automatic save of your
             draft in this browser tab is kept, so you can try again or go to the
             home page and reopen the editor in this tab.
@@ -64,12 +73,12 @@ export default function GlobalError({
               type="button"
               onClick={() => retry()}
               style={{
-                padding: '0.5rem 1rem',
-                borderRadius: '0.375rem',
-                border: 'none',
-                // Theme primary: white text on it is 5.6:1 (WCAG AA).
+                padding: '0.625rem 1.25rem',
+                borderRadius: 999,
+                border: `1px solid ${BRAND_COLORS.primary}`,
+                // Cardano Blue: Clarity text on it is 9.7:1 (WCAG AA).
                 background: BRAND_COLORS.primary,
-                color: '#ffffff',
+                color: BRAND_COLORS.onPrimary,
                 font: 'inherit',
                 cursor: 'pointer',
               }}
@@ -81,8 +90,8 @@ export default function GlobalError({
             <a
               href="/"
               style={{
-                padding: '0.5rem 1rem',
-                borderRadius: '0.375rem',
+                padding: '0.625rem 1.25rem',
+                borderRadius: 999,
                 border: '1px solid currentColor',
                 color: 'inherit',
                 textDecoration: 'none',

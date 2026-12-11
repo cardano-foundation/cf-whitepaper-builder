@@ -73,6 +73,7 @@ Pure validators in `lib/validation/validators.ts` return `{ valid: boolean; erro
 - Legal links and labels come from `lib/links.ts` (`LEGAL_LINKS`, `EXTERNAL_LINKS`, `INTERNAL_LINKS`); do not hard-code them.
 - User-facing statements about data handling must match the code. If you change what is stored or sent, update `app/disclaimer/page.tsx` and bump `TERMS_VERSION`.
 - Do not describe the output as "compliant" or "regulation-ready"; describe what is actually checked.
-- `components/LightRays.tsx` is third-party code (React Bits, MIT + Commons Clause), and `components/ui/` comes from shadcn/ui (MIT); see `THIRD_PARTY_NOTICES.md`. List any new vendored code there.
+- The shadcn/ui components in `components/ui/` are third-party code (MIT); see `THIRD_PARTY_NOTICES.md`. List any new vendored code there.
 - Links that open a new tab (`target="_blank"`) end with `<span className="sr-only"> (opens in a new tab)</span>`.
-- UI components in `components/ui/` are shadcn/ui primitives. Change them in their files, not by overriding styles externally.
+- `components/ui/` holds the shadcn/ui primitives, restyled to the cardano.org design system, plus the in-house design-system primitives `tag.tsx` and `status-dot.tsx`. Change them in their files, not by overriding styles externally.
+- Design tokens: `app/styles/tokens.css` is a copy of the cips.cardano.org port of the cardano.org tokens and the only file allowed hex colours. The one exception is `BRAND_COLORS` in `lib/site.ts`, for the places that cannot read CSS variables (viewport theme colour, manifest, OG/Twitter image, apple icon). Use the semantic tokens through the Tailwind bridge in `app/globals.css`; the default Tailwind palette is disabled. The landing hero art is static CSS in `app/styles/hero-art.css`.

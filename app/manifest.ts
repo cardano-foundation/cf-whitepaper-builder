@@ -18,10 +18,10 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: 'en',
     background_color: BRAND_COLORS.backgroundLight,
     theme_color: BRAND_COLORS.backgroundLight,
-    // icon-192/512 are the brand mark (lib/site.ts BRAND_MARK_RINGS) drawn
-    // like app/apple-icon.tsx on an opaque light background.
+    // icon-192/512 are the Cardano mark (lib/site.ts BRAND_MARK_RINGS) drawn
+    // like app/apple-icon.tsx on an opaque Clarity background.
     icons: [
-      { src: '/favicon.ico', sizes: '16x16 32x32', type: 'image/x-icon' },
+      { src: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
       {
         src: '/favicons/icon-192.png',
         sizes: '192x192',

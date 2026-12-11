@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 
-import { X } from 'lucide-react'
+import { AlertCircle, X } from 'lucide-react'
 
+import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 
 import { FormField } from './form-field'
@@ -101,21 +102,30 @@ export function MultiSelectField({
                 const name = nameByCode.get(code) ?? `Unknown value: ${code}`
                 return (
                   <li key={code}>
+                    {/* DS Tag (sm) with a remove button. An unknown value
+                        gets a danger border and icon; its text says what is
+                        wrong, so the state is not colour-only. */}
                     <span
                       className={cn(
-                        'inline-flex max-w-full items-center gap-1 rounded-md border py-0.5 pr-0.5 pl-2 text-xs',
+                        'text-body-xs text-foreground inline-flex min-h-7 max-w-full items-center gap-1 rounded-full border py-0.5 pr-0.5 pl-3',
                         known
-                          ? 'bg-muted text-foreground border-transparent'
-                          : 'border-destructive text-destructive'
+                          ? 'border-border bg-tint-weak'
+                          : 'border-destructive bg-page pl-2'
                       )}
                     >
+                      {!known && (
+                        <AlertCircle
+                          aria-hidden="true"
+                          className="text-destructive size-3.5 shrink-0"
+                        />
+                      )}
                       <span className="truncate">{name}</span>
                       <button
                         id={chipId(code)}
                         type="button"
                         aria-label={`Remove ${name}`}
                         onClick={() => remove(code, index, chips)}
-                        className="hover:bg-foreground/10 focus-visible:ring-ring inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded outline-none focus-visible:ring-2 pointer-coarse:size-8"
+                        className="text-muted-foreground hover:bg-tint-strong hover:text-foreground ease-site inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-(--site-duration-fast) pointer-coarse:size-8"
                       >
                         <X aria-hidden="true" className="size-3.5" />
                       </button>
@@ -125,12 +135,14 @@ export function MultiSelectField({
               })}
             </ul>
           ) : (
-            <p className="text-muted-foreground text-xs">Nothing selected</p>
+            <p className="text-body-xs text-muted-foreground">
+              Nothing selected
+            </p>
           )}
 
           {showFilter && (
             <div>
-              <input
+              <Input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -138,7 +150,6 @@ export function MultiSelectField({
                 aria-controls={listId}
                 placeholder="Filter options"
                 autoComplete="off"
-                className="border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-3 py-1 text-base shadow-xs outline-none focus-visible:ring-[3px] md:text-sm"
               />
               <p className="sr-only" aria-live="polite" aria-atomic="true">
                 {query.trim()
@@ -157,7 +168,7 @@ export function MultiSelectField({
             // last chip; Tab moves on to the checkboxes.
             tabIndex={-1}
             className={cn(
-              'border-input dark:bg-input/30 focus-visible:ring-ring max-h-64 overflow-y-auto rounded-md border p-1 outline-none focus-visible:ring-2',
+              'border-input bg-page focus-visible:border-ring max-h-64 overflow-y-auto rounded-md border p-1 focus-visible:outline-offset-0',
               shownError && 'border-destructive'
             )}
           >
@@ -168,7 +179,7 @@ export function MultiSelectField({
                   <li key={option.code}>
                     <label
                       htmlFor={optionId(index)}
-                      className="hover:bg-accent has-[:focus-visible]:bg-accent flex min-h-8 cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm pointer-coarse:min-h-11"
+                      className="text-body-sm text-foreground hover:bg-tint-weak has-[:checked]:bg-tint-weak has-[:focus-visible]:bg-tint-strong flex min-h-9 cursor-pointer items-center gap-2.5 rounded-sm px-2 py-1.5 font-normal pointer-coarse:min-h-11"
                     >
                       <input
                         id={optionId(index)}
@@ -188,7 +199,7 @@ export function MultiSelectField({
                         // description when focus moves to an option.
                         aria-describedby={control['aria-describedby']}
                         aria-invalid={control['aria-invalid']}
-                        className="accent-primary focus-visible:outline-ring size-4 shrink-0 cursor-pointer rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2"
+                        className="accent-brand size-4 shrink-0 cursor-pointer dark:accent-(--ifm-color-primary)"
                       />
                       <span>{option.name}</span>
                     </label>
@@ -196,7 +207,7 @@ export function MultiSelectField({
                 )
               })}
               {visible.length === 0 && (
-                <li className="text-muted-foreground px-2 py-1.5 text-sm">
+                <li className="text-body-sm text-muted-foreground px-2 py-1.5">
                   No options match &ldquo;{query.trim()}&rdquo;
                 </li>
               )}

@@ -4,3 +4,6 @@ node_modules
 *.xhtml
 .venv
 *.arelle.log
+# Copy of the cips.cardano.org design tokens: keep identical to
+# cf-cip-frontend/app/styles/tokens.css (apart from its header comment)
+app/styles/tokens.css

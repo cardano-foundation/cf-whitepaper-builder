@@ -1,8 +1,9 @@
 import Link from 'next/link'
 
-import { ArrowLeft, Scale } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 
 import { Footer } from '@/components/shared/footer'
+import { SiteLockup } from '@/components/shared/site-lockup'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 
@@ -21,57 +22,35 @@ export function LegalPageLayout({
   children,
 }: LegalPageLayoutProps) {
   return (
-    <div className="bg-background relative flex min-h-screen flex-col">
-      {/* Subtle background pattern */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="from-primary/5 absolute -top-1/2 left-0 h-full w-full bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] via-transparent to-transparent" />
-        <div className="from-primary/5 absolute right-0 -bottom-1/2 h-full w-full bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] via-transparent to-transparent" />
-      </div>
-
-      {/* Header */}
-      <header className="border-border bg-background/80 relative z-10 border-b px-6 py-4 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 rounded-lg">
-            <div className="bg-primary flex h-10 w-10 items-center justify-center rounded-lg">
-              <Scale
-                className="text-primary-foreground h-5 w-5"
-                aria-hidden="true"
-              />
-            </div>
-            <div>
-              <p className="text-foreground text-lg font-semibold tracking-tight">
-                MiCA White Paper Generator
-              </p>
-              <p className="text-muted-foreground text-xs">
-                MiCA white papers made easy
-              </p>
-            </div>
-          </Link>
+    <div className="bg-page flex min-h-screen flex-col">
+      <header className="bg-page border-b px-6 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+          <SiteLockup href="/" as="p" />
           <ThemeToggle />
         </div>
       </header>
 
       {/* Main content */}
-      <main className="relative z-10 flex flex-1 flex-col px-6 py-8">
-        <div className="mx-auto w-full max-w-3xl">
-          <Button variant="ghost" size="sm" className="mb-6" asChild>
+      <main className="flex flex-1 flex-col px-6 pt-8 pb-16 lg:pt-12">
+        <div className="mx-auto w-full max-w-(--site-measure)">
+          <Button variant="ghost" size="sm" className="mb-8 -ml-3" asChild>
             <Link href="/">
-              <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
+              <ArrowLeft aria-hidden="true" />
               Back to Home
             </Link>
           </Button>
 
-          <h1 className="text-foreground text-3xl font-bold tracking-tight">
-            {title}
-          </h1>
+          <h1 className="text-h1 text-foreground text-balance">{title}</h1>
           {lastUpdated ? (
-            <p className="text-muted-foreground mt-2 text-sm">
+            <p className="text-body-sm text-muted-foreground mt-3">
               Last updated:{' '}
               <time dateTime={lastUpdated}>{formatLegalDate(lastUpdated)}</time>
             </p>
           ) : null}
 
-          <div className="text-muted-foreground mt-8">{children}</div>
+          <div className="text-body text-foreground mt-10 lg:mt-12">
+            {children}
+          </div>
         </div>
       </main>
 

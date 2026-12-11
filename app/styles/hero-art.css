@@ -1,0 +1,217 @@
+/* Landing hero art. Figma "Hero / Home" (621:3187): Hero Shape swirl + 680px
+   accent circle + grain; "Hero / Art" A (667:3891): photon disc, glass lens,
+   purple disc. Static and decorative. Assets: public/hero/ (from cardano.org
+   static/img/web2026/hero/). Theme via html[data-theme], so there is no flash.
+   Offsets are measured from the top of the landing <main>.
+
+   Imported by globals.css after the tokens. In `components`, so it sits above
+   `base`. */
+@layer components {
+  .hero-art {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 844px;
+    overflow: hidden;
+    pointer-events: none;
+    contain: layout paint;
+    /* Own opaque page surface: the blend modes below need an opaque backdrop
+       inside this group (the mask makes it an isolated group). The mask fades
+       the whole group into the identical page colour of <main>. */
+    background-color: var(--site-surface-page);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      black 484px,
+      transparent 844px
+    );
+    mask-image: linear-gradient(to bottom, black 484px, transparent 844px);
+  }
+
+  /* 1500px swirl, centred. The WebP is baked on a page colour that is 1-2 RGB
+     units off the token (lossy), so `darken` (Light) / `lighten` (Dark) keep the
+     token colour exactly where the asset is "background" and no square edge
+     shows. The radial mask cuts the grey centre disc of the Light asset (in Dark
+     it is page-coloured anyway), so the eye is clean in both themes. */
+  .hero-art__shape {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    width: 1500px;
+    height: 1500px;
+    margin-left: -750px;
+    background: url('/hero/home-shape-light.webp') center / 100% 100% no-repeat;
+    mix-blend-mode: darken;
+    -webkit-mask-image: radial-gradient(
+      circle closest-side,
+      transparent 18.8%,
+      black 19.4%
+    );
+    mask-image: radial-gradient(
+      circle closest-side,
+      transparent 18.8%,
+      black 19.4%
+    );
+  }
+  html[data-theme='dark'] .hero-art__shape {
+    background-image: url('/hero/home-shape-dark.webp');
+    mix-blend-mode: lighten;
+  }
+
+  /* 680px accent circle box; the asset is pre-blurred and spreads 177.51% past
+     the box on each side (cardano.org WelcomeHero geometry). */
+  .hero-art__accent {
+    position: absolute;
+    top: 394px;
+    left: 50%;
+    width: 680px;
+    height: 680px;
+    margin-left: -340px;
+  }
+  .hero-art__accent::before {
+    content: '';
+    position: absolute;
+    inset: -177.51%;
+    background: url('/hero/home-accent-circle.webp') center / 100% 100%
+      no-repeat;
+  }
+
+  /* Hero / Art A cluster, tucked behind the action cards (desktop only). */
+  .hero-art__disc {
+    position: absolute;
+    border-radius: var(--site-radius-pill);
+  }
+  .hero-art__disc--purple {
+    top: 564px;
+    left: calc(50% - 440px);
+    width: 132px;
+    height: 132px;
+    background: var(--site-purple);
+  }
+  .hero-art__disc--photon {
+    top: 308px;
+    left: calc(50% + 318px);
+    width: 148px;
+    height: 148px;
+    background: var(--site-photon);
+  }
+  /* Glass lens: a soft clarity radial fill with a 1px light gradient ring on
+     ::before. The ring is masked to the 1px padding, so its purple stop never
+     tints the fill (purple over photon turns brown): over the photon disc the
+     lens reads lighter than the photon. No backdrop-filter, so it stays cheap. */
+  .hero-art__disc--lens {
+    top: 276px;
+    left: calc(50% + 398px);
+    width: 104px;
+    height: 104px;
+    background: radial-gradient(
+      circle at 30% 25%,
+      color-mix(in srgb, var(--site-clarity) 45%, transparent),
+      color-mix(in srgb, var(--site-clarity) 8%, transparent) 70%
+    );
+  }
+  .hero-art__disc--lens::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      150deg,
+      var(--site-clarity),
+      color-mix(in srgb, var(--site-purple) 45%, transparent) 60%,
+      color-mix(in srgb, var(--site-clarity) 80%, transparent)
+    );
+    -webkit-mask:
+      linear-gradient(black 0 0) content-box,
+      linear-gradient(black 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(black 0 0) content-box,
+      linear-gradient(black 0 0);
+    mask-composite: exclude;
+  }
+  html[data-theme='dark'] .hero-art__disc--lens {
+    background: radial-gradient(
+      circle at 30% 25%,
+      color-mix(in srgb, var(--site-clarity) 26%, transparent),
+      color-mix(in srgb, var(--site-clarity) 6%, transparent) 65%,
+      color-mix(in srgb, var(--site-clarity) 2%, transparent)
+    );
+  }
+  html[data-theme='dark'] .hero-art__disc--lens::before {
+    background: linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--site-clarity) 80%, transparent),
+      color-mix(in srgb, var(--site-clarity) 8%, transparent) 55%,
+      color-mix(in srgb, var(--site-clarity) 40%, transparent)
+    );
+  }
+
+  /* Grain: the Figma 40% noise overlay as cardano.org tuned it for the web. It
+     must stay inside .hero-art, above an opaque backdrop: outside an isolated
+     group with a page background, soft-light shows as flat grey. */
+  .hero-art__noise {
+    position: absolute;
+    inset: 0;
+    background: url('/hero/noise.webp') center / 520.8px 520.8px;
+    mix-blend-mode: soft-light;
+    opacity: 0.16;
+  }
+  html[data-theme='dark'] .hero-art__noise {
+    opacity: 0.24;
+  }
+
+  /* Phones and tablets (DS Mobile range): smaller swirl behind the chips and the
+     first card; no grain (as cardano.org), no disc cluster (20px gutters). */
+  @media (max-width: 996px) {
+    .hero-art {
+      height: 884px;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 564px,
+        transparent 884px
+      );
+      mask-image: linear-gradient(to bottom, black 564px, transparent 884px);
+    }
+    .hero-art__shape {
+      top: 254px;
+      width: 640px;
+      height: 640px;
+      margin-left: -320px;
+    }
+    .hero-art__accent {
+      top: 444px;
+      width: 286px;
+      height: 286px;
+      margin-left: -143px;
+    }
+    .hero-art__disc,
+    .hero-art__noise {
+      display: none;
+    }
+  }
+
+  /* Tablets (two-column action cards, which hide the middle of the phone
+     swirl): a larger swirl whose eye sits below the cards, as on desktop, so
+     its arcs frame the chips and the cards. */
+  @media (min-width: 640px) and (max-width: 996px) {
+    .hero-art__shape {
+      top: 190px;
+      width: 1100px;
+      height: 1100px;
+      margin-left: -550px;
+    }
+    .hero-art__accent {
+      top: 405px;
+      width: 500px;
+      height: 500px;
+      margin-left: -250px;
+    }
+  }
+
+  /* Decorative only: drop it in Windows High Contrast and in print. */
+  @media (forced-colors: active), print {
+    .hero-art {
+      display: none;
+    }
+  }
+}

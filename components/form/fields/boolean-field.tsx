@@ -34,8 +34,11 @@ interface BooleanFieldProps {
   className?: string
 }
 
+// Yes / No option: a field-sized box (input border, page well). Selected:
+// accent border, weak tint and primary text, plus the filled native radio, so
+// the choice is not shown by colour alone.
 const OPTION_CLASS =
-  'border-input dark:bg-input/30 has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:checked]:text-foreground has-[:focus-visible]:border-ring has-[:focus-visible]:ring-ring/50 relative inline-flex min-h-9 min-w-20 cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm shadow-xs transition-[color,box-shadow] select-none has-[:focus-visible]:ring-[3px] pointer-coarse:min-h-11'
+  'border-input bg-page text-body-sm text-muted-foreground has-[:checked]:border-accent-text has-[:checked]:bg-tint-weak has-[:checked]:text-foreground ease-site relative inline-flex min-h-10 min-w-20 cursor-pointer items-center gap-2 rounded-md border px-3 py-2 font-normal transition-[color,background-color,border-color] duration-(--site-duration-fast) select-none hover:border-accent-text pointer-coarse:min-h-11'
 
 export function BooleanField({
   label,
@@ -67,7 +70,7 @@ export function BooleanField({
         className={className}
       >
         {(control) => (
-          <div className="border-border bg-muted/5 dark:bg-muted/20 rounded-lg border p-4">
+          <div className="border-border bg-page rounded-lg border p-4">
             <div className="flex items-start gap-3">
               <Checkbox
                 {...control}
@@ -76,12 +79,12 @@ export function BooleanField({
                   required ? undefined : (state) => onChange(state === true)
                 }
                 aria-readonly={required || undefined}
-                className={cn('mt-1', required && 'cursor-default')}
+                className={cn(required && 'cursor-default')}
               />
               <Label
                 htmlFor={fieldId}
                 className={cn(
-                  'text-sm leading-relaxed font-normal',
+                  'text-body-sm font-normal',
                   required
                     ? 'text-foreground cursor-default'
                     : 'text-muted-foreground cursor-pointer'
@@ -119,7 +122,7 @@ export function BooleanField({
             <Label
               id={optionLabelId}
               htmlFor={fieldId}
-              className="text-muted-foreground cursor-pointer text-sm font-normal"
+              className="text-body-sm text-muted-foreground cursor-pointer font-normal"
             >
               {yesLabel}
             </Label>
@@ -156,16 +159,12 @@ export function BooleanField({
             aria-required={required || undefined}
             // Focus target for "go to field" links; Tab goes to the radios.
             tabIndex={-1}
-            className="flex flex-wrap gap-2 outline-none"
+            className="flex flex-wrap gap-2 rounded-md"
           >
             {choices.map((choice) => (
               <label
                 key={String(choice.value)}
-                className={cn(
-                  OPTION_CLASS,
-                  error && 'border-destructive',
-                  'text-muted-foreground'
-                )}
+                className={cn(OPTION_CLASS, error && 'border-destructive')}
               >
                 <input
                   type="radio"
@@ -177,14 +176,16 @@ export function BooleanField({
                   // description (hint, error) when focus moves to a radio.
                   // The invalid state stays on the radiogroup (ARIA 1.2).
                   aria-describedby={control['aria-describedby']}
-                  className="accent-primary size-4 shrink-0 cursor-pointer outline-none"
+                  className="accent-brand size-4 shrink-0 cursor-pointer dark:accent-(--ifm-color-primary)"
                 />
                 {choice.label}
               </label>
             ))}
           </div>
           {current === null && (
-            <span className="text-muted-foreground text-xs">Not answered</span>
+            <span className="text-body-xs text-muted-foreground">
+              Not answered
+            </span>
           )}
         </div>
       )}

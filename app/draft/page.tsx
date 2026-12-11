@@ -37,8 +37,8 @@ function useConsentState(): ConsentState {
 
 function DraftPlaceholder({ message }: { message: string }) {
   return (
-    <div className="bg-background flex min-h-dvh items-center justify-center">
-      <p role="status" className="text-muted-foreground text-sm">
+    <div className="bg-page flex min-h-dvh items-center justify-center">
+      <p role="status" className="text-body-sm text-muted-foreground">
         {message}
       </p>
     </div>

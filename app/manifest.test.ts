@@ -33,8 +33,7 @@ describe('manifest', () => {
   it.each(icons.map((icon) => [icon.src, icon] as const))(
     '%s exists with the declared sizes',
     (src, icon) => {
-      const file = src === '/favicon.ico' ? 'app/favicon.ico' : `public${src}`
-      const bytes = readFileSync(join(ROOT, file))
+      const bytes = readFileSync(join(ROOT, `public${src}`))
       const declared = (icon.sizes ?? '').split(' ').sort()
       const actual =
         icon.type === 'image/x-icon' ? icoSizes(bytes).sort() : [pngSize(bytes)]

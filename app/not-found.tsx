@@ -21,18 +21,23 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="bg-background flex min-h-screen items-center justify-center px-6 py-16">
-      <div className="max-w-md text-center">
-        <p className="text-primary text-sm font-semibold">404</p>
-        <h1 className="text-foreground mt-2 text-2xl font-semibold tracking-tight">
+    <main className="bg-page flex min-h-screen items-center justify-center px-6 py-16">
+      <div className="w-full max-w-xl min-w-0 text-center">
+        <p className="text-eyebrow eyebrow text-accent-text">404</p>
+        <h1 className="text-h1 text-foreground mt-4 text-balance">
           Page not found
         </h1>
-        <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+        <p className="text-body text-muted-foreground mx-auto mt-4 max-w-(--site-measure) text-pretty">
           The page you are looking for does not exist or has moved. Drafts are
           kept only in your browser; this page does not change them.
         </p>
         <div className="mt-8 flex justify-center">
-          <Button asChild>
+          {/* Wraps on narrow screens (320px) instead of overflowing. */}
+          <Button
+            asChild
+            size="lg"
+            className="h-auto min-h-[50px] max-w-full py-3 text-center whitespace-normal"
+          >
             <Link href="/">Go to the {SITE_NAME}</Link>
           </Button>
         </div>

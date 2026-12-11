@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { type FormEvent, useId, useRef, useState } from 'react'
 
+import { AlertCircle, CheckCircle2 } from 'lucide-react'
+
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -46,6 +48,11 @@ interface FeedbackDialogProps {
 }
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
+
+// Danger is not AA as text in Light: the icon carries the tone, the message
+// stays primary text.
+const errorTextClass = 'text-body-sm text-foreground flex items-start gap-2'
+const errorIconClass = 'text-destructive mt-1 size-4 shrink-0'
 
 const STATUS_MESSAGES: Record<number, string> = {
   400: 'Please check your feedback and try again.',
@@ -199,6 +206,8 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
 
   const submitting = status === 'submitting'
   const messageLength = message.trim().length
+  const messageTooShort =
+    messageLength > 0 && messageLength < FEEDBACK_LIMITS.messageMin
   const serverMessageError = status === 'error' && errorField === 'message'
   const messageInvalid = Boolean(messageError) || serverMessageError
   const messageErrorRef = messageError
@@ -224,10 +233,14 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
         {status === 'success' ? (
           <>
             <div className="py-6 text-center" role="status">
-              <p className="text-foreground mb-1 font-medium">
+              <CheckCircle2
+                aria-hidden="true"
+                className="text-status-dot-success mx-auto mb-3 size-8"
+              />
+              <p className="text-body text-foreground mb-1 font-semibold">
                 Thank you for your feedback.
               </p>
-              <p className="text-muted-foreground text-sm">
+              <p className="text-body-sm text-muted-foreground">
                 Your submission has been received.
               </p>
             </div>
@@ -271,7 +284,10 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
               <div className="space-y-2">
                 <Label htmlFor={messageId}>
                   Message{' '}
-                  <span className="text-destructive" aria-hidden="true">
+                  <span
+                    className="text-foreground font-semibold"
+                    aria-hidden="true"
+                  >
                     *
                   </span>
                 </Label>
@@ -298,12 +314,16 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
                 <p
                   id={counterId}
                   className={cn(
-                    'text-muted-foreground text-right text-xs tabular-nums',
-                    messageLength > 0 &&
-                      messageLength < FEEDBACK_LIMITS.messageMin &&
-                      'text-destructive'
+                    'text-body-xs text-muted-foreground flex items-center justify-end gap-1.5 tabular-nums',
+                    messageTooShort && 'text-foreground'
                   )}
                 >
+                  {messageTooShort && (
+                    <AlertCircle
+                      aria-hidden="true"
+                      className="text-destructive size-3.5 shrink-0"
+                    />
+                  )}
                   {messageLength} / {FEEDBACK_LIMITS.messageMax} characters
                 </p>
               </div>
@@ -327,23 +347,21 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
             </fieldset>
 
             {messageError && (
-              <p
-                id={messageErrorId}
-                role="alert"
-                className="text-destructive text-sm"
-              >
-                {messageError}
+              <p id={messageErrorId} role="alert" className={errorTextClass}>
+                <AlertCircle aria-hidden="true" className={errorIconClass} />
+                <span>{messageError}</span>
               </p>
             )}
             {status === 'error' && errorMessage && (
-              <p id={errorId} role="alert" className="text-destructive text-sm">
-                {errorMessage}
+              <p id={errorId} role="alert" className={errorTextClass}>
+                <AlertCircle aria-hidden="true" className={errorIconClass} />
+                <span>{errorMessage}</span>
               </p>
             )}
 
             <p
               id={noticeId}
-              className="text-muted-foreground bg-muted/50 rounded-md px-3 py-2 text-xs leading-relaxed"
+              className="bg-raised text-body-xs text-muted-foreground rounded-lg border px-3 py-2.5"
             >
               When you submit, the feedback type and your message are sent to
               this site&apos;s server and stored as an issue in this tool&apos;s
@@ -354,7 +372,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
                 href={INTERNAL_LINKS.toolPrivacy}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground underline underline-offset-2"
+                className="text-accent-text rounded-sm underline decoration-1 underline-offset-[0.2em] hover:decoration-2"
               >
                 Privacy information
                 <span className="sr-only"> (opens in a new tab)</span>

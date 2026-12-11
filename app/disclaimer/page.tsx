@@ -10,12 +10,15 @@ export const metadata: Metadata = {
     'The Specific Terms & Disclaimers for the MiCA White Paper Generator: permitted use, beta templates, language, what the tool stores and sends, and limits of liability.',
 }
 
+// DS content links: accent text (blue in Light, Photon in Dark), always
+// underlined so colour is not the only cue; thicker underline on hover.
 const linkClass =
-  'text-primary cursor-pointer underline underline-offset-2 hover:text-primary/80 transition-colors'
+  'text-accent-text cursor-pointer rounded-sm underline decoration-1 underline-offset-[0.2em] hover:decoration-2'
 
-const sectionClass = 'mb-8 scroll-mt-8'
-const headingClass = 'text-foreground mb-3 text-lg font-semibold'
-const subheadingClass = 'text-foreground mt-5 mb-2 text-base font-semibold'
+const sectionClass = 'mb-12 scroll-mt-8'
+const headingClass = 'text-h4 text-foreground mb-4 text-balance'
+const subheadingClass =
+  'text-body text-foreground mt-8 mb-2 font-semibold [h2+&]:mt-0'
 
 function ExternalLink({
   href,
@@ -62,7 +65,7 @@ export default function DisclaimerPage() {
 
       <section className={sectionClass}>
         <h2 className={headingClass}>Description of Tool</h2>
-        <p className="mb-3">
+        <p className="mb-4">
           The MiCA White Paper Generator is a web application that runs in your
           browser. It helps you prepare crypto-asset white papers under the
           Markets in Crypto-Assets Regulation (EU) 2023/1114
@@ -78,14 +81,14 @@ export default function DisclaimerPage() {
           published by the European Securities and Markets Authority (ESMA),
           version 2025-03-31.
         </p>
-        <p className="mb-3">
+        <p className="mb-4">
           The Tool offers templates for crypto-assets other than
           asset-referenced tokens or e-money tokens (&ldquo;OTHR&rdquo;, ESMA
           Table 2), and, in beta, for asset-referenced tokens
           (&ldquo;ART&rdquo;, Table 3) and e-money tokens (&ldquo;EMT&rdquo;,
           Table 4).
         </p>
-        <p className="mb-3">
+        <p className="mb-4">
           The checks the Tool runs are limited to the information in the form:
           whether required fields are filled in and whether certain entries,
           such as legal entity identifiers, dates, e-mail addresses and numbers,
@@ -98,7 +101,7 @@ export default function DisclaimerPage() {
 
       <section className={sectionClass}>
         <h2 className={headingClass}>Beta Templates (ART and EMT)</h2>
-        <p className="mb-3">
+        <p className="mb-4">
           The templates for asset-referenced tokens and e-money tokens are in
           beta. They are still being completed and checked, and may contain
           errors or omissions in their fields, statements or XBRL tagging.
@@ -112,7 +115,7 @@ export default function DisclaimerPage() {
 
       <section className={sectionClass}>
         <h2 className={headingClass}>Language of White Papers</h2>
-        <p className="mb-3">
+        <p className="mb-4">
           The Tool produces English-language white papers only. Its headings,
           field labels and mandatory statements are in English, and the exported
           document declares its language as English.
@@ -132,7 +135,7 @@ export default function DisclaimerPage() {
 
       <section className={sectionClass}>
         <h2 className={headingClass}>Permitted Use</h2>
-        <p className="mb-3">
+        <p className="mb-4">
           You may use this Tool to generate and edit white paper documents for
           legitimate regulatory compliance purposes. You agree not to use this
           Tool to create fraudulent, misleading, or deceptive documents.
@@ -147,7 +150,7 @@ export default function DisclaimerPage() {
         <h2 className={headingClass}>Privacy and Data</h2>
 
         <h3 className={subheadingClass}>Your white paper content</h3>
-        <p className="mb-3">
+        <p className="mb-4">
           Everything you enter into the form is held in your browser&apos;s
           memory and processed there, including the field checks, the import of
           JSON drafts and the generation of the XHTML export. While you work,
@@ -158,7 +161,7 @@ export default function DisclaimerPage() {
           On a shared computer, clear this site&apos;s data in your browser
           settings when you have finished.
         </p>
-        <p className="mb-3">
+        <p className="mb-4">
           Apart from this, your draft is saved to your device only when you save
           it as a JSON file or export it. The content of your white paper is not
           sent to the Cardano Foundation or to anyone else. You are solely
@@ -167,7 +170,7 @@ export default function DisclaimerPage() {
         </p>
 
         <h3 className={subheadingClass}>Information stored in your browser</h3>
-        <p className="mb-3">
+        <p className="mb-4">
           The Tool uses your browser&apos;s local storage to remember that you
           accepted these Terms (with the date and the version of the Terms you
           accepted), your colour theme preference, and whether you have
@@ -175,14 +178,14 @@ export default function DisclaimerPage() {
           This information stays until you clear it. You can clear all locally
           stored data at any time through your browser settings.
         </p>
-        <p className="mb-3">
+        <p className="mb-4">
           The Tool itself sets no cookies and uses no analytics, tracking or
           telemetry services. Fonts are served from the same host as the Tool;
           no requests are made to external font services.
         </p>
 
         <h3 className={subheadingClass}>Feedback form</h3>
-        <p className="mb-3">
+        <p className="mb-4">
           The feedback form in the editor is optional and does not ask for your
           name or e-mail address. If you use it, the type of feedback and your
           message are sent to this site&apos;s server, which files them as an
@@ -195,25 +198,25 @@ export default function DisclaimerPage() {
           </ExternalLink>
           ).
         </p>
-        <p className="mb-3">
+        <p className="mb-4">
           To limit abuse, the server counts submissions per IP address over a
           15-minute window. For this it keeps your IP address only in its
           working memory; the IP address is not written to any storage and is
           not included in the issue.
         </p>
-        <p className="mb-3">
+        <p className="mb-4">
           Feedback issues have no fixed retention period: they stay in the
           repository until the maintainers delete them. To ask for your
           submission to be deleted, contact the Cardano Foundation as described
           in the Privacy Policy linked below.
         </p>
-        <p className="mb-3">
+        <p className="mb-4">
           Do not include confidential white paper content or personal data,
           yours or other people&apos;s, in your feedback.
         </p>
 
         <h3 className={subheadingClass}>Hosting</h3>
-        <p className="mb-3">
+        <p className="mb-4">
           The Tool is hosted by Vercel Inc. Like any web host, Vercel processes
           your IP address, browser information and details of each request (for
           example the page requested and the time) to deliver the site, protect
@@ -241,7 +244,7 @@ export default function DisclaimerPage() {
 
       <section className={sectionClass}>
         <h2 className={headingClass}>Intellectual Property</h2>
-        <p className="mb-3">
+        <p className="mb-4">
           The white paper documents and other outputs generated using this Tool
           belong to you. Subject to any applicable third-party rights, you may
           use, modify, reproduce, distribute, and commercialize such outputs
@@ -264,7 +267,7 @@ export default function DisclaimerPage() {
 
       <section className={sectionClass}>
         <h2 className={headingClass}>No Legal Advice</h2>
-        <p className="mb-3">
+        <p className="mb-4">
           The Tool is provided for informational and formatting purposes only.
           Nothing in this application or its output constitutes legal,
           financial, tax, or regulatory advice.
@@ -278,7 +281,7 @@ export default function DisclaimerPage() {
 
       <section className={sectionClass}>
         <h2 className={headingClass}>No Warranty</h2>
-        <p className="mb-3">
+        <p className="mb-4">
           This Tool is provided &ldquo;as is&rdquo; and &ldquo;as
           available&rdquo; without any warranties or representations of any
           kind, whether express or implied. No warranty is made that the Tool
@@ -286,7 +289,7 @@ export default function DisclaimerPage() {
           be accurate, complete, compliant with applicable laws or regulatory
           requirements, or suitable for any particular purpose.
         </p>
-        <p className="mb-3">
+        <p className="mb-4">
           You remain solely responsible for reviewing, validating, adapting and
           approving any generated content before relying on or using it,
           including for any regulatory filing or submission.

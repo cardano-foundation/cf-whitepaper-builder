@@ -13,7 +13,8 @@ if (siteWarning) console.warn(`[site] Warning: ${siteWarning}`)
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // No next/image in use: keep the /_next/image optimiser endpoint closed.
+  // next/image is used only for static SVGs (components/brand/logo.tsx);
+  // unoptimized serves them as-is and keeps the /_next/image endpoint closed.
   images: { unoptimized: true },
   env: {
     NEXT_PUBLIC_APP_VERSION: packageJson.version,

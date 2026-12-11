@@ -154,7 +154,7 @@ export function NumberField({
           {unit && (
             <span
               id={unitId}
-              className="text-muted-foreground pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-sm"
+              className="text-muted-foreground text-body-sm pointer-events-none absolute top-1/2 right-3 -translate-y-1/2"
             >
               {unit}
             </span>

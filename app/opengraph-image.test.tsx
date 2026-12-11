@@ -20,7 +20,7 @@ describe('opengraph-image', () => {
       }
       return realFetch(input, init)
     })
-    const response = OpenGraphImage()
+    const response = await OpenGraphImage()
     const bytes = new Uint8Array(await response.arrayBuffer())
     // PNG signature
     expect(Array.from(bytes.slice(0, 8))).toEqual([

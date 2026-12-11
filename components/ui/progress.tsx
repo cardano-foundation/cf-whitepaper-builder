@@ -7,6 +7,8 @@ import * as ProgressPrimitive from '@radix-ui/react-progress'
 import { cn } from '@/lib/utils'
 
 /**
+ * DS progress segment: 6px pill track in the strong tint, brand fill (the
+ * lighter primary in Dark, where Cardano Blue is too dark on Obsidian).
  * Pass an accessible name (`aria-label` or `aria-labelledby`); `getValueLabel`
  * sets the spoken value, e.g. "12 of 40 fields completed".
  */
@@ -25,7 +27,7 @@ function Progress({
     <ProgressPrimitive.Root
       data-slot="progress"
       className={cn(
-        'bg-muted relative h-2 w-full overflow-hidden rounded-full',
+        'bg-tint-strong relative h-1.5 w-full overflow-hidden rounded-full',
         className
       )}
       value={value == null ? value : clamped}
@@ -35,8 +37,10 @@ function Progress({
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
         className={cn(
-          'bg-primary h-full w-full flex-1 transition-all',
-          indicatorClassName
+          'ease-site h-full w-full flex-1 transition-transform duration-(--site-duration-slow)',
+          // The default fill only when the caller sets none: tailwind-merge
+          // would keep its dark: variant over a caller's plain bg-* class.
+          indicatorClassName ?? 'bg-brand dark:bg-(--ifm-color-primary)'
         )}
         style={{ transform: `translateX(-${100 - percent}%)` }}
       />

@@ -1,160 +1,278 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-@custom-variant dark (&:is(.dark *));
+/* Design tokens (cardano.org port + site additions). The only file with hex. */
+@import './styles/tokens.css';
 
+/* Landing hero art (components/landing/hero-art.tsx). */
+@import './styles/hero-art.css';
+
+/* next-themes writes data-theme="light|dark" on <html>. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* =============================================================================
+ * shadcn bridge. shadcn/ui components read these names; each one points at a
+ * semantic --site-* token, so Light/Dark follow the token blocks and nothing
+ * here needs a dark override. No colour values: tokens only.
+ * ========================================================================== */
+:root {
+  --background: var(--site-surface-page);
+  --foreground: var(--site-text-primary);
+  --card: var(--site-surface-card);
+  --card-foreground: var(--site-text-primary);
+  --popover: var(--site-surface-card);
+  --popover-foreground: var(--site-text-primary);
+  --primary: var(--site-surface-brand);
+  --primary-foreground: var(--site-text-on-brand);
+  --secondary: var(--site-text-primary);
+  --secondary-foreground: var(--site-surface-page);
+  --muted: var(--site-surface-raised);
+  --muted-foreground: var(--site-text-secondary);
+  --accent: var(--site-tint-weak);
+  --accent-foreground: var(--site-text-primary);
+  --destructive: var(--site-danger);
+  /* Text on a danger fill: white in Light (4.5:1 on the Light danger), dark
+     in Dark (see below). Clarity on danger is only 4.36:1. */
+  --destructive-foreground: var(--site-white);
+  --border: var(--site-border);
+  /* Form-control boundaries need 3:1 (WCAG 1.4.11). --site-border is about
+     1.4:1 on Clarity, so controls use the secondary text colour (Slate:
+     5.2:1 Light, 9.3:1 Dark), as cardano.org's form fields and the Figma
+     checkbox do. */
+  --input: var(--site-text-secondary);
+  --ring: var(--ifm-color-primary);
+}
+
+html[data-theme='dark'] {
+  /* Obsidian on the Dark danger fill: 6.2:1. */
+  --destructive-foreground: var(--site-obsidian);
+}
+
+/* =============================================================================
+ * Tailwind theme. `inline` so utilities reference the token directly and
+ * follow the theme switch.
+ * ========================================================================== */
 @theme inline {
+  /* No Tailwind palette (blue-500, gray-200, white, black, ...): only the
+     semantic colours below exist, so a stray hue class generates nothing. */
+  --color-*: initial;
+
+  /* Fonts (stacks defined in tokens.css) */
+  --font-sans: var(--site-font-sans);
+  --font-mono: var(--site-font-mono);
+
+  /* lg = the cardano.org primary breakpoint: `lg:` starts at 997px, pairing
+     with the `max-width: 996px` Mobile type block in tokens.css, so `max-lg:`
+     (< 997px) matches the Mobile token range exactly. sm / md / xl / 2xl
+     keep the Tailwind defaults. */
+  --breakpoint-lg: 62.3125rem; /* 997px */
+
+  /* Radius scale = --site-radius-*. Do not use rounded-xs/2xl/3xl. */
+  --radius-sm: var(--site-radius-sm);
+  --radius-md: var(--site-radius-md);
+  --radius-lg: var(--site-radius-lg);
+  --radius-xl: var(--site-radius-xl);
+  --radius-full: var(--site-radius-pill);
+
+  /* Shadows = --site-shadow-* (heavier in Dark). Do not use shadow-xl/2xl. */
+  --shadow-xs: var(--site-shadow-xs);
+  --shadow-sm: var(--site-shadow-sm);
+  --shadow-md: var(--site-shadow-md);
+  --shadow-lg: var(--site-shadow-lg);
+
+  /* DS type roles: text-<role> sets size, line height, tracking and weight.
+     Sizes and line heights switch to the Mobile values at <= 996px. */
+  --text-display: var(--site-fs-display);
+  --text-display--line-height: var(--site-type-display-lh);
+  --text-display--letter-spacing: var(--site-type-display-ls);
+  --text-display--font-weight: var(--site-fw-light);
+  --text-h1: var(--site-fs-h1);
+  --text-h1--line-height: var(--site-type-h1-lh);
+  --text-h1--letter-spacing: var(--site-type-h1-ls);
+  --text-h1--font-weight: var(--site-fw-light);
+  --text-h2: var(--site-fs-h2);
+  --text-h2--line-height: var(--site-type-h2-lh);
+  --text-h2--letter-spacing: var(--site-type-h2-ls);
+  --text-h2--font-weight: var(--site-fw-light);
+  --text-h3: var(--site-fs-h3);
+  --text-h3--line-height: var(--site-type-h3-lh);
+  --text-h3--letter-spacing: var(--site-type-h3-ls);
+  --text-h3--font-weight: var(--site-fw-light);
+  --text-h4: var(--site-fs-h4);
+  --text-h4--line-height: var(--site-type-h4-lh);
+  --text-h4--letter-spacing: 0em;
+  --text-h4--font-weight: var(--site-fw-light);
+  --text-h5: var(--site-fs-h5);
+  --text-h5--line-height: var(--site-type-h5-lh);
+  --text-h5--letter-spacing: 0em;
+  --text-h5--font-weight: var(--site-fw-light);
+  --text-eyebrow: var(--site-fs-eyebrow);
+  --text-eyebrow--line-height: var(--site-type-eyebrow-lh);
+  --text-eyebrow--letter-spacing: 0.04em;
+  --text-eyebrow--font-weight: var(--site-fw-light);
+  --text-body: var(--site-fs-body);
+  --text-body--line-height: var(--site-type-body-lh);
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: var(--site-fw-light);
+  --text-body-sm: var(--site-fs-small);
+  --text-body-sm--line-height: var(--site-type-small-lh);
+  --text-body-sm--letter-spacing: 0.015em;
+  --text-body-sm--font-weight: var(--site-fw-light);
+  --text-body-xs: var(--site-fs-xs);
+  --text-body-xs--line-height: var(--site-type-xs-lh);
+  --text-body-xs--letter-spacing: 0.02em;
+  --text-body-xs--font-weight: var(--site-fw-regular);
+
+  /* shadcn colour names (bridge above) */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* DS semantic colours that have no shadcn name */
+  --color-page: var(--site-surface-page);
+  --color-raised: var(--site-surface-raised);
+  --color-inverse: var(--site-surface-inverse);
+  --color-on-inverse: var(--site-text-on-inverse);
+  --color-on-inverse-secondary: var(--site-text-on-inverse-secondary);
+  --color-border-inverse: var(--site-border-on-inverse);
+  --color-brand: var(--site-surface-brand);
+  --color-on-brand: var(--site-text-on-brand);
+  --color-hero: var(--site-surface-hero);
+  --color-accent-text: var(--site-text-accent);
+  --color-tint-weak: var(--site-tint-weak);
+  --color-tint-strong: var(--site-tint-strong);
+  --color-status-info: var(--site-info);
+  --color-status-success: var(--site-success);
+  --color-status-warning: var(--site-warning);
+  --color-status-danger: var(--site-danger);
+  --color-status-neutral: var(--ifm-color-emphasis-500);
+  /* Status colours that also pass as small text / unlabelled dots in Light
+     (4.8:1 on Clarity). There is no AA danger text tone in Light: pair the
+     danger colour with an icon and primary text instead. */
+  --color-status-dot-info: var(--site-status-dot-info);
+  --color-status-dot-success: var(--site-status-dot-success);
+  --color-status-dot-warning: var(--site-status-dot-warning);
+  --color-status-dot-neutral: var(--site-status-dot-neutral);
+
+  /* Motion */
+  --ease-site: var(--site-ease);
 }
 
-/*
- * Main accent: corporate blue. Light mode uses a darker blue than the original
- * brand value oklch(0.6236 0.206275 255.1294) so white button text and blue
- * text on white meet WCAG AA (4.5:1); dark mode keeps the lighter blue and
- * pairs it with dark button text.
- */
-:root {
-  --radius: 0.5rem;
-
-  /* Light mode - Clean corporate look */
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.15 0.01 260);
-
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.01 260);
-
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.01 260);
-
-  /* Primary - Main accent blue (5.4:1 with the foreground, 5.5:1 on white) */
-  --primary: oklch(0.52 0.2 255);
-  --primary-foreground: oklch(0.99 0 0);
-
-  --secondary: oklch(0.96 0.005 260);
-  --secondary-foreground: oklch(0.25 0.01 260);
-
-  --muted: oklch(0.96 0.005 260);
-  --muted-foreground: oklch(0.5 0.01 260);
-
-  --accent: oklch(0.94 0.02 255);
-  --accent-foreground: oklch(0.25 0.01 260);
-
-  --destructive: oklch(0.55 0.2 25);
-
-  --border: oklch(0.91 0.005 260);
-  /* Form control borders: 3.3:1 against the page (WCAG 1.4.11) */
-  --input: oklch(0.64 0.005 260);
-  --ring: oklch(0.52 0.2 255);
-
-  /* Charts */
-  --chart-1: oklch(0.52 0.2 255);
-  --chart-2: oklch(0.55 0.15 160);
-  --chart-3: oklch(0.65 0.12 45);
-  --chart-4: oklch(0.6 0.18 300);
-  --chart-5: oklch(0.7 0.14 75);
-
-  /* Sidebar */
-  --sidebar: oklch(0.985 0.002 260);
-  --sidebar-foreground: oklch(0.25 0.01 260);
-  --sidebar-primary: oklch(0.52 0.2 255);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.94 0.02 255);
-  --sidebar-accent-foreground: oklch(0.25 0.01 260);
-  --sidebar-border: oklch(0.91 0.005 260);
-  --sidebar-ring: oklch(0.52 0.2 255);
-}
-
-.dark {
-  /* Dark mode - Professional dark corporate */
-  --background: oklch(0.14 0.01 260);
-  --foreground: oklch(0.95 0.005 260);
-
-  --card: oklch(0.18 0.01 260);
-  --card-foreground: oklch(0.95 0.005 260);
-
-  --popover: oklch(0.18 0.01 260);
-  --popover-foreground: oklch(0.95 0.005 260);
-
-  /* Primary - Main accent blue (brighter for dark mode, dark text: 6.6:1) */
-  --primary: oklch(0.68 0.19 255);
-  --primary-foreground: oklch(0.15 0.01 260);
-
-  --secondary: oklch(0.22 0.01 260);
-  --secondary-foreground: oklch(0.92 0.005 260);
-
-  --muted: oklch(0.22 0.01 260);
-  --muted-foreground: oklch(0.68 0.01 260);
-
-  --accent: oklch(0.25 0.03 255);
-  --accent-foreground: oklch(0.95 0.005 260);
-
-  --destructive: oklch(0.65 0.2 25);
-
-  --border: oklch(0.26 0.01 260);
-  /* Form control borders: 3.1:1 against cards (WCAG 1.4.11) */
-  --input: oklch(0.5 0.01 260);
-  --ring: oklch(0.68 0.19 255);
-
-  /* Charts */
-  --chart-1: oklch(0.68 0.19 255);
-  --chart-2: oklch(0.6 0.15 160);
-  --chart-3: oklch(0.7 0.12 45);
-  --chart-4: oklch(0.65 0.18 300);
-  --chart-5: oklch(0.75 0.14 75);
-
-  /* Sidebar */
-  --sidebar: oklch(0.12 0.01 260);
-  --sidebar-foreground: oklch(0.92 0.005 260);
-  --sidebar-primary: oklch(0.68 0.19 255);
-  --sidebar-primary-foreground: oklch(0.12 0.01 260);
-  --sidebar-accent: oklch(0.22 0.02 255);
-  --sidebar-accent-foreground: oklch(0.95 0.005 260);
-  --sidebar-border: oklch(0.26 0.01 260);
-  --sidebar-ring: oklch(0.68 0.19 255);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring;
+/* State layer (DS buttons and interactive tags): a 10% / 20% overlay of the
+   label colour on hover / press, drawn as an inset shadow so it also works on
+   outline and transparent controls. Set --state-layer-tint to overlay another
+   colour (e.g. the destructive button, whose label-colour overlay would cut
+   text contrast). */
+@utility state-layer {
+  --state-layer: 0%;
+  /* transparent first, so Tailwind's no-color-mix fallback is transparent */
+  --state-layer-color: color-mix(
+    in srgb,
+    transparent calc(100% - var(--state-layer)),
+    var(--state-layer-tint, currentColor)
+  );
+  box-shadow: inset 0 0 0 100vmax var(--state-layer-color);
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: var(--site-duration-fast);
+  transition-timing-function: var(--site-ease);
+  @media (hover: hover) {
+    &:hover {
+      --state-layer: 10%;
+    }
   }
+  &:active,
+  &[data-state='open'],
+  &[aria-expanded='true'] {
+    --state-layer: 20%;
+  }
+}
+
+/* DS eyebrow / label case: uppercase with +0.04em tracking. Combine with a
+   size role, e.g. `eyebrow text-body-xs` for small section labels. */
+@utility eyebrow {
+  --tw-tracking: 0.04em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* =============================================================================
+ * Base layer (the only one). Layered, so Tailwind utilities can override it.
+ * ========================================================================== */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--site-border);
+  }
+
+  html {
+    color-scheme: light;
+    background-color: var(--site-surface-page);
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--site-surface-page);
+    color: var(--site-text-primary);
+    font-family: var(--site-font-sans);
+    font-weight: var(--site-fw-light);
+  }
+
+  /* Preflight makes these `bolder`, which from Light 300 is only 400. */
+  b,
+  strong {
+    font-weight: var(--site-fw-semibold);
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--site-font-mono);
+  }
+
+  ::selection {
+    background-color: var(--site-tint-strong);
+  }
+
+  /* Stronger in form controls: the editor selects text it is about to
+     replace (e.g. the link toolbar's "url"), and the 12% tint is close to
+     invisible on the input surface, above all in Dark. */
+  input::selection,
+  textarea::selection {
+    background-color: rgba(var(--ifm-color-primary-rgb), 0.4);
+  }
+
+  mark {
+    background-color: var(--site-tint-strong);
+    color: var(--site-text-primary);
+  }
+
+  /* Global keyboard-focus baseline (cardano.org). Replaces shadcn rings. */
+  :focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 2px;
   }
 }
 
@@ -187,35 +305,27 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.5 0.01 260 / 0.3);
-  border-radius: 4px;
+  background: var(--site-border);
+  border-radius: var(--site-radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.5 0.01 260 / 0.5);
+  background: var(--ifm-color-emphasis-400);
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: oklch(0.6 0.01 260 / 0.3);
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.6 0.01 260 / 0.5);
-}
-
-/* Markdown preview styling */
+/* Markdown preview styling (components/form/fields/markdown-field.tsx) */
 .markdown-preview h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: var(--site-fs-h5);
+  font-weight: var(--site-fw-semibold);
   margin: 0.75rem 0 0.25rem;
-  color: var(--foreground);
+  color: var(--site-text-primary);
 }
 
 .markdown-preview h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
   margin: 0.5rem 0 0.25rem;
-  color: var(--foreground);
+  color: var(--site-text-primary);
 }
 
 .markdown-preview p {
@@ -241,53 +351,57 @@
 }
 
 .markdown-preview a {
-  color: var(--primary);
+  color: var(--site-text-accent);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .markdown-preview strong {
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
+/* Chivo italic is a separate, non-preloaded face (app/layout.tsx). */
 .markdown-preview em {
+  font-family: var(--font-chivo-italic), var(--site-font-sans);
   font-style: italic;
 }
 
 .markdown-preview h4,
 .markdown-preview h5,
 .markdown-preview h6 {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
   margin: 0.5rem 0 0.25rem;
-  color: var(--foreground);
+  color: var(--site-text-primary);
 }
 
 .markdown-preview h5,
 .markdown-preview h6 {
-  font-size: 0.9375rem;
+  font-size: var(--site-fs-small);
 }
 
 .markdown-preview blockquote {
   margin: 0.5rem 0;
   padding-left: 0.75rem;
-  border-left: 3px solid var(--border);
-  color: var(--muted-foreground);
+  border-left: 3px solid var(--site-border);
+  color: var(--site-text-secondary);
 }
 
 .markdown-preview code {
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--site-font-mono);
   font-size: 0.875em;
   padding: 0.0625rem 0.25rem;
-  border-radius: 0.25rem;
-  background: var(--muted);
+  border-radius: var(--site-radius-sm);
+  background: var(--site-tint-weak);
 }
 
 .markdown-preview pre {
   margin: 0.5rem 0;
   padding: 0.5rem 0.75rem;
   overflow-x: auto;
-  border-radius: 0.375rem;
-  background: var(--muted);
+  border-radius: var(--site-radius-md);
+  background: var(--site-surface-raised);
 }
 
 .markdown-preview pre code {
@@ -298,7 +412,7 @@
 .markdown-preview hr {
   margin: 0.75rem 0;
   border: 0;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--site-border);
 }
 
 .markdown-preview del {
@@ -316,11 +430,11 @@
 .markdown-preview th,
 .markdown-preview td {
   padding: 0.25rem 0.5rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--site-border);
   vertical-align: top;
 }
 
 .markdown-preview th {
-  font-weight: 600;
-  background: var(--muted);
+  font-weight: var(--site-fw-semibold);
+  background: var(--site-surface-raised);
 }

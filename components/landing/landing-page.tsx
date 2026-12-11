@@ -1,9 +1,8 @@
 'use client'
 
-import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Suspense, useRef, useState, useSyncExternalStore } from 'react'
+import { Suspense, useRef, useState } from 'react'
 
 import {
   AlertTriangle,
@@ -14,13 +13,13 @@ import {
   Handshake,
   Info,
   Layers,
-  Scale,
 } from 'lucide-react'
-import { useTheme } from 'next-themes'
 
 import { Footer } from '@/components/shared/footer'
+import { SiteLockup } from '@/components/shared/site-lockup'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { Button } from '@/components/ui/button'
+import { Alert } from '@/components/ui/alert'
+import { Button, buttonVariants } from '@/components/ui/button'
 import {
   Dialog,
   DialogContent,
@@ -29,8 +28,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { StatusPill } from '@/components/ui/status-dot'
+import { Tag } from '@/components/ui/tag'
 import { hasValidConsent } from '@/lib/consent'
-import { useHydrated } from '@/lib/hooks/use-hydrated'
 import { EXTERNAL_LINKS, INTERNAL_LINKS } from '@/lib/links'
 import { PARTNERS } from '@/lib/partners'
 import { TOKEN_TYPE_OPTIONS } from '@/lib/token-types'
@@ -44,49 +44,41 @@ import {
   handOffNewDraft,
   readDraftFile,
 } from './draft-handoff'
-
-const LightRays = dynamic(() => import('@/components/LightRays'), {
-  ssr: false,
-})
-
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
-
-function subscribeToReducedMotion(onChange: () => void) {
-  const query = window.matchMedia(REDUCED_MOTION_QUERY)
-  query.addEventListener('change', onChange)
-  return () => query.removeEventListener('change', onChange)
-}
-
-function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(
-    subscribeToReducedMotion,
-    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
-    () => true
-  )
-}
+import { HeroArt } from './hero-art'
 
 /** What to do once the user has accepted the terms. */
 type PendingAction = { kind: 'new'; tokenType: TokenType } | { kind: 'import' }
 
-/** A pill under the hero. Renders as a link when `href` is supplied. */
+/**
+ * A pill under the hero: DS Tag `muted`, on the opaque page surface instead of
+ * the translucent tint so the label keeps AA contrast over the hero art.
+ * Renders as a link when `href` is supplied.
+ */
 function HeroTag({ children, href }: { children: string; href?: string }) {
-  const className =
-    'inline-flex items-center rounded-md border border-border/60 bg-muted/60 px-2.5 py-1 text-xs font-medium text-muted-foreground dark:border-white/10 dark:bg-white/10 dark:text-blue-200/80'
-
-  if (!href) return <span className={className}>{children}</span>
+  if (!href) {
+    return (
+      <Tag variant="muted" className="bg-background">
+        {children}
+      </Tag>
+    )
+  }
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${className} hover:border-primary/40 hover:text-foreground cursor-pointer transition-colors dark:hover:text-blue-100`}
+    <Tag
+      variant="muted"
+      className="bg-background hover:text-foreground"
+      asChild
     >
-      {children}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        {children}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </Tag>
   )
 }
+
+/** Opaque DS card surface shared by the action, partner and info cards. */
+const cardSurfaceClass = 'border-border bg-card rounded-xl border'
 
 function InfoBox({
   icon: Icon,
@@ -101,19 +93,15 @@ function InfoBox({
   children: React.ReactNode
 }) {
   return (
-    <div className="border-border bg-card/70 rounded-xl border p-6 backdrop-blur-md dark:border-white/10 dark:bg-black/40">
+    <div className={cn(cardSurfaceClass, 'p-6')}>
       <div className="flex items-start gap-3">
         <Icon
-          className="text-primary mt-0.5 h-5 w-5 flex-shrink-0 dark:text-blue-400"
+          className="text-accent-text mt-0.5 size-5 shrink-0"
           aria-hidden="true"
         />
         <div className="space-y-1">
-          <p className="text-foreground text-sm font-medium dark:text-white">
-            {title}
-          </p>
-          <div className="text-muted-foreground text-xs leading-relaxed dark:text-blue-100/60">
-            {children}
-          </div>
+          <p className="text-body text-foreground font-normal">{title}</p>
+          <div className="text-body-sm text-muted-foreground">{children}</div>
         </div>
       </div>
     </div>
@@ -125,13 +113,13 @@ function PartnersBox() {
   if (PARTNERS.length === 0) return null
 
   return (
-    <div className="border-border bg-card/70 rounded-xl border p-6 backdrop-blur-md dark:border-white/10 dark:bg-black/40">
+    <div className={cn(cardSurfaceClass, 'p-6')}>
       <div className="flex items-start gap-3">
         <Handshake
-          className="text-primary mt-0.5 h-5 w-5 flex-shrink-0 dark:text-blue-400"
+          className="text-accent-text mt-0.5 size-5 shrink-0"
           aria-hidden="true"
         />
-        <p className="text-foreground text-sm font-medium dark:text-white">
+        <p className="text-body text-foreground font-normal">
           Need professional support? Find trusted providers.
         </p>
       </div>
@@ -143,7 +131,7 @@ function PartnersBox() {
               target="_blank"
               rel="noopener noreferrer"
               title={partner.name}
-              className="border-border hover:border-primary/40 focus-visible:ring-ring flex h-14 items-center justify-center rounded-lg border bg-white px-4 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:border-white/10 dark:bg-zinc-100 dark:hover:bg-white"
+              className={partnerTileClass}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -167,8 +155,26 @@ function PartnersBox() {
   )
 }
 
+/**
+ * Partner logo tile. The logos are made for light backgrounds, so the tile
+ * keeps a light surface in both themes: white in Light, Clarity in Dark (the
+ * hairline border still separates it from the white card in Light).
+ */
+const partnerTileClass =
+  'border-border flex h-14 items-center justify-center rounded-lg border bg-(--site-white) px-4 transition-colors duration-(--site-duration-fast) ease-site hover:border-accent-text dark:bg-(--site-clarity)'
+
 const inlineLinkClass =
-  'text-primary cursor-pointer underline underline-offset-2 hover:text-primary/80 transition-colors dark:text-blue-400 dark:hover:text-blue-300'
+  'text-accent-text cursor-pointer rounded-sm underline decoration-1 underline-offset-2 hover:decoration-2'
+
+/**
+ * Action card: a whole-card <button> on the opaque card surface. Its CTA is a
+ * pill drawn with buttonVariants (a <span>, since buttons cannot nest) that
+ * takes the card's hover through group-hover.
+ */
+const actionCardClass = cn(
+  cardSurfaceClass,
+  'group relative flex cursor-pointer flex-col items-start p-6 text-left transition-[border-color,box-shadow] duration-(--site-duration-fast) ease-site hover:border-accent-text hover:shadow-md sm:p-8'
+)
 
 /** Id of the shared beta note that the ART and EMT picker cards are described by. */
 const TOKEN_BETA_NOTE_ID = 'token-beta-note'
@@ -176,22 +182,10 @@ const TOKEN_BETA_NOTE_ID = 'token-beta-note'
 export function LandingPage() {
   const router = useRouter()
   const fileInputRef = useRef<HTMLInputElement>(null)
-  const { resolvedTheme } = useTheme()
-  const mounted = useHydrated()
-  const prefersReducedMotion = usePrefersReducedMotion()
-  const [webglUnavailable, setWebglUnavailable] = useState(false)
   const [showTokenPicker, setShowTokenPicker] = useState(false)
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null)
   const [importError, setImportError] = useState<string | null>(null)
   const [importing, setImporting] = useState(false)
-
-  // The WebGL rays only read well on a near-black canvas, so light mode, users
-  // who prefer reduced motion and browsers without WebGL get a static gradient.
-  const showLightRays =
-    mounted &&
-    resolvedTheme === 'dark' &&
-    !prefersReducedMotion &&
-    !webglUnavailable
 
   const startDraft = (tokenType: TokenType) => {
     try {
@@ -263,79 +257,36 @@ export function LandingPage() {
   }
 
   return (
-    <div className="bg-background relative flex min-h-screen flex-col dark:bg-black">
-      {/* Background: animated rays behind the hero in dark mode, soft gradient wash otherwise */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        {showLightRays ? (
-          <div className="absolute inset-x-0 top-0 h-[min(100svh,56rem)] [mask-image:linear-gradient(to_bottom,black_60%,transparent)]">
-            <LightRays
-              raysOrigin="top-center"
-              raysColor="#3B82F6"
-              raysSpeed={0.4}
-              lightSpread={1.5}
-              rayLength={3}
-              pulsating={false}
-              fadeDistance={1}
-              saturation={1}
-              followMouse
-              mouseInfluence={0.1}
-              noiseAmount={0}
-              distortion={0}
-              onUnavailable={() => setWebglUnavailable(true)}
-            />
-          </div>
-        ) : (
-          <>
-            <div className="absolute -top-1/4 left-0 h-[120%] w-full bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,color-mix(in_oklch,var(--primary)_22%,transparent),transparent_70%)]" />
-            <div className="absolute right-0 -bottom-1/4 h-[120%] w-full bg-[radial-gradient(ellipse_50%_45%_at_85%_100%,color-mix(in_oklch,var(--primary)_14%,transparent),transparent_70%)]" />
-          </>
-        )}
-      </div>
-
+    <div className="bg-background relative flex min-h-screen flex-col">
       {/* Header */}
-      <header className="border-border bg-background/60 relative z-10 border-b px-6 py-4 backdrop-blur-md dark:border-white/10 dark:bg-black/30">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="bg-primary flex h-10 w-10 items-center justify-center rounded-lg dark:bg-blue-500">
-              <Scale
-                className="text-primary-foreground h-5 w-5 dark:text-white"
-                aria-hidden="true"
-              />
-            </div>
-            <div>
-              <h1 className="text-foreground text-lg font-semibold tracking-tight dark:text-white">
-                MiCA White Paper Generator
-              </h1>
-              <p className="text-muted-foreground text-xs dark:text-blue-200/80">
-                MiCA white papers made easy
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="bg-primary/10 text-primary hidden rounded-md px-3 py-1.5 text-xs font-medium sm:inline-flex dark:bg-blue-500/15 dark:text-blue-300">
+      <header className="border-border bg-background relative z-10 border-b px-6 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+          <SiteLockup as="h1" />
+          <div className="flex shrink-0 items-center gap-3">
+            <Tag variant="muted" size="sm" className="hidden sm:inline-flex">
               EU MiCA Regulation
-            </span>
+            </Tag>
             <ThemeToggle />
           </div>
         </div>
       </header>
 
-      {/* Main content */}
-      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-12">
-        <div className="w-full max-w-3xl">
+      {/* Main content. justify-start keeps the hero at the top of <main>, which
+          the hero art offsets (app/styles/hero-art.css) are measured from. */}
+      <main className="relative z-10 flex flex-1 flex-col items-center justify-start px-6 py-12">
+        <HeroArt />
+        <div className="relative w-full max-w-3xl">
           {/* Hero section */}
           <div className="mb-16 text-center">
-            <h2 className="text-foreground mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl dark:text-white">
+            <h2 className="text-h1 text-foreground mb-6">
               Draft and edit MiCA
               <br />
-              <span className="text-primary dark:text-blue-400">
+              <span className="text-accent-text">
                 Crypto-Asset Documentation
               </span>
             </h2>
-            <p className="text-muted-foreground mx-auto max-w-xl text-base sm:text-lg dark:text-blue-100/70">
+            {/* Primary text, not muted: Slate fails AA on the Light swirl. */}
+            <p className="text-body text-foreground mx-auto max-w-xl">
               Prepare structured MiCA white papers with guided forms and checks
               for missing or malformed entries, then export them as XHTML with
               inline XBRL for ESMA&apos;s MiCA taxonomy.
@@ -359,28 +310,27 @@ export function LandingPage() {
             <button
               type="button"
               onClick={() => setShowTokenPicker(true)}
-              className="group border-border bg-card/70 hover:border-primary/40 hover:bg-card relative cursor-pointer rounded-xl border p-6 text-left backdrop-blur-md transition-all sm:p-8 dark:border-white/10 dark:bg-black/40 dark:hover:border-blue-400/30 dark:hover:bg-black/50"
+              className={actionCardClass}
             >
-              <div className="bg-primary/10 mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg dark:bg-blue-500/15">
-                <FileText
-                  className="text-primary h-6 w-6 dark:text-blue-400"
-                  aria-hidden="true"
-                />
+              <div className="bg-tint-strong text-accent-text mb-4 inline-flex size-12 items-center justify-center rounded-lg">
+                <FileText className="size-6" aria-hidden="true" />
               </div>
-              <h3 className="text-foreground mb-2 text-lg font-semibold dark:text-white">
+              <h3 className="text-h5 text-foreground mb-2">
                 Create New Document
               </h3>
-              <p className="text-muted-foreground mb-6 text-sm dark:text-blue-100/60">
+              <p className="text-body-sm text-muted-foreground mb-6">
                 Start with a blank template and fill in all required sections
                 with guided form fields.
               </p>
-              <div className="text-primary flex items-center text-sm font-medium dark:text-blue-400">
+              <span
+                className={cn(
+                  buttonVariants({ variant: 'default', size: 'sm' }),
+                  'mt-auto group-hover:[--state-layer:10%]'
+                )}
+              >
                 Get started
-                <ArrowRight
-                  className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </div>
+                <ArrowRight aria-hidden="true" />
+              </span>
             </button>
 
             {/* Import draft */}
@@ -389,28 +339,30 @@ export function LandingPage() {
               onClick={handleImport}
               disabled={importing}
               aria-busy={importing}
-              className="group border-border bg-card/70 hover:border-primary/40 hover:bg-card relative cursor-pointer rounded-xl border p-6 text-left backdrop-blur-md transition-all disabled:cursor-wait disabled:opacity-70 sm:p-8 dark:border-white/10 dark:bg-black/40 dark:hover:border-blue-400/30 dark:hover:bg-black/50"
+              className={cn(
+                actionCardClass,
+                'disabled:cursor-wait disabled:opacity-70'
+              )}
             >
-              <div className="bg-muted mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg dark:bg-white/10">
-                <FolderOpen
-                  className="text-muted-foreground h-6 w-6 dark:text-blue-200/80"
-                  aria-hidden="true"
-                />
+              <div className="bg-tint-weak text-muted-foreground mb-4 inline-flex size-12 items-center justify-center rounded-lg">
+                <FolderOpen className="size-6" aria-hidden="true" />
               </div>
-              <h3 className="text-foreground mb-2 text-lg font-semibold dark:text-white">
+              <h3 className="text-h5 text-foreground mb-2">
                 Import Existing Draft
               </h3>
-              <p className="text-muted-foreground mb-6 text-sm dark:text-blue-100/60">
+              <p className="text-body-sm text-muted-foreground mb-6">
                 Continue working on a previously saved draft by importing your
                 JSON file.
               </p>
-              <div className="text-muted-foreground group-hover:text-foreground flex items-center text-sm font-medium transition-colors dark:text-blue-200/70 dark:group-hover:text-blue-200">
+              <span
+                className={cn(
+                  buttonVariants({ variant: 'outline', size: 'sm' }),
+                  'mt-auto group-hover:[--state-layer:10%]'
+                )}
+              >
                 {importing ? 'Opening draft…' : 'Select file'}
-                <ArrowRight
-                  className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </div>
+                <ArrowRight aria-hidden="true" />
+              </span>
             </button>
           </div>
 
@@ -499,38 +451,38 @@ export function LandingPage() {
                       ? `${descriptionId} ${TOKEN_BETA_NOTE_ID}`
                       : descriptionId
                   }
-                  className="border-border bg-card hover:border-primary/50 hover:bg-primary/5 focus-visible:ring-ring group flex cursor-pointer flex-col rounded-xl border p-5 text-left transition-colors outline-none focus-visible:ring-2"
+                  className="group border-border bg-card hover:border-accent-text hover:bg-tint-weak ease-site flex cursor-pointer flex-col rounded-xl border p-5 text-left transition-colors duration-(--site-duration-fast)"
                 >
-                  <div className="flex h-7 items-center justify-between gap-2">
-                    <span className="bg-primary/10 text-primary rounded-md px-2 py-1 font-mono text-xs leading-none font-semibold tracking-wide">
+                  <div className="flex min-h-7 items-center justify-between gap-2">
+                    <Tag variant="outline" size="sm" className="font-mono">
                       {option.code}
-                    </span>
+                    </Tag>
                     {option.beta && (
-                      <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] leading-4 font-medium text-amber-800 dark:text-amber-300">
+                      <StatusPill tone="warning" size="sm">
                         Beta
-                      </span>
+                      </StatusPill>
                     )}
                   </div>
                   <p
                     id={nameId}
-                    className="text-foreground mt-4 text-base leading-snug font-semibold"
+                    className="text-body text-foreground mt-4 font-normal"
                   >
                     {option.name}
                     {option.beta && <span className="sr-only"> (beta)</span>}
                   </p>
-                  <p className="text-muted-foreground mt-0.5 text-xs">
+                  <p className="text-body-xs text-muted-foreground mt-0.5">
                     ESMA Table {option.tableNumber}
                   </p>
                   <p
                     id={descriptionId}
-                    className="text-muted-foreground mt-3 text-sm leading-relaxed"
+                    className="text-body-sm text-muted-foreground mt-3"
                   >
                     {option.description}
                   </p>
-                  <div className="text-primary mt-auto flex items-center pt-5 text-sm font-medium">
+                  <div className="text-body-sm text-accent-text mt-auto flex items-center pt-5 font-normal">
                     Use this template
                     <ArrowRight
-                      className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      className="ease-site ml-1.5 size-4 transition-transform duration-(--site-duration-fast) group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </div>
@@ -539,28 +491,22 @@ export function LandingPage() {
             })}
           </div>
 
-          <div className="flex items-start gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3.5">
-            <AlertTriangle
-              className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-700 dark:text-amber-300"
-              aria-hidden="true"
-            />
-            <p
-              id={TOKEN_BETA_NOTE_ID}
-              className="text-xs leading-relaxed text-amber-900 dark:text-amber-100/90"
-            >
+          <Alert variant="warning">
+            <AlertTriangle aria-hidden="true" />
+            <p id={TOKEN_BETA_NOTE_ID} className="text-foreground col-start-2">
               <span className="font-semibold">ART and EMT are in beta.</span>{' '}
               These templates are still being completed and checked. Validate
               every export against ESMA’s MiCA taxonomy and confirm the
               requirements with your national competent authority before filing.
             </p>
-          </div>
+          </Alert>
 
-          <p className="text-muted-foreground text-xs leading-relaxed">
+          <p className="text-body-xs text-muted-foreground">
             All templates produce English-language white papers. See the{' '}
             <Link
               href={INTERNAL_LINKS.specificTerms}
               target="_blank"
-              className="text-primary underline underline-offset-2"
+              className={inlineLinkClass}
             >
               Specific Terms &amp; Disclaimers
               <span className="sr-only"> (opens in a new tab)</span>
@@ -586,8 +532,14 @@ export function LandingPage() {
       >
         <DialogContent className="sm:max-w-md" role="alertdialog">
           <DialogHeader>
-            <DialogTitle className="text-destructive flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+            {/* Danger on the icon only: the danger colour is not AA as text
+                in Light, so the title stays primary text. */}
+            <DialogTitle>
+              {/* Inline icon: it stays with the text when the title wraps. */}
+              <AlertTriangle
+                className="text-destructive mr-2 inline-block size-5 align-[-0.15em]"
+                aria-hidden="true"
+              />
               Import Error
             </DialogTitle>
             <DialogDescription>{importError}</DialogDescription>

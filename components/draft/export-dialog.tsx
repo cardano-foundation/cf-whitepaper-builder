@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import {
+  AlertCircle,
   AlertTriangle,
   CheckCircle2,
   FileCode,
@@ -14,6 +15,10 @@ import {
   X,
 } from 'lucide-react'
 
+import {
+  completionText,
+  completionTone,
+} from '@/components/form/section-status'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -27,6 +32,7 @@ import {
 } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
 import { Progress } from '@/components/ui/progress'
+import { StatusDot } from '@/components/ui/status-dot'
 import {
   type ExportIssue,
   type ExportIssueKind,
@@ -40,7 +46,6 @@ import {
 import { getNavigationSections } from '@/lib/token-config'
 import { getTokenTypeMeta, isBetaTokenType } from '@/lib/token-types'
 import type { WhitepaperData } from '@/lib/types/whitepaper'
-import { cn } from '@/lib/utils'
 
 import { describeExportError } from './export-errors'
 import {
@@ -292,8 +297,11 @@ export function ExportDialog({
         }}
       >
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <FileText aria-hidden="true" className="text-primary h-5 w-5" />
+          <DialogTitle className="flex items-center justify-center gap-2.5 sm:justify-start">
+            <FileText
+              aria-hidden="true"
+              className="text-accent-text size-5 shrink-0"
+            />
             {done ? 'Export complete' : 'Export white paper'}
           </DialogTitle>
           <DialogDescription>
@@ -350,11 +358,10 @@ export function ExportDialog({
                       onCheckedChange={(value) =>
                         setAcknowledged(value === true)
                       }
-                      className="mt-0.5"
                     />
                     <Label
                       htmlFor={ackId}
-                      className="text-foreground text-sm leading-snug font-normal"
+                      className="text-body-sm text-foreground block cursor-pointer font-light"
                     >
                       I understand this file is incomplete and must not be filed
                       as is.
@@ -374,8 +381,8 @@ export function ExportDialog({
                 }}
               />
 
-              <p className="text-muted-foreground text-xs">
-                <strong className="text-foreground font-medium">
+              <p className="text-body-xs text-muted-foreground">
+                <strong className="text-foreground font-semibold">
                   Print / Save as PDF
                 </strong>{' '}
                 opens your browser&apos;s print dialog; choose &quot;Save as
@@ -387,7 +394,7 @@ export function ExportDialog({
                 regulators require.
               </p>
 
-              <p className="text-muted-foreground text-xs">
+              <p className="text-body-xs text-muted-foreground">
                 The export is an English-language white paper: headings, labels
                 and the mandatory statements are in English and the file
                 declares English as its language. Write your content in English.
@@ -396,7 +403,9 @@ export function ExportDialog({
               <div aria-live="polite" className="space-y-2">
                 <ErrorAlert error={error} />
                 {printStatus && (
-                  <p className="text-muted-foreground text-sm">{printStatus}</p>
+                  <p className="text-body-sm text-muted-foreground">
+                    {printStatus}
+                  </p>
                 )}
               </div>
             </div>
@@ -469,46 +478,40 @@ function CompletionSummary({
   const labelId = useId()
 
   return (
-    <div className="border-border bg-muted/50 rounded-lg border p-4">
-      <div className="mb-2 flex items-center justify-between">
-        <span id={labelId} className="text-muted-foreground text-sm">
+    <div className="bg-raised rounded-lg border p-4">
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <span id={labelId} className="text-body-sm text-muted-foreground">
           Required fields completed
         </span>
-        <span
-          className={cn(
-            'text-sm font-medium tabular-nums',
-            isComplete
-              ? 'text-green-700 dark:text-green-400'
-              : 'text-amber-700 dark:text-amber-400'
-          )}
-        >
+        {/* The tone sits on the dot and the bar; the number stays primary
+            text (status colours are not AA as text in Light). */}
+        <span className="text-body-sm text-foreground inline-flex items-center gap-2 font-semibold tabular-nums">
+          <StatusDot tone={completionTone(totalStats)} />
           {percentage}%
         </span>
       </div>
       <Progress
         value={percentage}
         aria-labelledby={labelId}
-        getValueLabel={() =>
-          `${totalStats.filled} of ${totalStats.total} required fields completed`
-        }
-        indicatorClassName={isComplete ? 'bg-green-600' : 'bg-amber-500'}
+        getValueLabel={() => completionText(totalStats)}
+        indicatorClassName={isComplete ? 'bg-status-dot-success' : undefined}
       />
-      <p className="text-muted-foreground mt-2 text-xs">
-        {totalStats.filled} of {totalStats.total} required fields completed
+      <p className="text-body-xs text-muted-foreground mt-2">
+        {completionText(totalStats)}
       </p>
       {!isComplete && missingCount > 0 && (
         <details className="mt-3">
-          <summary className="text-foreground cursor-pointer text-sm font-medium">
+          <summary className="text-body-sm text-foreground cursor-pointer rounded-sm font-normal">
             Show the {missingCount} required{' '}
             {missingCount === 1 ? 'field' : 'fields'} still missing
           </summary>
           <div className="mt-2 max-h-40 overflow-y-auto pl-1">
             {incomplete.map((group) => (
               <div key={group.section} className="mb-2 last:mb-0">
-                <p className="text-foreground text-xs font-medium">
+                <p className="text-body-xs text-foreground font-semibold">
                   {group.section}
                 </p>
-                <ul className="text-muted-foreground list-disc pl-4 text-xs">
+                <ul className="text-body-xs text-muted-foreground list-disc pl-4">
                   {group.fields.map((field) => (
                     <li key={field}>{field}</li>
                   ))}
@@ -533,17 +536,17 @@ function IssueGroups({
     <div className="max-h-48 w-full space-y-2 overflow-y-auto">
       {groups.map((group) => (
         <div key={group.sectionId || 'document'}>
-          <p className="text-foreground text-xs font-medium">
+          <p className="text-body-xs text-foreground font-semibold">
             {group.sectionLabel}
           </p>
-          <ul className="space-y-0.5 text-xs">
+          <ul className="text-body-xs space-y-1">
             {group.issues.map((issue, index) => (
               <li key={`${issue.code}-${index}`}>
                 {group.sectionId ? (
                   <button
                     type="button"
                     onClick={() => onNavigate(group.sectionId, issue.fieldId)}
-                    className="text-left underline-offset-2 hover:underline focus-visible:underline"
+                    className="cursor-pointer rounded-sm text-left decoration-1 underline-offset-[0.2em] hover:underline focus-visible:underline"
                   >
                     <IssueText issue={issue} />
                   </button>
@@ -586,7 +589,7 @@ function IssueText({ issue }: { issue: ExportIssue }) {
       )}
       {issue.kind && ' '}
       {issue.kind && (
-        <span className="text-muted-foreground border-border ml-1 inline-block rounded border px-1 text-[0.6875rem] leading-4 whitespace-nowrap">
+        <span className="text-muted-foreground text-body-xs ml-1 inline-block rounded-full border px-2 leading-4 whitespace-nowrap">
           {ISSUE_KIND_LABELS[issue.kind]}
         </span>
       )}
@@ -690,11 +693,11 @@ function LogoPicker({
   const hintId = useId()
   const errorId = useId()
   return (
-    <div className="border-border bg-muted/50 rounded-lg border p-4">
-      <p className="text-foreground mb-1 text-sm font-medium">
+    <div className="bg-raised rounded-lg border p-4">
+      <p className="text-body-sm text-foreground mb-1 font-semibold">
         Logo (optional)
       </p>
-      <p id={hintId} className="text-muted-foreground mb-3 text-xs">
+      <p id={hintId} className="text-body-xs text-muted-foreground mb-3">
         PNG, JPEG or GIF, up to 1 MB. Shown at the top of the XHTML file and the
         printed copy. The logo is saved with the JSON draft.
       </p>
@@ -704,10 +707,10 @@ function LogoPicker({
           <img
             src={logoData}
             alt="Logo preview"
-            className="h-12 max-w-[160px] rounded border object-contain"
+            className="bg-card h-12 max-w-[160px] rounded-sm border object-contain"
           />
           <Button variant="ghost" size="icon" onClick={onRemove}>
-            <X aria-hidden="true" className="h-4 w-4" />
+            <X aria-hidden="true" />
             <span className="sr-only">Remove logo</span>
           </Button>
         </div>
@@ -718,13 +721,22 @@ function LogoPicker({
           onClick={() => inputRef.current?.click()}
           aria-describedby={logoError ? `${hintId} ${errorId}` : hintId}
         >
-          <ImagePlus aria-hidden="true" className="h-4 w-4" />
+          <ImagePlus aria-hidden="true" />
           Upload logo
         </Button>
       )}
       {logoError && (
-        <p id={errorId} role="alert" className="text-destructive mt-2 text-xs">
-          {logoError}
+        // Danger is not AA as text in Light: the icon carries the tone.
+        <p
+          id={errorId}
+          role="alert"
+          className="text-body-xs text-foreground mt-2 flex items-start gap-1.5"
+        >
+          <AlertCircle
+            aria-hidden="true"
+            className="text-destructive mt-px size-3.5 shrink-0"
+          />
+          <span>{logoError}</span>
         </p>
       )}
       <input
@@ -767,17 +779,17 @@ function ExportFooter({
       </Button>
       <Button variant="outline" onClick={onSaveJson} disabled={busy !== null}>
         {busy === 'json' ? (
-          <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+          <Loader2 aria-hidden="true" className="animate-spin" />
         ) : (
-          <FileJson aria-hidden="true" className="h-4 w-4" />
+          <FileJson aria-hidden="true" />
         )}
         {jsonSaved ? 'JSON draft saved' : 'Save JSON draft'}
       </Button>
       <Button variant="outline" onClick={onPrint} disabled={busy !== null}>
         {busy === 'print' ? (
-          <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+          <Loader2 aria-hidden="true" className="animate-spin" />
         ) : (
-          <Printer aria-hidden="true" className="h-4 w-4" />
+          <Printer aria-hidden="true" />
         )}
         Print / Save as PDF
       </Button>
@@ -791,9 +803,9 @@ function ExportFooter({
         }
       >
         {busy === 'xhtml' ? (
-          <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+          <Loader2 aria-hidden="true" className="animate-spin" />
         ) : (
-          <FileCode aria-hidden="true" className="h-4 w-4" />
+          <FileCode aria-hidden="true" />
         )}
         Download XHTML
       </Button>
@@ -838,7 +850,7 @@ function ExportDoneView({
   return (
     <>
       <div className="space-y-4">
-        <Alert variant="info" role="status">
+        <Alert variant="success" role="status">
           <CheckCircle2 aria-hidden="true" />
           <AlertTitle>
             {done.result === 'saved'
@@ -846,8 +858,8 @@ function ExportDoneView({
               : `Download started: ${done.fileName}`}
           </AlertTitle>
         </Alert>
-        <div className="space-y-2 text-sm">
-          <p className="text-foreground font-medium">Before you file it</p>
+        <div className="text-body-sm space-y-2">
+          <p className="text-foreground font-semibold">Before you file it</p>
           <ol className="text-muted-foreground list-decimal space-y-2 pl-5">
             <li>
               Validate the file against ESMA&apos;s MiCA taxonomy with an XBRL
@@ -873,9 +885,9 @@ function ExportDoneView({
       <DialogFooter className="gap-2">
         <Button variant="outline" onClick={onSaveJson} disabled={busy !== null}>
           {busy === 'json' ? (
-            <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+            <Loader2 aria-hidden="true" className="animate-spin" />
           ) : (
-            <FileJson aria-hidden="true" className="h-4 w-4" />
+            <FileJson aria-hidden="true" />
           )}
           {jsonSaved ? 'JSON draft saved' : 'Save JSON draft'}
         </Button>

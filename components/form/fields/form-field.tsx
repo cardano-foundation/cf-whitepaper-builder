@@ -127,7 +127,9 @@ export function FormField({
       {label}
       {required && (
         <>
-          <span aria-hidden="true" className="text-red-600 dark:text-red-400">
+          {/* Primary text: danger red is under 4.5:1 as text on Clarity in
+              Light; the glyph carries the meaning. */}
+          <span aria-hidden="true" className="text-foreground font-semibold">
             *
           </span>
           {labelMode === 'group' && <span className="sr-only">(required)</span>}
@@ -136,8 +138,9 @@ export function FormField({
     </>
   )
 
+  // DS field label: Body Small, semibold, primary text (Label primitive).
   const labelClassName =
-    'text-foreground flex items-center gap-1.5 text-sm font-medium'
+    'text-body-sm text-foreground flex items-center gap-1.5 font-semibold'
 
   return (
     <div className={cn('space-y-2', className)}>
@@ -147,59 +150,70 @@ export function FormField({
             {labelContent}
           </Label>
         ) : (
-          <span id={labelId} className={cn(labelClassName, 'leading-none')}>
+          <span id={labelId} className={labelClassName}>
             {labelContent}
           </span>
         )}
 
-        {/* Status indicator: icon for sighted users (hover shows the text),
-            the same text as sr-only content for screen readers. The
-            information is redundant with the asterisk, aria-required and the
-            visible error, so the icon is intentionally not a tab stop. */}
+        {/* Status indicator: a distinct icon per state (not colour alone),
+            hover shows the text, and the same text is sr-only content for
+            screen readers. The information is redundant with the asterisk,
+            aria-required and the visible error, so the icon is intentionally
+            not a tab stop. Icons use the status-dot tones, which keep 3:1 on
+            the white card in Light. */}
         <Tooltip>
           <TooltipTrigger asChild>
             <span className="inline-flex" data-field-status>
               {error ? (
                 <AlertCircle
                   aria-hidden="true"
-                  className="h-4 w-4 text-red-600 dark:text-red-400"
+                  className="text-destructive size-4"
                 />
               ) : isFilled ? (
                 <Check
                   aria-hidden="true"
-                  className="h-4 w-4 text-green-700 dark:text-green-400"
+                  className="text-status-dot-success size-4"
+                  strokeWidth={2.5}
                 />
               ) : required ? (
                 <Circle
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400"
+                  className="text-status-dot-warning size-3.5"
+                  strokeWidth={2.5}
                 />
               ) : (
                 <Circle
                   aria-hidden="true"
-                  className="text-muted-foreground h-3.5 w-3.5"
+                  className="text-muted-foreground size-3.5"
                 />
               )}
               <span className="sr-only">Status: {statusText}</span>
             </span>
           </TooltipTrigger>
-          <TooltipContent side="right" className="text-xs">
-            {statusText}
-          </TooltipContent>
+          <TooltipContent side="right">{statusText}</TooltipContent>
         </Tooltip>
       </div>
 
       {typeof children === 'function' ? children(controlProps) : children}
 
       {hint && (
-        <p id={hintId} className="text-muted-foreground text-xs">
+        <p id={hintId} className="text-body-xs text-muted-foreground">
           {hint}
         </p>
       )}
 
       {error && (
-        <p id={errorId} className="text-xs text-red-600 dark:text-red-400">
-          {error}
+        // Danger is not AA as text in Light: the icon carries the tone, the
+        // message stays primary text.
+        <p
+          id={errorId}
+          className="text-body-xs text-foreground flex items-start gap-1.5"
+        >
+          <AlertCircle
+            aria-hidden="true"
+            className="text-destructive mt-px size-3.5 shrink-0"
+          />
+          <span>{error}</span>
         </p>
       )}
 

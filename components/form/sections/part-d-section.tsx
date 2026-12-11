@@ -82,7 +82,7 @@ export function PartDSection() {
         />
 
         <Subsection title="D.5 Persons involved in the implementation of the project">
-          <p className="text-muted-foreground text-sm">
+          <p className="text-body-sm text-muted-foreground">
             Advisors, development team, crypto-asset service providers and other
             persons involved in implementing the project, with their business
             address and the domicile of the company.
@@ -91,13 +91,13 @@ export function PartDSection() {
             {partD.personsInvolved.map((person, index) => (
               <fieldset
                 key={person.id}
-                className="border-border bg-background rounded-lg border p-4"
+                className="border-border bg-page rounded-lg border p-4"
               >
-                <div className="mb-3 flex items-center justify-between">
+                <div className="mb-3 flex items-center justify-between gap-2">
                   <legend
                     {...{ [ROW_HEADING_ATTRIBUTE]: '' }}
                     tabIndex={-1}
-                    className={`text-foreground text-sm font-medium ${ROW_HEADING_CLASS}`}
+                    className={ROW_HEADING_CLASS}
                   >
                     Person #{index + 1}
                   </legend>
@@ -110,10 +110,10 @@ export function PartDSection() {
                         removeProjectPerson(index)
                         focusAfterRemoval(index)
                       }}
-                      className="text-destructive hover:bg-destructive/10 h-8"
+                      className="text-muted-foreground hover:text-foreground"
                       aria-label={`Remove person #${index + 1}`}
                     >
-                      <Trash2 className="mr-1 h-4 w-4" aria-hidden="true" />
+                      <Trash2 aria-hidden="true" className="text-destructive" />
                       Remove
                     </Button>
                   )}
@@ -191,9 +191,9 @@ export function PartDSection() {
               type="button"
               variant="outline"
               onClick={addProjectPerson}
-              className="text-muted-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary w-full border-dashed"
+              className="w-full border-dashed"
             >
-              <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
+              <Plus aria-hidden="true" />
               Add person involved in the project
             </Button>
           </div>
