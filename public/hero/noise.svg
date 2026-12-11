@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
+  <!-- Landing hero grain (app/styles/hero-art.css): fractal noise, greyscale,
+       mean 0.37 and spread 0.11 (the brightness and contrast of the Figma
+       noise layer). stitchTiles makes the 260px tile repeat seamlessly. -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="3" seed="7" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1"/>
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="0.944" intercept="-0.101"/>
+      <feFuncG type="linear" slope="0.944" intercept="-0.101"/>
+      <feFuncB type="linear" slope="0.944" intercept="-0.101"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#grain)"/>
+</svg>
