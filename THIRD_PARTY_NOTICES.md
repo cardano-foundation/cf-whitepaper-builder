@@ -79,10 +79,10 @@ icons in `public/favicons/` and the Cardano mark drawn by `app/apple-icon.tsx`
 are trademarks of the Cardano Foundation. They are not covered by this
 repository's licence. Remove or replace them if you run your own instance.
 
-The landing hero artwork in `app/styles/hero-art.css` and
-`public/hero/noise.svg` redraws the Cardano Foundation's "Cardano Web 2026"
-hero design (the Hero Shape swirl, accent ellipse and grain) as CSS and SVG. It
-is Cardano Foundation brand artwork; the same applies to it.
+The landing hero artwork in `app/styles/hero-art.css` redraws the Cardano
+Foundation's "Cardano Web 2026" hero design (the Hero Shape swirl and accent
+ellipse) as CSS, and `public/hero/noise.png` is a crop of that design's grain
+image. It is Cardano Foundation brand artwork; the same applies to it.
 
 ## cardano.org design tokens
 

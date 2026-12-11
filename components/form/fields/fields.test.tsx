@@ -309,4 +309,68 @@ describe('MarkdownField', () => {
     expect(textarea.hidden).toBe(false)
     expect(textarea.value).toBe('**text**')
   })
+
+  it('folds the formatting buttons that do not fit into a menu', () => {
+    // jsdom has no layout: give the row 200px, the buttons 32px and the
+    // icon-only view toggle 66px, so three buttons and the menu button fit.
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe() {}
+        disconnect() {}
+      }
+    )
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200)
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
+      function (this: Element) {
+        const width =
+          this.tagName === 'BUTTON'
+            ? 32
+            : this.getAttribute('role') === 'group'
+              ? 66
+              : 0
+        return new DOMRect(0, 0, width, 32)
+      }
+    )
+    try {
+      function Controlled() {
+        const [value, setValue] = useState('')
+        return (
+          <MarkdownField
+            label="Description"
+            fieldId="desc"
+            value={value}
+            onChange={setValue}
+          />
+        )
+      }
+      render(<Controlled />)
+      const toolbar = container.querySelector('[role="toolbar"]')
+      const names = [...(toolbar?.querySelectorAll('button') ?? [])].map(
+        (button) => button.getAttribute('aria-label')
+      )
+      expect(names).toEqual(['Bold', 'Italic', 'Heading 2', 'More formatting'])
+
+      const more = container.querySelector<HTMLButtonElement>(
+        'button[aria-label="More formatting"]'
+      )
+      act(() => {
+        more?.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })
+        )
+      })
+      const items = [...document.querySelectorAll('[role="menuitem"]')]
+      expect(items.map((item) => item.textContent)).toEqual([
+        'Heading 3',
+        'Bullet list',
+        'Numbered list',
+        'Link',
+      ])
+      act(() => (items[1] as HTMLElement).click())
+      expect(byId<HTMLTextAreaElement>('desc').value).toBe('- ')
+    } finally {
+      vi.restoreAllMocks()
+      vi.unstubAllGlobals()
+    }
+  })
 })
